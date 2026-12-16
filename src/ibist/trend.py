@@ -46,7 +46,7 @@ def trend_test(x, *, scores=None, alternative="two.sided", exact=False):
 
     Notes
     -----
-    Matches R trend.test() and its supported ca.trend.test() backend. Exact
+    Matches R trend_test() and its supported ca_trend_test() backend. Exact
     inference conditions on both margins. Tails include the observed score;
     two-sided p-values double the smaller tail, capped at one. The reported
     Z always uses the asymptotic Cochran--Armitage variance, including when

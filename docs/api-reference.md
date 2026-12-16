@@ -29,30 +29,30 @@ each function and its guide.
 
 | Python function | R function | Guide |
 | --- | --- | --- |
-| `prop_1s_ci()` | `prop.1s.ci()` | [Binomial][binomial] |
-| `prop_2s_ci()` | `prop.2s.ci()` | [Binomial][binomial] |
-| `prop_paired_ci()` | `prop.paired.ci()` | [Paired and exact][paired] |
-| `or_2x2_ci()` | `or.2x2.ci()` | [Odds ratios][odds] |
-| `or_paired_ci()` | `or.paired.ci()` | [Paired and exact][paired] |
-| `or_common_ci()` | `or.common.ci()` | [Paired and exact][paired] |
-| `or_common_test()` | `or.common.test()` | [Paired and exact][paired] |
-| `or_homogeneity_test()` | `or.homogeneity.test()` | [Tables][tables] |
-| `rr_2x2_ci()` | `rr.2x2.ci()` | [Risk ratios and rates][rates] |
-| `rate_1s_ci()` | `rate.1s.ci()` | [Risk ratios and rates][rates] |
-| `rate_2s_ci()` | `rate.2s.ci()` | [Risk ratios and rates][rates] |
-| `rate_test()` | `rate.test()` | [Risk ratios and rates][rates] |
-| `indep_test()` | `indep.test()` | [Tables][tables] |
-| `nominal_assoc()` | `nominal.assoc()` | [Tables][tables] |
-| `ordinal_assoc()` | `ordinal.assoc()` | [Ordinal association][ordinal] |
-| `assoc_test()` | `assoc.test()` | [Association tests][association] |
-| `agreement_test()` | `agreement.test()` | [Agreement tests][agreement] |
-| `trend_test()` | `trend.test()` | [Trend and power][design] |
-| `power_p1s_test()` | `power.p1s.test()` | [Trend and power][design] |
-| `power_p2s_test()` | `power.p2s.test()` | [Trend and power][design] |
-| `power_r1s_test()` | `power.r1s.test()` | [Trend and power][design] |
-| `power_r2s_test()` | `power.r2s.test()` | [Trend and power][design] |
+| `prop_1s_ci()` | `prop_1s_ci()` | [Binomial][binomial] |
+| `prop_2s_ci()` | `prop_2s_ci()` | [Binomial][binomial] |
+| `prop_paired_ci()` | `prop_paired_ci()` | [Paired and exact][paired] |
+| `or_2x2_ci()` | `or_2x2_ci()` | [Odds ratios][odds] |
+| `or_paired_ci()` | `or_paired_ci()` | [Paired and exact][paired] |
+| `or_common_ci()` | `or_common_ci()` | [Paired and exact][paired] |
+| `or_common_test()` | `or_common_test()` | [Paired and exact][paired] |
+| `or_homogeneity_test()` | `or_homogeneity_test()` | [Tables][tables] |
+| `rr_2x2_ci()` | `rr_2x2_ci()` | [Risk ratios and rates][rates] |
+| `rate_1s_ci()` | `rate_1s_ci()` | [Risk ratios and rates][rates] |
+| `rate_2s_ci()` | `rate_2s_ci()` | [Risk ratios and rates][rates] |
+| `rate_test()` | `rate_test()` | [Risk ratios and rates][rates] |
+| `indep_test()` | `indep_test()` | [Tables][tables] |
+| `nominal_assoc()` | `nominal_assoc()` | [Tables][tables] |
+| `ordinal_assoc()` | `ordinal_assoc()` | [Ordinal association][ordinal] |
+| `assoc_test()` | `assoc_test()` | [Association tests][association] |
+| `agreement_test()` | `agreement_test()` | [Agreement tests][agreement] |
+| `trend_test()` | `trend_test()` | [Trend and power][design] |
+| `power_p1s_test()` | `power_p1s_test()` | [Trend and power][design] |
+| `power_p2s_test()` | `power_p2s_test()` | [Trend and power][design] |
+| `power_r1s_test()` | `power_r1s_test()` | [Trend and power][design] |
+| `power_r2s_test()` | `power_r2s_test()` | [Trend and power][design] |
 | `asymcheck()` | `asymcheck()` | [Approximation diagnostics][asym] |
-| `glm_gof()` | `glm.gof()` | [GLM goodness of fit][glm] |
+| `glm_gof()` | `glm_gof()` | [GLM goodness of fit][glm] |
 
 ## Shared conventions
 

@@ -1,6 +1,6 @@
 # Association tests
 
-`assoc_test()` mirrors R's `assoc.test()`. Both accept a contingency table,
+`assoc_test()` mirrors R's `assoc_test()`. Both accept a contingency table,
 one or more measures, and one inference method for the whole call. Defaults
 are `measure="pearson"`, `method="multinomial"`,
 `alternative="two.sided"`, and confidence level 0.95.
@@ -33,12 +33,12 @@ nominal = assoc_test(table, measure=["phi", "cramer-v"], method="pearson")
 cmh = assoc_test(table, measure=["pearson", "spearman"], method="cmh")
 ```
 
-R uses identical measure/method names with dotted function/argument names:
+R uses the same function, argument, measure, and method names.
 
 ```r
-assoc.test(tab, measure = c("gamma", "tau-b", "somers-c|r"))
-assoc.test(tab, measure = c("phi", "cramer-v"), method = "pearson")
-assoc.test(tab, measure = c("pearson", "spearman"), method = "cmh")
+assoc_test(tab, measure = c("gamma", "tau-b", "somers-c|r"))
+assoc_test(tab, measure = c("phi", "cramer-v"), method = "pearson")
+assoc_test(tab, measure = c("pearson", "spearman"), method = "cmh")
 ```
 
 ## Results

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Add `glm_gof()` matching R's `glm.gof()` for binomial/Poisson Pearson
+- Add `glm_gof()` matching R's `glm_gof()` for binomial/Poisson Pearson
   and deviance tests and logistic Hosmer-Lemeshow, Osius-Rojek, and Stukel
   methods. Add ordered GLMGOFResults and pre/attached/post diagnostics.
   Require statsmodels for fitted GLM objects; validate published SAS
@@ -23,12 +23,12 @@
   following R's `power.htest`, and fix exact sample-size minimality in R
   before translating it. Use focused formula checks and 30 R references.
 
-- Add `agreement_test()` matching R's `agreement.test()` for unweighted and
+- Add `agreement_test()` matching R's `agreement_test()` for unweighted and
   weighted Cohen's kappa, FCE/delta test variances, and Wald intervals.
   Extend `TestResult` with copied agreement weights and kappa metadata.
   Validate independent variances, the SAS example, and 60 R cases.
 
-- Add `assoc_test()` matching R's `assoc.test()`, with nominal Pearson,
+- Add `assoc_test()` matching R's `assoc_test()`, with nominal Pearson,
   ordinal multinomial, and CMH methods. Multiple measures return an ordered
   `AssociationTestResults` collection identifying shared, unadjusted tests.
   Extend `TestResult` with optional association metadata and validate

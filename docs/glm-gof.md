@@ -1,6 +1,6 @@
 # Goodness of fit for fitted GLMs
 
-`glm_gof()` mirrors R's `glm.gof()`. The first argument is a fitted
+`glm_gof()` mirrors R's `glm_gof()`. The first argument is a fitted
 statsmodels GLM result, from either the array or formula interface.
 
 ```python
@@ -16,7 +16,7 @@ results = glm_gof(fit, method=["pearson", "deviance"])
 results.to_frame()
 ```
 
-R uses `glm.gof`, `TRUE`, and `result$diagnostics`. Single methods return
+R uses `glm_gof`, `TRUE`, and `result$diagnostics`. Single methods return
 `TestResult` / `htest`; multiple methods return `GLMGOFResults` /
 `ibist_glm_gof_tests`, preserving order and repetitions. Tests share the
 same model, and their p-values are unadjusted. Python `groups` returns a
@@ -67,7 +67,7 @@ binomial and Poisson-offset examples. Independent formula/score checks
 supplement eight representative R cases. See the authoritative
 [validation report][validation] for published values and source provenance.
 
-R's existing `logistic.gof()` retains its original output and pooling rules;
+R uses `glm_gof()` for logistic and Poisson goodness-of-fit tests.
 it is not silently redirected through the new, unpooled interface. Book
 sources remain unchanged. Thorough checks are reserved for before a push.
 

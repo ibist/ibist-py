@@ -1,6 +1,6 @@
 # Ordinal association
 
-`ordinal_assoc()` is the Python counterpart of R's `ordinal.assoc()`.
+`ordinal_assoc()` is the Python counterpart of R's `ordinal_assoc()`.
 It computes seven measures by default: `gamma`, `tau-b`, `tau-c`,
 `somers-c|r`, `somers-r|c`, `pearson`, and `spearman`.
 

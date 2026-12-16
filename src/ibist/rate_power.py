@@ -60,7 +60,7 @@ def power_r1s_test(n=None, r0=None, r1=None, power=None, *, sig_level=0.05,
 
     Notes
     -----
-    Matches R power.r1s.test(). For T=n*exposure, the rate estimator has
+    Matches R power_r1s_test(). For T=n*exposure, the rate estimator has
     approximate mean r1 and variance r1/T. Score boundaries are r0 +/-
     (z*sqrt(r0/T)+c), where c=0.5/T if corrected, else zero. Critical z
     uses sig_level/2 for two-sided tests. Power uses the alternative normal
@@ -178,7 +178,7 @@ def power_r2s_test(n=None, r1=None, r2=None, *, sig_level=0.05, power=None,
 
     Notes
     -----
-    Matches R power.r2s.test(). Set T1=n*exposure[0] and
+    Matches R power_r2s_test(). Set T1=n*exposure[0] and
     T2=n*group_rate*exposure[1]. The expected pooled rate is
     rbar=(r1*T1+r2*T2)/(T1+T2). Null and alternative standard errors are
     s0=sqrt(rbar*(1/T1+1/T2)) and s1=sqrt(r1/T1+r2/T2). Dominant-tail

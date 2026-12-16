@@ -101,7 +101,7 @@ def glm_gof(fit, *, method="pearson", g=10, asymcheck=False):
 
     Notes
     -----
-    Matches R glm.gof(). Pearson and deviance aggregate identical design rows
+    Matches R glm_gof(). Pearson and deviance aggregate identical design rows
     AND offsets, preserving fitted expected totals, and use J-rank df. There
     is no automatic pooling. For individual Poisson outcomes, aggregation
     checks grouped means rather than all aspects of individual dispersion.

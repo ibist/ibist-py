@@ -152,7 +152,7 @@ def power_p1s_test(n=None, p0=None, p1=None, power=None, *, sig_level=0.05,
 
     Notes
     -----
-    Matches R power.p1s.test(). Quantile critical counts are qbinom(tail)-1
+    Matches R power_p1s_test(). Quantile critical counts are qbinom(tail)-1
     and qbinom(1-tail)+1. Midp-rand assigns half rejection probability at
     those boundaries; deterministic midp instead rejects on its mid-p value.
     CP uses inclusive binomial tails. Actual size is always the full null
@@ -170,7 +170,7 @@ def power_p1s_test(n=None, p0=None, p1=None, power=None, *, sig_level=0.05,
 
     References
     ----------
-    R ibist power.p1s.test(), Details and exact rejection-region definitions.
+    R ibist power_p1s_test(), Details and exact rejection-region definitions.
     R stats power.prop.test(), Details, for normal power conventions.
     Clopper and Pearson (1934), Biometrika 26, 404--413.
 
@@ -314,7 +314,7 @@ def power_p2s_test(n=None, p1=None, p2=None, *, sig_level=0.05, power=None,
 
     Notes
     -----
-    Matches R power.p2s.test(). The normal rejection threshold uses the pooled
+    Matches R power_p2s_test(). The normal rejection threshold uses the pooled
     null variance; power uses the unpooled alternative variance. Group sizes
     are not rounded. There is no exact two-sample option in this interface.
     At equal allocation, defaults agree with R stats::power.prop.test().
@@ -323,7 +323,7 @@ def power_p2s_test(n=None, p1=None, p2=None, *, sig_level=0.05, power=None,
 
     References
     ----------
-    R ibist power.p2s.test(), Details; R stats power.prop.test(), Details.
+    R ibist power_p2s_test(), Details; R stats power.prop.test(), Details.
 
     Examples
     --------

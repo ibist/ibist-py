@@ -371,7 +371,7 @@ def nominal_assoc(x, *, measure=("phi", "contingency", "cramer-v")):
     its maximum is sqrt(d-1). The contingency coefficient has maximum
     sqrt((d-1)/d). Cramer's V lies in [0, 1] and equals Phi when d=2.
 
-    These unadjusted definitions match R nominal.assoc() and DescTools'
+    These unadjusted definitions match R nominal_assoc() and DescTools'
     defaults. The cited SAS formulas retain the sign of Phi and V for
     2 by 2 tables; ibist returns their absolute values. Empty margins are
     rejected, not dropped. No confidence intervals, hypothesis tests, bias

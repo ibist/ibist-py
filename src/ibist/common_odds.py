@@ -65,7 +65,7 @@ def or_common_ci(x, *, conf_level=0.95, algorithm="network", side=None,
     Network calculation is stable in log space; convolution can underflow
     in extreme tails. A total support exceeding one million points raises
     an error. There is no R runtime dependency. Statistical definitions
-    follow R or.common.ci(); test the specified OR with or_common_test()
+    follow R or_common_ci(); test the specified OR with or_common_test()
     and assess equality of unspecified ORs with or_homogeneity_test().
 
     References
@@ -150,7 +150,7 @@ def or_common_test(x, *, theta=1.0, alternative="two.sided") -> TestResult:
 
     Notes
     -----
-    This follows ibist-R or.common.test(). The network algorithm combines
+    This follows ibist-R or_common_test(). The network algorithm combines
     fixed-margin noncentral hypergeometric distributions. Log-space tails
     retain very small representable p-values. At most one million total
     support points are allowed; exceeding this limit raises an error.

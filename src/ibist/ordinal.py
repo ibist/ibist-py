@@ -146,7 +146,7 @@ def ordinal_assoc(x, *, measure=_MEASURES, conf_level=0.95,
 
     Notes
     -----
-    Definitions follow R ordinal.assoc(). Gamma excludes ties on either
+    Definitions follow R ordinal_assoc(). Gamma excludes ties on either
     variable; tau-b adjusts for row and column ties, and tau-c adjusts for
     table dimensions. Somers C|R treats rows as explanatory and columns as
     response; R|C reverses these roles. Category order is never inferred by

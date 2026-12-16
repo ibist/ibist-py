@@ -13,8 +13,8 @@ non-negative integers. The default is a 95% Wald interval, matching R.
 
 | R | Python | Definition |
 | --- | --- | --- |
-| `or.2x2.ci()` | `or_2x2_ci()` | Odds-ratio estimate and intervals |
-| `conf.level` | `conf_level` | Confidence level, default 0.95 |
+| `or_2x2_ci()` | `or_2x2_ci()` | Odds-ratio estimate and intervals |
+| `conf_level` | `conf_level` | Confidence level, default 0.95 |
 | `method` | `method` | One name or a sequence of names |
 | `midp` | `midp` | Conditional mid-p modification, default false |
 | `tol` through `...` | `tol` | Numerical inversion tolerance |

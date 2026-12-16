@@ -83,7 +83,7 @@ print(result.p_value)
 print(result.estimate)
 ```
 
-`or_common_test()` mirrors R's `or.common.test()`. It tests a specified
+`or_common_test()` mirrors R's `or_common_test()`. It tests a specified
 positive finite null odds ratio in every stratum, default `theta=1`.
 Alternatives are `"two.sided"` (default), `"greater"`, and `"less"`.
 Conditioning fixes each table's margins. The statistic is the sum of the

@@ -145,7 +145,7 @@ def assoc_test(x, *, measure="pearson", method="multinomial",
 
     Notes
     -----
-    Definitions follow R assoc.test(). Nominal measures share the Pearson
+    Definitions follow R assoc_test(). Nominal measures share the Pearson
     independence test; no coefficient confidence intervals are supplied.
     Empty margins are rejected for nominal tests and dropped for ordinal
     methods. The five concordance measures share a multinomial test, while

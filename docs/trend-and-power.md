@@ -2,7 +2,7 @@
 
 ## Cochran--Armitage trend tests
 
-`trend_test()` mirrors R's `trend.test()` and its existing `ca.trend.test()`
+`trend_test()` mirrors R's `trend_test()` and its existing `ca_trend_test()`
 backend. Supply ordered groups as rows of an R-by-2 table; the first column
 contains events. Scores default to original row positions. Supply finite,
 strictly increasing scores for unequal spacing. Empty rows are dropped
@@ -31,8 +31,8 @@ in the new entry points. The existing R entry point remains supported.
 
 ## Proportion power and sample size
 
-`power_p1s_test()` and `power_p2s_test()` mirror R's `power.p1s.test()` and
-`power.p2s.test()`. Exactly one design quantity must be omitted: `n`, a
+`power_p1s_test()` and `power_p2s_test()` mirror R's `power_p1s_test()` and
+`power_p2s_test()`. Exactly one design quantity must be omitted: `n`, a
 proportion, `power`, or `sig_level`. Python's `None` corresponds to R's `NULL`.
 By default, `sig_level=0.05`, `correct=False`, and `strict=False`.
 
@@ -91,8 +91,8 @@ approximations only; the one-sample exact options do not apply to them.
 
 ## Poisson rate power
 
-`power_r1s_test()` and `power_r2s_test()` match R's `power.r1s.test()` and
-`power.r2s.test()`. Omit exactly one of `n`, the relevant rates (`r0`/`r1`
+`power_r1s_test()` and `power_r2s_test()` match R's `power_r1s_test()` and
+`power_r2s_test()`. Omit exactly one of `n`, the relevant rates (`r0`/`r1`
 or `r1`/`r2`), `power`, or `sig_level`. Exposure is fixed per-subject
 follow-up. `group_rate` is n2/n1; separate exposure values allow different
 follow-up durations independently of allocation. Sizes remain continuous.

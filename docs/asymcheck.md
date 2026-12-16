@@ -17,7 +17,7 @@ attached = fit.diagnostics
 post = asymcheck(fit)
 ```
 
-R uses `rr.2x2.ci`, `TRUE`, and `fit$diagnostics`. All attached options
+R uses `rr_2x2_ci`, `TRUE`, and `fit$diagnostics`. All attached options
 are false by default. Supported new CI/test results retain original counts
 and settings for post-checks even without attached diagnostics. Older saved
 objects without retained inputs need pre-checks. Pre-checks run no inference;

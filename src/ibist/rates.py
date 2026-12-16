@@ -79,7 +79,7 @@ def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
     Biometrika 28, 437--442.
     Wilson and Hilferty (1931). The distribution of chi-square.
     Proceedings of the National Academy of Sciences 17, 684--688.
-    Correction formulas follow ibist-R rate.1s.ci(), not a new method.
+    Correction formulas follow ibist-R rate_1s_ci(), not a new method.
 
     Examples
     --------
@@ -176,13 +176,13 @@ def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
     use x1 given x1+x2 as a binomial count, then transform probability p
     into the rate ratio p*T2/((1-p)*T1). They permit a zero count, with a
     boundary estimate and limits at zero or infinity. Definitions follow
-    R rate.2s.ci(). No continuity correction is applied.
+    R rate_2s_ci(). No continuity correction is applied.
 
     References
     ----------
     Clopper and Pearson (1934), Biometrika 26, 404--413, for the conditional
     exact binomial bounds. Wilson (1927), JASA 22, 209--212, for the score
-    bounds. The exposure transformation follows ibist-R rate.2s.ci().
+    bounds. The exposure transformation follows ibist-R rate_2s_ci().
 
     Examples
     --------
@@ -307,18 +307,18 @@ def rate_test(x, exposure=1.0, *, r=1.0, alternative="two.sided",
 
     One sample uses Z=(x-cc-r*T)/sqrt(r*T) and a matching score interval.
     The directional half-count correction is not capped, following R
-    rate.test(). Two samples use the Pearson statistic for the conditional
+    rate_test(). Two samples use the Pearson statistic for the conditional
     binomial count x1 given x1+x2, with null probability T1/(T1+T2).
     Small expected binomial cell counts trigger a warning, matching R.
 
     The two-sample interval is log-Wald for the rate ratio; correction
     affects the test but not this interval. Test and interval decisions can
     therefore differ. This is a normal approximation, not an exact Poisson
-    test. Statistical formulas and correction rules follow R rate.test().
+    test. Statistical formulas and correction rules follow R rate_test().
 
     References
     ----------
-    R ibist rate.test(), Details; R stats prop.test(), Details, for the
+    R ibist rate_test(), Details; R stats prop.test(), Details, for the
     conditional binomial score statistic and its continuity correction.
 
     Examples

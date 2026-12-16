@@ -81,7 +81,7 @@ def or_paired_ci(x, *, conf_level=0.95, method="wald", side=None,
     With one nonzero discordant count, the estimate is zero or infinity.
     With no discordant pairs, transformed methods warn and return nan with
     [0, inf]; requesting Wald raises an error. Definitions follow R
-    or.paired.ci().
+    or_paired_ci().
 
     References
     ----------
@@ -211,7 +211,7 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", side=None,
     states and can be expensive even for moderate n. At most one million
     states are permitted. Wang rounds endpoints at precision, as R does;
     other methods retain full numerical precision. Definitions follow R
-    prop.paired.ci().
+    prop_paired_ci().
 
     References
     ----------

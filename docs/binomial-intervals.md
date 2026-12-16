@@ -27,7 +27,7 @@ calculations and is an explicit difference from R's input validation.
 
 The default is a two-sided 95% Wilson interval. `method` accepts a name or
 sequence; requested order and repetitions are retained, matching R's
-`prop.1s.ci()`. Confidence levels and numerical tolerances must be finite and
+`prop_1s_ci()`. Confidence levels and numerical tolerances must be finite and
 strictly between zero and one. Method names are exact strings rather than
 R-style abbreviations.
 

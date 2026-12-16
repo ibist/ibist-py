@@ -1,6 +1,6 @@
 # Agreement tests
 
-`agreement_test()` is the Python counterpart of R's `agreement.test()`.
+`agreement_test()` is the Python counterpart of R's `agreement_test()`.
 It provides asymptotic two-rater inference for Cohen's kappa and weighted
 kappa, testing zero agreement beyond chance. It returns the existing
 `TestResult`; R returns an `htest`.
@@ -19,12 +19,12 @@ delta = agreement_test(ratings, weights="linear", test_variance="delta")
 lower = agreement_test(ratings, alternative="greater")
 ```
 
-R uses the same defaults and corresponding dotted names:
+R uses the same defaults and argument names.
 
 ```r
-agreement.test(ratings)
-agreement.test(ratings, weights = "quadratic")
-agreement.test(ratings, weights = "linear", test.variance = "delta")
+agreement_test(ratings)
+agreement_test(ratings, weights = "quadratic")
+agreement_test(ratings, weights = "linear", test_variance = "delta")
 ```
 
 ## Ratings and weights
@@ -92,7 +92,7 @@ summaries round display values only and retain tiny normal-tail p-values.
 
 ## Compatibility and validation
 
-The R entry point delegates to `cohen.kappa.test()` and preserves its
+The R entry point delegates to `cohen_kappa_test()` and preserves its
 inference and positional arguments. The legacy function remains supported
 without deprecation warnings. The book's existing calls require no changes.
 
