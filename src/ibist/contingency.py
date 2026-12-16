@@ -15,7 +15,7 @@ from scipy.stats.contingency import odds_ratio
 from .odds_ratio import _probability
 
 if TYPE_CHECKING:
-    from .asymcheck import AsymCheckResult
+    from .asym_check import AsymCheckResult
 
 
 @dataclass(frozen=True)
@@ -35,7 +35,7 @@ class TestResult:
     test_variance, weight_method, n, and a copied weights array.
     Trend tests add score_statistic and use chisq for the squared signed Z.
     Optional diagnostics contains a separate AsymCheckResult.
-    Rate tests retain original inputs and settings for asymcheck(result).
+    Rate tests retain original inputs and settings for asym_check(result).
     """
 
     statistic: float | None
@@ -202,7 +202,7 @@ def _expected(tab):
     return np.outer(tab.sum(axis=1).astype(float), tab.sum(axis=0)) / tab.sum()
 
 
-def indep_test(x, *, method="pearson", correct=False, asymcheck=False,
+def indep_test(x, *, method="pearson", correct=False, asym_check=False,
                **options):
     """Test row/column independence in a two-dimensional integer count table.
 
@@ -214,7 +214,7 @@ def indep_test(x, *, method="pearson", correct=False, asymcheck=False,
         Pearson chi-square, likelihood-ratio G-square, or conditional Fisher.
     correct : bool, default False
         R's capped Yates correction, only for Pearson on a 2 by 2 table.
-    asymcheck : bool, default False
+    asym_check : bool, default False
         Attach shared approximation diagnostics in result.diagnostics.
         Exact Fisher inference is marked not applicable.
     **options
@@ -249,7 +249,7 @@ def indep_test(x, *, method="pearson", correct=False, asymcheck=False,
     --------
     nominal_assoc : Descriptive nominal association measures.
     or_2x2_ci : Odds-ratio intervals with several constructions.
-    or_common_test : Exact conditional test of a specified common null OR.
+    or_common_value_test : Exact conditional test of a specified common OR.
 
     Notes
     -----
@@ -280,7 +280,7 @@ def indep_test(x, *, method="pearson", correct=False, asymcheck=False,
     if not isinstance(method, str) or method not in ("pearson", "lr", "fisher"):
         raise ValueError("method must be pearson, lr, or fisher.")
     correct = _flag(correct, "correct")
-    asymcheck = _flag(asymcheck, "asymcheck")
+    asym_check = _flag(asym_check, "asym_check")
     tab, observed = _table(x)
     if correct and (method != "pearson" or tab.shape != (2, 2)):
         raise ValueError("correct=True is only available for Pearson on a 2 x 2 table.")
@@ -289,9 +289,9 @@ def indep_test(x, *, method="pearson", correct=False, asymcheck=False,
                                   columns=observed.columns)
     if method == "fisher":
         result = _fisher(tab, observed, expected_frame, options)
-        if asymcheck:
+        if asym_check:
             from dataclasses import replace
-            from .asymcheck import _indep
+            from .asym_check import _indep
             result = replace(result, diagnostics=_indep(x, method, correct))
         return result
     if options:
@@ -325,11 +325,11 @@ def indep_test(x, *, method="pearson", correct=False, asymcheck=False,
                       stdres=pd.DataFrame(stdres, index=observed.index,
                                           columns=observed.columns),
                       diagnostics=_independence_check(x, method, correct)
-                      if asymcheck else None)
+                      if asym_check else None)
 
 
 def _independence_check(x, method, correct):
-    from .asymcheck import _indep
+    from .asym_check import _indep
     return _indep(x, method, correct)
 
 

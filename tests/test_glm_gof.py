@@ -13,7 +13,7 @@ from statsmodels.genmod import families
 from statsmodels.tools.tools import add_constant
 from scipy.special import logit
 
-from ibist import GLMGOFResults, asymcheck, glm_gof
+from ibist import GLMGOFResults, asym_check, glm_gof
 from ibist import TestResult as InferenceResult
 
 
@@ -103,16 +103,16 @@ def test_osius_rojek_matches_direct_variance_formula():
 
 def test_pre_attached_post_are_equal_without_test_calculation(monkeypatch):
     fit = age_fit()
-    result = glm_gof(fit, method="stukel", asymcheck=True)
+    result = glm_gof(fit, method="stukel", asym_check=True)
     assert isinstance(result, InferenceResult)
-    assert result.diagnostics.checks.equals(asymcheck(result).checks)
+    assert result.diagnostics.checks.equals(asym_check(result).checks)
     module = import_module("ibist.glm_gof")
 
     def fail(*args):
         raise AssertionError("GOF statistic ran during a pre-check")
 
     monkeypatch.setattr(module, "_stat", fail)
-    pre = asymcheck(glm_gof, fit, method="stukel")
+    pre = asym_check(glm_gof, fit, method="stukel")
     assert pre.checks.equals(result.diagnostics.checks)
     copied = result.groups
     copied.iloc[0, 0] = -1
@@ -123,9 +123,9 @@ def test_multiple_methods_retain_order_and_diagnostics(sas_fit):
     result = glm_gof(sas_fit, method=["stukel", "osius-rojek", "stukel"])
     assert result.methods == ("stukel", "osius-rojek", "stukel")
     assert result[0].statistic == result[2].statistic
-    pre = asymcheck(glm_gof, sas_fit,
+    pre = asym_check(glm_gof, sas_fit,
                     method=["stukel", "osius-rojek", "stukel"])
-    assert pre.checks.equals(asymcheck(result).checks)
+    assert pre.checks.equals(asym_check(result).checks)
     assert "unadjusted" in str(result)
     assert glm_gof(sas_fit, method="stukel").diagnostics is None
 
@@ -167,7 +167,7 @@ def test_family_validation_ties_and_zero_variance():
     with pytest.raises(ValueError, match="degrees of freedom"):
         glm_gof(flat, method="hosmer-lemeshow")
     for method in ("osius-rojek", "stukel", "hosmer-lemeshow"):
-        assert asymcheck(glm_gof, flat, method=method).condition_met is None
+        assert asym_check(glm_gof, flat, method=method).condition_met is None
 
 
 CASES = json.loads((REFERENCE / "glm_gof_r.json").read_text())["cases"]
@@ -202,12 +202,12 @@ def test_representative_r_glm_reference(case):
 
 
 def test_glm_adequacy_is_unassessed_pending_r_stabilization(sas_fit):
-    pre = asymcheck(glm_gof, sas_fit, method=METHODS)
+    pre = asym_check(glm_gof, sas_fit, method=METHODS)
     assert pre.condition_met is None
     assert pre.checks["threshold"].isna().all()
     assert pre.checks["condition_met"].isna().all()
     for method in METHODS:
-        result = glm_gof(sas_fit, method=method, asymcheck=True)
+        result = glm_gof(sas_fit, method=method, asym_check=True)
         assert result.diagnostics.condition_met is None
-        assert asymcheck(result).checks.equals(
-            asymcheck(glm_gof, sas_fit, method=method).checks)
+        assert asym_check(result).checks.equals(
+            asym_check(glm_gof, sas_fit, method=method).checks)

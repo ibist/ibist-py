@@ -8,15 +8,15 @@ import warnings
 import numpy as np
 import pytest
 
-from ibist import AsymCheckResult, asymcheck, indep_test, rate_1s_ci
+from ibist import AsymCheckResult, asym_check, indep_test, rate_1s_ci
 
 
 def test_independence_pre_attached_post_and_copy_safety():
     tab = [[12, 8], [5, 15]]
-    pre = asymcheck(indep_test, tab)
-    fit = indep_test(tab, asymcheck=True)
-    for check in (fit.diagnostics, asymcheck(fit),
-                  asymcheck(tab, method="pearson")):
+    pre = asym_check(indep_test, tab)
+    fit = indep_test(tab, asym_check=True)
+    for check in (fit.diagnostics, asym_check(fit),
+                  asym_check(tab, method="pearson")):
         assert check.checks.equals(pre.checks)
         assert check.details["expected"].equals(pre.details["expected"])
     expected = np.outer([20, 20], [17, 23]) / 40
@@ -35,48 +35,48 @@ def test_independence_pre_attached_post_and_copy_safety():
 def test_expected_count_boundaries_and_fisher_nonapplicability():
     table = [[1, 5, 5, 5, 5], [1, 5, 5, 5, 5]]
     with warnings.catch_warnings(record=True) as caught:
-        check = asymcheck(indep_test, table)
+        check = asym_check(indep_test, table)
     assert not caught
     assert list(check.checks.value) == [1, .8]
     assert check.condition_met is True
-    assert asymcheck([[0, 1], [1, 20]], method="lr").condition_met is False
-    exact = indep_test([[12, 8], [5, 15]], method="fisher", asymcheck=True)
+    assert asym_check([[0, 1], [1, 20]], method="lr").condition_met is False
+    exact = indep_test([[12, 8], [5, 15]], method="fisher", asym_check=True)
     assert exact.diagnostics.applicable is False
-    assert asymcheck(exact).condition_met is None
+    assert asym_check(exact).condition_met is None
 
 
 def test_mh_hypergeometric_formula_and_book_example():
     tables = np.array([88, 469, 48, 653, 27, 480, 34, 1324]).reshape(
         (2, 2, 2), order="F")
-    check = asymcheck(tables, method="mantel-haenszel")
+    check = asym_check(tables, method="mantel-haenszel")
     assert check.details["variance_sum"] == pytest.approx(41.6369241, rel=1e-8)
-    listed = asymcheck([tables[:, :, i] for i in range(2)],
+    listed = asym_check([tables[:, :, i] for i in range(2)],
                        method="mantel-haenszel")
     assert listed.checks.equals(check.checks)
-    simple = asymcheck([np.ones((2, 2))], method="mantel-haenszel")
+    simple = asym_check([np.ones((2, 2))], method="mantel-haenszel")
     assert simple.details["variance_sum"] == pytest.approx(1/3)
     assert simple.condition_met is False
-    assert asymcheck([np.zeros((2, 2))],
+    assert asym_check([np.zeros((2, 2))],
                      method="mantel-haenszel").condition_met is False
 
 
 def test_rate_pre_attached_post_with_multiple_methods_and_settings():
     methods = ["wald", "exact", "wald", "log"]
-    pre = asymcheck(rate_1s_ci, 12, 100, method=methods,
+    pre = asym_check(rate_1s_ci, 12, 100, method=methods,
                     side="lower", correct=False)
     fit = rate_1s_ci(12, 100, method=methods, side="lower", correct=False,
-                     asymcheck=True)
+                     asym_check=True)
     assert isinstance(pre, AsymCheckResult)
     assert pre.checks.equals(fit.diagnostics.checks)
-    assert pre.checks.equals(asymcheck(fit).checks)
+    assert pre.checks.equals(asym_check(fit).checks)
     assert pre.details == fit.diagnostics.details
-    assert pre.details == asymcheck(fit).details
+    assert pre.details == asym_check(fit).details
     assert pre.method == tuple(methods)
     assert pre.condition_met is False
     assert pre.checks.value.iloc[1] == pytest.approx(1/math.sqrt(12))
-    assert not asymcheck(rate_1s_ci, 0, method="log").applicable
-    assert not asymcheck(rate_1s_ci, 0, method="wald", correct=False).applicable
-    assert asymcheck(rate_1s_ci, 0, method="wald").applicable
+    assert not asym_check(rate_1s_ci, 0, method="log").applicable
+    assert not asym_check(rate_1s_ci, 0, method="wald", correct=False).applicable
+    assert asym_check(rate_1s_ci, 0, method="wald").applicable
     assert "Book Ch. 21" in str(pre)
 
 
@@ -89,24 +89,24 @@ def test_prechecks_do_not_run_inference(monkeypatch):
 
     monkeypatch.setattr(ibist.rates, "_one_rate_limits", fail)
     monkeypatch.setattr(ibist.contingency, "_fisher", fail)
-    assert asymcheck(rate_1s_ci, 12, method="wald").applicable
-    assert not asymcheck(indep_test, [[1, 1], [1, 1]],
+    assert asym_check(rate_1s_ci, 12, method="wald").applicable
+    assert not asym_check(indep_test, [[1, 1], [1, 1]],
                          method="fisher").applicable
 
 
 def test_invalid_inputs_and_postcheck_overrides():
     with pytest.raises(ValueError, match="Unsupported"):
-        asymcheck(sum, [1, 2])
+        asym_check(sum, [1, 2])
     with pytest.raises(ValueError, match="explicit method"):
-        asymcheck([[1, 2], [3, 4]])
+        asym_check([[1, 2], [3, 4]])
     with pytest.raises(ValueError):
-        asymcheck(indep_test, [[0, 0], [1, 2]])
+        asym_check(indep_test, [[0, 0], [1, 2]])
     with pytest.raises(ValueError):
-        asymcheck(rate_1s_ci, 2, exposure=-1)
+        asym_check(rate_1s_ci, 2, exposure=-1)
     with pytest.raises(ValueError, match="overrides"):
-        asymcheck(rate_1s_ci(2), method="wald")
+        asym_check(rate_1s_ci(2), method="wald")
     with pytest.raises(ValueError):
-        indep_test([[1, 1], [1, 1]], asymcheck=1)
+        indep_test([[1, 1], [1, 1]], asym_check=1)
 
 
 CASES = json.loads((Path(__file__).parent / "reference" /
@@ -117,10 +117,10 @@ CASES = json.loads((Path(__file__).parent / "reference" /
 def test_representative_r_diagnostics(case):
     args = case["args"]
     if case["kind"] == "mh":
-        check = asymcheck(args["x"], method="mantel-haenszel")
+        check = asym_check(args["x"], method="mantel-haenszel")
     else:
         fun = indep_test if case["kind"] == "indep" else rate_1s_ci
-        check = asymcheck(fun, **args)
+        check = asym_check(fun, **args)
     expected = case["result"]
     assert check.procedure == expected["procedure"]
     method = expected["method"]

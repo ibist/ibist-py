@@ -2,11 +2,13 @@
 
 ## Cochran--Armitage trend tests
 
-`trend_test()` mirrors R's `trend_test()` and its existing `ca_trend_test()`
-backend. Supply ordered groups as rows of an R-by-2 table; the first column
+`trend_test()` mirrors R's method-based interface. Supply ordered groups as
+rows of an R-by-2 table; the first column
 contains events. Scores default to original row positions. Supply finite,
 strictly increasing scores for unequal spacing. Empty rows are dropped
 after scores are assigned; both outcome columns must have positive totals.
+The current method is `"cochran-armitage"`; the method argument leaves room
+for other trend procedures to be added through the same interface.
 
 ```python
 from ibist import trend_test

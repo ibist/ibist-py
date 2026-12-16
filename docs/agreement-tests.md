@@ -92,9 +92,8 @@ summaries round display values only and retain tiny normal-tail p-values.
 
 ## Compatibility and validation
 
-The R entry point delegates to `cohen_kappa_test()` and preserves its
-inference and positional arguments. The legacy function remains supported
-without deprecation warnings. The book's existing calls require no changes.
+R and Python expose the same public interface. R uses an internal calculation
+helper; Python implements the formulas natively without requiring R.
 
 Independent tests differentiate the kappa estimand under multinomial
 sampling, at both observed probabilities and independent margins. Balanced

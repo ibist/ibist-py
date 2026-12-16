@@ -50,7 +50,7 @@ def or_common_ci(x, *, conf_level=0.95, algorithm="network", side=None,
 
     See Also
     --------
-    or_common_test : Exact conditional test of a specified common null OR.
+    or_common_value_test : Exact conditional test of a specified common OR.
     or_homogeneity_test : Test equality of unspecified stratum ORs.
 
     Notes
@@ -65,7 +65,7 @@ def or_common_ci(x, *, conf_level=0.95, algorithm="network", side=None,
     Network calculation is stable in log space; convolution can underflow
     in extreme tails. A total support exceeding one million points raises
     an error. There is no R runtime dependency. Statistical definitions
-    follow R or_common_ci(); test the specified OR with or_common_test()
+    follow R or_common_ci(); test the specified OR with or_common_value_test()
     and assess equality of unspecified ORs with or_homogeneity_test().
 
     References
@@ -110,8 +110,9 @@ def or_common_ci(x, *, conf_level=0.95, algorithm="network", side=None,
                     null_value=1.0, alternative=alternative)
 
 
-def or_common_test(x, *, theta=1.0, alternative="two.sided") -> TestResult:
-    """Perform an exact conditional test of a specified common null odds ratio.
+def or_common_value_test(x, *, common_value=1.0,
+                         alternative="two.sided") -> TestResult:
+    """Perform an exact conditional test of a specified common odds ratio.
 
     Parameters
     ----------
@@ -119,7 +120,7 @@ def or_common_test(x, *, theta=1.0, alternative="two.sided") -> TestResult:
         Independent strata, with groups in rows and outcomes in columns.
         Wrap a single table in a list. Counts are nonnegative integers and
         deterministic strata, including empty margins, are retained.
-    theta : positive finite number, default 1
+    common_value : positive finite number, default 1
         Null odds ratio in every stratum. Unit odds ratios test conditional
         independence of groups and outcomes within strata.
     alternative : {"two.sided", "greater", "less"}, default "two.sided"
@@ -131,16 +132,17 @@ def or_common_test(x, *, theta=1.0, alternative="two.sided") -> TestResult:
     TestResult
         statistic is the integer sum of observed upper-left counts; p_value
         is exact conditional on every stratum's margins. estimate is the
-        conditional common-OR MLE, independent of theta. null_value stores
-        theta, also reported as parameter in R. df is None; n_strata records
-        the number of strata. Obtain confidence limits with or_common_ci().
+        conditional common-OR MLE, independent of common_value. null_value
+        stores common_value, also reported as parameter in R. df is None;
+        n_strata records the number of strata. Obtain confidence limits with
+        or_common_ci().
         R's convention reports estimate zero for a singleton total support,
         where the common OR is unidentified and every p-value is one.
 
     Raises
     ------
     ValueError
-        If tables, theta, or alternative are invalid, or the total
+        If tables, common_value, or alternative are invalid, or the total
         conditional support exceeds one million points.
 
     See Also
@@ -150,7 +152,7 @@ def or_common_test(x, *, theta=1.0, alternative="two.sided") -> TestResult:
 
     Notes
     -----
-    This follows ibist-R or_common_test(). The network algorithm combines
+    This follows ibist-R or_common_value_test(). The network algorithm combines
     fixed-margin noncentral hypergeometric distributions. Log-space tails
     retain very small representable p-values. At most one million total
     support points are allowed; exceeding this limit raises an error.
@@ -160,7 +162,8 @@ def or_common_test(x, *, theta=1.0, alternative="two.sided") -> TestResult:
     stratum, the one-sided tails agree with Fisher's conditional test.
     Homogeneity of unspecified stratum ORs is assessed by
     or_homogeneity_test(); this function tests their specified null value.
-    At non-unit theta, ibist uses the noncentral hypergeometric extension.
+    At non-unit common_value, ibist uses the noncentral hypergeometric
+    extension.
 
     References
     ----------
@@ -169,18 +172,20 @@ def or_common_test(x, *, theta=1.0, alternative="two.sided") -> TestResult:
 
     Examples
     --------
-    >>> result = or_common_test([[[3, 1], [1, 8]]])
+    >>> result = or_common_value_test([[[3, 1], [1, 8]]])
     >>> round(result.p_value, 4)
     0.1035
     """
-    if isinstance(theta, (bool, np.bool_)) or not isinstance(theta, Real):
-        raise ValueError("theta must be a positive finite number.")
+    if isinstance(common_value, (bool, np.bool_)) or not isinstance(
+            common_value, Real):
+        raise ValueError("common_value must be a positive finite number.")
     try:
-        theta = float(theta)
+        theta = float(common_value)
     except (OverflowError, ValueError):
-        raise ValueError("theta must be a positive finite number.") from None
+        raise ValueError(
+            "common_value must be a positive finite number.") from None
     if not math.isfinite(theta) or theta <= 0:
-        raise ValueError("theta must be a positive finite number.")
+        raise ValueError("common_value must be a positive finite number.")
     if not isinstance(alternative, str) or alternative not in (
             "two.sided", "greater", "less"):
         raise ValueError("alternative must be two.sided, greater, or less.")

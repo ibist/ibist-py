@@ -6,7 +6,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from .asymcheck import _CHECK_COLUMNS, _result
+from .asym_check import _CHECK_COLUMNS, _result
 from .contingency import _flag
 from .odds_ratio import _probability, _validate_table
 from .results import _ci_orientation

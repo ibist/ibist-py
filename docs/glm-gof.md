@@ -4,13 +4,13 @@
 statsmodels GLM result, from either the array or formula interface.
 
 ```python
-from ibist import asymcheck, glm_gof
+from ibist import asym_check, glm_gof
 
 # fit is a converged statsmodels GLM result
-pre = asymcheck(glm_gof, fit, method="pearson")
-result = glm_gof(fit, method="pearson", asymcheck=True)
+pre = asym_check(glm_gof, fit, method="pearson")
+result = glm_gof(fit, method="pearson", asym_check=True)
 result.diagnostics
-post = asymcheck(result)
+post = asym_check(result)
 
 results = glm_gof(fit, method=["pearson", "deviance"])
 results.to_frame()

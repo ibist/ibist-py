@@ -15,7 +15,7 @@ _CHECK_COLUMNS = ("method", "criterion", "value", "threshold", "comparison",
 
 @dataclass(frozen=True, repr=False)
 class AsymCheckResult:
-    """Method-specific approximation diagnostics, matching ibist_asymcheck.
+    """Method-specific approximation diagnostics, matching ibist_asym_check.
 
     procedure, method identify the inference; applicable is false for exact
     procedures. checks returns a fresh DataFrame with method, criterion,
@@ -65,7 +65,7 @@ class AsymCheckResult:
         return self.summary()
 
 
-def asymcheck(object, *args, method=None, **kwargs):
+def asym_check(object, *args, method=None, **kwargs):
     """Check approximation diagnostics before or after inference.
 
     Parameters
@@ -105,7 +105,7 @@ def asymcheck(object, *args, method=None, **kwargs):
 
     Notes
     -----
-    Matches R asymcheck(). Following the book, 2x2 tests require all expected
+    Matches R asym_check(). Following the book, 2x2 tests require all expected
     counts >=5; larger tables use minimum >=1 and fraction >=5 of at least .8.
     These Pearson heuristics do not prove
     G-squared accuracy. Mantel-Haenszel retains R's legacy sum of conditional
@@ -152,11 +152,11 @@ def asymcheck(object, *args, method=None, **kwargs):
 
     Examples
     --------
-    >>> from ibist import asymcheck, indep_test, rate_1s_ci
-    >>> asymcheck(indep_test, [[12, 8], [5, 15]]).condition_met
+    >>> from ibist import asym_check, indep_test, rate_1s_ci
+    >>> asym_check(indep_test, [[12, 8], [5, 15]]).condition_met
     True
-    >>> fit = rate_1s_ci(12, 100, method="wald", asymcheck=True)
-    >>> asymcheck(fit).applicable
+    >>> fit = rate_1s_ci(12, 100, method="wald", asym_check=True)
+    >>> asym_check(fit).applicable
     True
     """
     from .contingency import TestResult, indep_test
@@ -192,7 +192,7 @@ def asymcheck(object, *args, method=None, **kwargs):
         bound.apply_defaults()
         values = bound.arguments
         from .contingency import _flag
-        _flag(values.pop("asymcheck"), "asymcheck")
+        _flag(values.pop("asym_check"), "asym_check")
         if object in adapters:
             return _book_ci(adapters[object], **values)
         if object is rate_test:
@@ -241,7 +241,7 @@ def asymcheck(object, *args, method=None, **kwargs):
         return _mh(object)
     function = (indep_test if isinstance(method, str) and
                 method in ("pearson", "lr", "fisher") else rate_1s_ci)
-    return asymcheck(function, object, *args, method=method, **kwargs)
+    return asym_check(function, object, *args, method=method, **kwargs)
 
 
 def _result(procedure, method, applicable, rows, details, notes,

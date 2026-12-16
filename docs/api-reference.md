@@ -7,12 +7,12 @@ functions, references, and executable examples. Read them in Python with:
 ```python
 import ibist
 
-help(ibist.or_common_test)
+help(ibist.or_common_value_test)
 help(ibist.prop_1s_ci)
 help(ibist.datasets.load)
 ```
 
-From a shell, use `python -m pydoc ibist.or_common_test`. These commands
+From a shell, use `python -m pydoc ibist.or_common_value_test`. These commands
 describe the installed version; consult the changelog for release scope.
 
 Docstrings follow [PEP 257][pep257] for general conventions and
@@ -35,7 +35,7 @@ each function and its guide.
 | `or_2x2_ci()` | `or_2x2_ci()` | [Odds ratios][odds] |
 | `or_paired_ci()` | `or_paired_ci()` | [Paired and exact][paired] |
 | `or_common_ci()` | `or_common_ci()` | [Paired and exact][paired] |
-| `or_common_test()` | `or_common_test()` | [Paired and exact][paired] |
+| `or_common_value_test()` | `or_common_value_test()` | [Paired and exact][paired] |
 | `or_homogeneity_test()` | `or_homogeneity_test()` | [Tables][tables] |
 | `rr_2x2_ci()` | `rr_2x2_ci()` | [Risk ratios and rates][rates] |
 | `rate_1s_ci()` | `rate_1s_ci()` | [Risk ratios and rates][rates] |
@@ -51,7 +51,7 @@ each function and its guide.
 | `power_p2s_test()` | `power_p2s_test()` | [Trend and power][design] |
 | `power_r1s_test()` | `power_r1s_test()` | [Trend and power][design] |
 | `power_r2s_test()` | `power_r2s_test()` | [Trend and power][design] |
-| `asymcheck()` | `asymcheck()` | [Approximation diagnostics][asym] |
+| `asym_check()` | `asym_check()` | [Approximation diagnostics][asym] |
 | `glm_gof()` | `glm_gof()` | [GLM goodness of fit][glm] |
 
 ## Shared conventions
@@ -91,7 +91,7 @@ values, and the common R export workflow.
 [association]: association-tests.md
 [agreement]: agreement-tests.md
 [design]: trend-and-power.md
-[asym]: asymcheck.md
+[asym]: asym_check.md
 [glm]: glm-gof.md
 [pep257]: https://peps.python.org/pep-0257/
 [numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html

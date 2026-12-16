@@ -9,7 +9,8 @@ from scipy.stats import norm
 from .contingency import TestResult, _flag, _table
 
 
-def trend_test(x, *, scores=None, alternative="two.sided", exact=False):
+def trend_test(x, *, method="cochran-armitage", scores=None,
+               alternative="two.sided", exact=False):
     """Test a linear trend in event proportions across ordered groups.
 
     Parameters
@@ -18,6 +19,9 @@ def trend_test(x, *, scores=None, alternative="two.sided", exact=False):
         Nonnegative integer counts. Ordered groups are rows; the first
         column contains events. Both columns and at least two rows must
         have positive totals. Counts and total must not exceed 2**53-1.
+    method : {"cochran-armitage"}, default "cochran-armitage"
+        Trend test to use. This argument allows other trend methods to be
+        added through this interface in the future.
     scores : one-dimensional array_like, optional
         Finite strictly increasing scores for the original rows. Defaults
         to 1, ..., R, retaining positions when empty rows are dropped.
@@ -37,8 +41,9 @@ def trend_test(x, *, scores=None, alternative="two.sided", exact=False):
     Raises
     ------
     ValueError
-        If inputs are invalid or Python's exact calculation exceeds one
-        million intermediate states. It never silently uses an approximation.
+        If inputs are invalid, the method is unsupported, or Python's exact
+        calculation exceeds one million intermediate states. It never
+        silently uses an approximation.
 
     See Also
     --------
@@ -46,8 +51,8 @@ def trend_test(x, *, scores=None, alternative="two.sided", exact=False):
 
     Notes
     -----
-    Matches R trend_test() and its supported ca_trend_test() backend. Exact
-    inference conditions on both margins. Tails include the observed score;
+    Matches R trend_test(). The Cochran-Armitage method conditions on both
+    margins for exact inference. Tails include the observed score;
     two-sided p-values double the smaller tail, capped at one. The reported
     Z always uses the asymptotic Cochran--Armitage variance, including when
     its p-value is exact. This variance differs from a finite-population
@@ -72,6 +77,8 @@ def trend_test(x, *, scores=None, alternative="two.sided", exact=False):
     >>> trend_test([[2, 0], [1, 1], [0, 2]], exact=True).estimate is None
     True
     """
+    if method != "cochran-armitage":
+        raise ValueError("method must be 'cochran-armitage'")
     exact = _flag(exact, "exact")
     if not isinstance(alternative, str) or alternative not in (
             "two.sided", "greater", "less"):

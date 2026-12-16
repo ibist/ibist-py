@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 if TYPE_CHECKING:
-    from .asymcheck import AsymCheckResult
+    from .asym_check import AsymCheckResult
 
 
 @dataclass(frozen=True)
@@ -33,7 +33,7 @@ class CIResult:
     arrays, DataFrames, input tables, and sample proportions are copies.
     Optional diagnostics stores a separate AsymCheckResult.
     Supported CI functions retain original inputs and settings for
-    asymcheck(result), even without attached diagnostics.
+    asym_check(result), even without attached diagnostics.
     """
 
     estimate: float | np.ndarray

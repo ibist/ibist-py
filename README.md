@@ -52,9 +52,9 @@ sample sizes or other design parameters. See
 `power_r1s_test()` and `power_r2s_test()` provide normal-approximation
 Poisson rate power with explicit follow-up and unequal group allocation.
 
-`asymcheck()` provides pre- and post-inference approximation diagnostics.
-Supported tests and intervals also accept `asymcheck=True` to attach them.
-See [approximation diagnostics](docs/asymcheck.md) for methods and criteria.
+`asym_check()` provides pre- and post-inference approximation diagnostics.
+Supported tests and intervals also accept `asym_check=True` to attach them.
+See [approximation diagnostics](docs/asym_check.md) for methods and criteria.
 
 `glm_gof(fit)` checks binomial and Poisson GLMs, with additional
 Hosmer-Lemeshow, Osius-Rojek, and Stukel methods for binary logistic models.
@@ -171,7 +171,7 @@ convention. Wang runs the C++ core shared with R through a native binding;
 source installs need a C++ compiler, and R is not required. See
 [paired and exact intervals](docs/paired-and-exact-intervals.md).
 
-`or_common_test(tables, theta=1, alternative="two.sided")` tests a specified
-common null odds ratio, using the same fixed-margin distribution as
+`or_common_value_test(tables, common_value=1, alternative="two.sided")` tests
+a specified common odds ratio, using the same fixed-margin distribution as
 `or_common_ci()`. Its two-sided p-value doubles the smaller inclusive tail;
 see [paired and exact intervals](docs/paired-and-exact-intervals.md).

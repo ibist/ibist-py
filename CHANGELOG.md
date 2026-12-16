@@ -8,7 +8,7 @@
   Require statsmodels for fitted GLM objects; validate published SAS
   examples, independent formulas, and eight representative R cases.
 
-- Add shared `asymcheck()` pre/post diagnostics and optional attachment to
+- Add shared `asym_check()` pre/post diagnostics and optional attachment to
   independence tests and one-rate intervals. Add stratified Mantel-Haenszel
   screening, preserve the legacy R wrapper, and compare 14 R cases.
 
@@ -43,7 +43,7 @@
   notes, related functions, references, and executable examples. Expand
   dataset-loading help and add an API index mapping Python functions to R.
 
-- Add `or_common_test()` with R's common-null odds ratio, inclusive one-sided
+- Add `or_common_value_test()` with R's common-null odds ratio, inclusive one-sided
   tails, doubled-smaller-tail two-sided p-values, and conditional MLE.
   Validate using direct enumeration, exact null rejection probabilities,
   primary-paper examples, tiny tails, and 456 R comparison cases.

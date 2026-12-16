@@ -1,6 +1,6 @@
 # Approximation diagnostics
 
-`asymcheck()` checks the book's method-specific approximation guidelines.
+`asym_check()` checks the book's method-specific approximation guidelines.
 It reports quantities, thresholds, and whether the guidelines are met.
 Positive cells or nonzero variance alone do not establish adequacy.
 Passing a guideline does not guarantee coverage or approximation accuracy.
@@ -8,13 +8,13 @@ Passing a guideline does not guarantee coverage or approximation accuracy.
 ## Before and after inference
 
 ```python
-from ibist import asymcheck, rr_2x2_ci
+from ibist import asym_check, rr_2x2_ci
 
 table = [[38, 62], [267, 717]]
-pre = asymcheck(rr_2x2_ci, table, method=["katz", "koopman"])
-fit = rr_2x2_ci(table, method=["katz", "koopman"], asymcheck=True)
+pre = asym_check(rr_2x2_ci, table, method=["katz", "koopman"])
+fit = rr_2x2_ci(table, method=["katz", "koopman"], asym_check=True)
 attached = fit.diagnostics
-post = asymcheck(fit)
+post = asym_check(fit)
 ```
 
 R uses `rr_2x2_ci`, `TRUE`, and `fit$diagnostics`. All attached options
@@ -81,7 +81,7 @@ input overrides raise errors.
 
 ## Results and interpretation
 
-`AsymCheckResult` corresponds to R's `ibist_asymcheck`: `procedure`, `method`,
+`AsymCheckResult` corresponds to R's `ibist_asym_check`: `procedure`, `method`,
 `applicable`, `checks`, `details`, `notes`, and `condition_met` (`condition.met`
 in R). Criterion tables record method, quantity, threshold, comparison,
 and result. CI checks also identify zero-based input/sample indices
@@ -101,7 +101,7 @@ Chapters 11–12, 14–15, and 21–22 supply the criteria. [R stats][rstats]
 also documents Cochran expected-count guidance; [NIST][poisson] gives the
 Poisson skewness formula.
 
-The R exporter `data-raw/export-python-book-asymcheck-reference.R` supplies
+The R exporter `data-raw/export-python-book-asym_check-reference.R` supplies
 15 representative cases with revision and source hashes. Examples include
 OSA 16/40, VF 38/100 versus 267/984, AF observed 411 against null expected
 307.02, and the MI/low-HDL rate examples. Existing 14 independence/MH/rate

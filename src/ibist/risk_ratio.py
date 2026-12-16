@@ -15,7 +15,7 @@ from .results import CIResult, ConfidenceInterval, _ci_orientation
 
 def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
               alternative=None, side=None, tol=1e-8,
-              asymcheck=False) -> CIResult:
+              asym_check=False) -> CIResult:
     """Calculate confidence intervals for the first risk divided by the second.
 
     Parameters
@@ -39,9 +39,9 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
     tol : float, default 1e-8
         Positive absolute root tolerance on the log risk-ratio scale.
 
-    asymcheck : bool, default False
+    asym_check : bool, default False
         Attach the book's approximation checks in result.diagnostics.
-        See asymcheck() for criteria, sources, and interpretation.
+        See asym_check() for criteria, sources, and interpretation.
 
     Returns
     -------
@@ -69,7 +69,7 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
     this guideline does not guarantee coverage. Root tolerance must be
     strictly between zero and one, matching R.
 
-    Original counts and settings are retained for asymcheck(result), even
+    Original counts and settings are retained for asym_check(result), even
     when attached diagnostics are not requested. Pre-checks run no inference;
     diagnostics do not change methods, p-values, or confidence limits.
 
@@ -95,7 +95,7 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
     1.4
     """
     from .contingency import _flag
-    asymcheck = _flag(asymcheck, "asymcheck")
+    asym_check = _flag(asym_check, "asym_check")
     side, alternative = _ci_orientation(side, alternative)
     table = _validate_table(x)
     if any(isinstance(v, (bool, np.bool_))
@@ -138,7 +138,7 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
                     null_value=1.0, alternative=alternative,
                     _sample_counts=samples)
     from ._asymcheck_book import _attach
-    return _attach(result, "rr", asymcheck, x=table, method=methods,
+    return _attach(result, "rr", asym_check, x=table, method=methods,
                    conf_level=conf_level, side=side, tol=tol)
 
 

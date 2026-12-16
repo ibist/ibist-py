@@ -58,8 +58,7 @@ def agreement_test(x, *, weights="unweighted", conf_level=0.95,
 
     Notes
     -----
-    Definitions and defaults follow R agreement_test(), which delegates to
-    the supported cohen_kappa_test() entry point. For observed weighted
+    Definitions and defaults follow R agreement_test(). For observed weighted
     agreement Po and chance agreement Pe from independent margins,
     kappa=(Po-Pe)/(1-Pe). Linear weights are 1-abs(i-j)/(K-1); quadratic
     Fleiss--Cohen weights are 1-((i-j)/(K-1))**2. Relabeling categories does

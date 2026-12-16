@@ -15,7 +15,7 @@ from .results import CIResult, ConfidenceInterval, _ci_orientation
 def or_2x2_ci(x, *, conf_level: float = 0.95,
               method: str | Sequence[str] = "wald", midp: bool = False,
               tol: float = 1e-8, side=None, alternative=None,
-              asymcheck=False) -> CIResult:
+              asym_check=False) -> CIResult:
     """Estimate an odds ratio and calculate one or more confidence intervals.
 
     Parameters
@@ -48,9 +48,9 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
         Absolute root-finding tolerance on the log odds-ratio scale. BP
         limits can occur at jumps in the probability-ordered p-value.
 
-    asymcheck : bool, default False
+    asym_check : bool, default False
         Attach the book's approximation checks in result.diagnostics.
-        See asymcheck() for criteria, sources, and interpretation.
+        See asym_check() for criteria, sources, and interpretation.
 
     Returns
     -------
@@ -80,7 +80,7 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
     check; mid-p does not guarantee coverage. Positive original row totals
     are needed to define the observed sample proportions for this check.
 
-    Original counts and settings are retained for asymcheck(result), even
+    Original counts and settings are retained for asym_check(result), even
     when attached diagnostics are not requested. Pre-checks run no inference;
     diagnostics do not change methods, p-values, or confidence limits.
 
@@ -111,7 +111,7 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
     8.556
     """
     from .contingency import _flag
-    asymcheck = _flag(asymcheck, "asymcheck")
+    asym_check = _flag(asym_check, "asym_check")
     side, alternative = _ci_orientation(side, alternative)
     tab = _validate_table(x)
     conf_level = _probability(conf_level, "conf_level")
@@ -166,7 +166,7 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
     result = CIResult(estimate, tuple(intervals), conf_level, "odds ratio", 1.0,
                     midp=bool(midp), alternative=alternative)
     from ._asymcheck_book import _attach
-    return _attach(result, "or", asymcheck, x=tab, method=methods,
+    return _attach(result, "or", asym_check, x=tab, method=methods,
                    conf_level=conf_level, midp=bool(midp), side=side, tol=tol)
 
 

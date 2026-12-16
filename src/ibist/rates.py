@@ -16,7 +16,7 @@ from .risk_ratio import _alternative, _methods
 
 def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
                correct=True, alternative=None, side=None,
-               asymcheck=False) -> CIResult:
+               asym_check=False) -> CIResult:
     """Estimate a Poisson rate and return one or more confidence intervals.
 
     Parameters
@@ -39,7 +39,7 @@ def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
     alternative : {"two.sided", "less", "greater"}, optional
         Compatibility alias: greater selects lower, less selects upper.
         Conflicting side and alternative values raise an error.
-    asymcheck : bool, default False
+    asym_check : bool, default False
         Attach the book's approximation checks in result.diagnostics:
         Wald observed x >= 50; log-Wald and uncorrected score x >= 10.
         WH and corrected score have no binary cutoff in the book.
@@ -90,7 +90,7 @@ def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
     counts, exposures = _rate_inputs(x, exposure, lengths=(1,))
     conf_level = _probability(conf_level, "conf_level")
     correct = _flag(correct, "correct")
-    asymcheck = _flag(asymcheck, "asymcheck")
+    asym_check = _flag(asym_check, "asym_check")
     _alternative(alternative)
     methods = _methods(method, ("exact", "score", "wh", "wald", "log"))
     count, time = int(counts[0]), float(exposures[0])
@@ -102,8 +102,8 @@ def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
         lower, upper = _bounds(limits, alternative)
         intervals.append(ConfidenceInterval(name, lower, upper))
     diagnostics = None
-    if asymcheck:
-        from .asymcheck import _rate
+    if asym_check:
+        from .asym_check import _rate
         diagnostics = _rate(count, time, conf_level, methods, correct,
                              alternative, side)
     return CIResult(count / time, tuple(intervals), conf_level,
@@ -112,7 +112,7 @@ def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
 
 
 def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
-               alternative=None, side=None, asymcheck=False) -> CIResult:
+               alternative=None, side=None, asym_check=False) -> CIResult:
     """Estimate a ratio of two independent Poisson rates.
 
     Parameters
@@ -137,9 +137,9 @@ def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
         Compatibility alias: greater selects lower, less selects upper.
         Conflicting side and alternative values raise an error.
 
-    asymcheck : bool, default False
+    asym_check : bool, default False
         Attach the book's approximation checks in result.diagnostics.
-        See asymcheck() for criteria, sources, and interpretation.
+        See asym_check() for criteria, sources, and interpretation.
 
     Returns
     -------
@@ -167,7 +167,7 @@ def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
     conditioning on the total: n*p_hat*(1-p_hat) >= 5. Exact intervals need
     no asymptotic check. These are guidelines, not coverage guarantees.
 
-    Original counts and settings are retained for asymcheck(result), even
+    Original counts and settings are retained for asym_check(result), even
     when attached diagnostics are not requested. Pre-checks run no inference;
     diagnostics do not change methods, p-values, or confidence limits.
 
@@ -195,7 +195,7 @@ def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
     >>> float(result.conf_int[0, 0])
     0.0
     """
-    asymcheck = _flag(asymcheck, "asymcheck")
+    asym_check = _flag(asym_check, "asym_check")
     side, alternative = _ci_orientation(side, alternative)
     counts, exposures = _rate_inputs(x, exposure, lengths=(2,))
     if not np.any(counts):
@@ -232,12 +232,12 @@ def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
                     alternative=alternative,
                     _rate_data=_metadata(counts, exposures))
     from ._asymcheck_book import _attach
-    return _attach(result, "rate2", asymcheck, x=counts, exposure=exposures,
+    return _attach(result, "rate2", asym_check, x=counts, exposure=exposures,
                    method=methods, conf_level=conf_level, side=side)
 
 
 def rate_test(x, exposure=1.0, *, r=1.0, alternative="two.sided",
-              conf_level=0.95, correct=True, asymcheck=False) -> TestResult:
+              conf_level=0.95, correct=True, asym_check=False) -> TestResult:
     """Normal-approximation test for one or two Poisson rates.
 
     Parameters
@@ -262,9 +262,9 @@ def rate_test(x, exposure=1.0, *, r=1.0, alternative="two.sided",
         Apply the directional half-count correction for one sample or
         capped Yates correction for the two-sample conditional test.
 
-    asymcheck : bool, default False
+    asym_check : bool, default False
         Attach the book's approximation checks in result.diagnostics.
-        See asymcheck() for criteria, sources, and interpretation.
+        See asym_check() for criteria, sources, and interpretation.
 
     Returns
     -------
@@ -301,7 +301,7 @@ def rate_test(x, exposure=1.0, *, r=1.0, alternative="two.sided",
     where n=x1+x2 and pi0=T1/(T1+T2) (Chapter 22). These check the test, not its
     accompanying confidence interval, and are not accuracy guarantees.
 
-    Original counts and settings are retained for asymcheck(result), even
+    Original counts and settings are retained for asym_check(result), even
     when attached diagnostics are not requested. Pre-checks run no inference;
     diagnostics do not change methods, p-values, or confidence limits.
 
@@ -329,7 +329,7 @@ def rate_test(x, exposure=1.0, *, r=1.0, alternative="two.sided",
     >>> round(rate_test([12, 5], [100, 80]).estimate, 2)
     1.92
     """
-    asymcheck = _flag(asymcheck, "asymcheck")
+    asym_check = _flag(asym_check, "asym_check")
     counts, exposures = _rate_inputs(x, exposure)
     conf_level = _probability(conf_level, "conf_level")
     correct = _flag(correct, "correct")
@@ -380,7 +380,7 @@ def rate_test(x, exposure=1.0, *, r=1.0, alternative="two.sided",
                       estimate_name=name,
                       _rate_data=_metadata(counts, exposures))
     from ._asymcheck_book import _attach
-    return _attach(result, "rate-test", asymcheck, x=counts, exposure=exposures,
+    return _attach(result, "rate-test", asym_check, x=counts, exposure=exposures,
                    r=r, conf_level=conf_level, alternative=alternative,
                    correct=correct)
 

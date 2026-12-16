@@ -10,7 +10,7 @@ import pandas as pd
 from scipy.special import logit, xlogy
 from scipy.stats import chi2
 
-from .asymcheck import _result
+from .asym_check import _result
 from .contingency import TestResult, _digits, _flag
 
 
@@ -54,7 +54,7 @@ class GLMGOFResults(Sequence):
         return self.summary()
 
 
-def glm_gof(fit, *, method="pearson", g=10, asymcheck=False):
+def glm_gof(fit, *, method="pearson", g=10, asym_check=False):
     """Test goodness of fit of a fitted binomial or Poisson GLM.
 
     Parameters
@@ -72,7 +72,7 @@ def glm_gof(fit, *, method="pearson", g=10, asymcheck=False):
         Requested Hosmer-Lemeshow groups, >=3. Probability ties stay together;
         actual groups may be fewer. Ties use 14 significant digits.
         Nondefault g requires that method.
-    asymcheck : bool, default False
+    asym_check : bool, default False
         Attach method-specific approximation diagnostics. All methods here
         are asymptotic. Adequacy is unassessed pending stabilized R checks.
 
@@ -97,7 +97,7 @@ def glm_gof(fit, *, method="pearson", g=10, asymcheck=False):
 
     See Also
     --------
-    asymcheck : Standalone pre- and post-inference approximation diagnostics.
+    asym_check : Standalone pre- and post-inference approximation diagnostics.
 
     Notes
     -----
@@ -146,7 +146,7 @@ def glm_gof(fit, *, method="pearson", g=10, asymcheck=False):
     >>> result.df
     1
     """
-    asymcheck = _flag(asymcheck, "asymcheck")
+    asym_check = _flag(asym_check, "asym_check")
     data = _data(fit)
     methods = _methods(method, g, data)
     results = []
@@ -165,7 +165,7 @@ def glm_gof(fit, *, method="pearson", g=10, asymcheck=False):
             f"GLM {name} goodness-of-fit test", df=parts["df"],
             observed=observed, expected=expected, test_method=name,
             family=data["family"], link=data["link"],
-            diagnostics=check if asymcheck else None, _gof_diagnostics=check))
+            diagnostics=check if asym_check else None, _gof_diagnostics=check))
     return results[0] if len(results) == 1 else GLMGOFResults(tuple(results))
 
 
@@ -361,8 +361,8 @@ def _combine(checks):
                    dict(methods=tuple(c.details for c in checks)), notes)
 
 
-def _precheck(fit, *, method="pearson", g=10, asymcheck=False):
-    _flag(asymcheck, "asymcheck")
+def _precheck(fit, *, method="pearson", g=10, asym_check=False):
+    _flag(asym_check, "asym_check")
     data = _data(fit)
     return _combine([_check(data, m, _parts(data, m, g, validate=False))
                      for m in _methods(method, g, data)])
