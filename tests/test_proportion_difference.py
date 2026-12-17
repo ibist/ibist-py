@@ -164,7 +164,7 @@ def test_low_confidence_one_sided_bounds_match_signed_direction(method):
 def test_method_order_flags_and_copied_sample_metadata():
     result = prop_2s_ci([9, 3], [10, 10], method=["brown-li", "wald", "brown-li"],
                         correct=True, alternative="greater")
-    assert result.methods == ("brown-li", "wald-cc", "brown-li")
+    assert result.methods == ("brown-li", "wald-corrected", "brown-li")
     frame = result.to_frame()
     assert frame.index.name == "method" and list(frame.columns) == ["lower", "upper"]
     assert frame.attrs["alternative"] == "greater"

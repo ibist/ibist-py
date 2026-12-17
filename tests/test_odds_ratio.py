@@ -33,8 +33,8 @@ def test_wald_and_gart_against_direct_formulas():
 def test_baptista_pike_published_fagerland_example():
     # Fagerland (2012), Stata Journal 12, 505--514, worked mercii example.
     # Printed endpoints reflect the article's numerical inversion precision.
-    exact = or_2x2_ci([[7, 27], [1, 33]], method="bp")
-    midp = or_2x2_ci([[7, 27], [1, 33]], method="bp", midp=True)
+    exact = or_2x2_ci([[7, 27], [1, 33]], method="baptista-pike")
+    midp = or_2x2_ci([[7, 27], [1, 33]], method="baptista-pike", midp=True)
     np.testing.assert_allclose(exact.conf_int[0], [1.000, 195.495], atol=.004)
     np.testing.assert_allclose(midp.conf_int[0], [1.328, 98.838], atol=.003)
 
@@ -71,7 +71,7 @@ def test_sparse_cornfield_roots_and_midp_ties(midp):
         assert result.intervals[0].upper == pytest.approx(1)
     conditional = _ConditionalTable(np.array([[0, 2], [2, 0]]))
     expected = 1 / 6 if midp else fisher_exact([[0, 2], [2, 0]]).pvalue
-    assert conditional.pvalue(0, "bp", midp) == pytest.approx(expected)
+    assert conditional.pvalue(0, "baptista-pike", midp) == pytest.approx(expected)
 
 
 def test_conditional_probabilities_against_scipy():
@@ -83,7 +83,7 @@ def test_conditional_probabilities_against_scipy():
         np.testing.assert_allclose(probabilities, expected,
                                    rtol=1e-11, atol=1e-15)
     expected_p = fisher_exact(table).pvalue
-    assert model.pvalue(0, "bp", False) == pytest.approx(expected_p)
+    assert model.pvalue(0, "baptista-pike", False) == pytest.approx(expected_p)
 
 
 def test_huge_margins_with_small_support_against_exact_integer_weights():
@@ -103,7 +103,7 @@ def test_exact_conditional_coverage_by_enumerating_tables():
     # every table whose interval covers theta; no simulated coverage estimate.
     support = np.arange(5)
     intervals = {}
-    for method in ["cornfield", "bp"]:
+    for method in ["cornfield", "baptista-pike"]:
         intervals[method] = np.array([
             or_2x2_ci([[int(x), int(4 - x)], [int(4 - x), int(1 + x)]],
                       method=method).conf_int[0] for x in support
@@ -119,7 +119,7 @@ def test_exact_conditional_coverage_by_enumerating_tables():
 def test_cell_rearrangements_reciprocate_limits():
     table = np.array([[7, 27], [1, 33]])
     for midp in [False, True]:
-        for method in ["wald", "gart", "cornfield", "bp"]:
+        for method in ["wald", "gart", "cornfield", "baptista-pike"]:
             result = or_2x2_ci(table, method=method, midp=midp)
             transpose = or_2x2_ci(table.T, method=method, midp=midp)
             reverse = or_2x2_ci(table[::-1], method=method, midp=midp)
@@ -137,7 +137,8 @@ REFERENCE = json.loads(REFERENCE_PATH.read_text())
 @pytest.mark.parametrize("case", REFERENCE["cases"], ids=lambda case:
                          f"{case['name']}-{case['conf_level']}-{case['midp']}")
 def test_matches_r_reference_cases(case):
-    methods = [ci["method"].split("-")[0] for ci in case["intervals"]]
+    methods = [ci["method"].removesuffix("-exact").removesuffix("-midp")
+               for ci in case["intervals"]]
     result = or_2x2_ci(case["table"], conf_level=case["conf_level"],
                        method=methods, midp=case["midp"])
     expected = [[float(ci["lower"]), float(ci["upper"])]
@@ -177,12 +178,12 @@ def test_rejects_invalid_methods(method):
 
 
 def test_boundary_estimates_and_degenerate_tables():
-    assert or_2x2_ci([[0, 2], [3, 4]], method="bp").estimate == 0
-    assert math.isinf(or_2x2_ci([[1, 0], [3, 4]], method="bp").estimate)
+    assert or_2x2_ci([[0, 2], [3, 4]], method="baptista-pike").estimate == 0
+    assert math.isinf(or_2x2_ci([[1, 0], [3, 4]], method="baptista-pike").estimate)
     assert math.isnan(or_2x2_ci([[0, 0], [3, 4]], method="gart").estimate)
     with pytest.raises(ValueError, match="positive cells"):
         or_2x2_ci([[0, 2], [3, 4]])
-    for method in ["cornfield", "bp"]:
+    for method in ["cornfield", "baptista-pike"]:
         with pytest.raises(ValueError, match="positive row and column"):
             or_2x2_ci([[0, 0], [3, 4]], method=method)
 

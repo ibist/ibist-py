@@ -39,7 +39,7 @@ def test_expected_count_boundaries_and_fisher_nonapplicability():
     assert not caught
     assert list(check.checks.value) == [1, .8]
     assert check.condition_met is True
-    assert asym_check([[0, 1], [1, 20]], method="lr").condition_met is False
+    assert asym_check([[0, 1], [1, 20]], method="likelihood-ratio").condition_met is False
     exact = indep_test([[12, 8], [5, 15]], method="fisher", asym_check=True)
     assert exact.diagnostics.applicable is False
     assert asym_check(exact).condition_met is None

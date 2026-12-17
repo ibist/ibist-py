@@ -6,10 +6,10 @@ from ibist import or_2x2_ci
 
 
 def test_multiple_method_table_preserves_values_and_labels():
-    result = or_2x2_ci([[7, 27], [1, 33]], method=["wald", "bp"], midp=True)
+    result = or_2x2_ci([[7, 27], [1, 33]], method=["wald", "baptista-pike"], midp=True)
     frame = result.to_frame()
     assert isinstance(frame, pd.DataFrame)
-    assert frame.index.tolist() == ["wald", "bp-midp"]
+    assert frame.index.tolist() == ["wald", "baptista-pike-midp"]
     assert frame.columns.tolist() == ["lower", "upper"]
     np.testing.assert_array_equal(frame.to_numpy(), result.conf_int)
     assert frame.attrs["estimate"] == result.estimate
@@ -18,10 +18,10 @@ def test_multiple_method_table_preserves_values_and_labels():
 
 
 def test_summary_rounds_presentation_only():
-    result = or_2x2_ci([[7, 27], [1, 33]], method=["wald", "bp"])
+    result = or_2x2_ci([[7, 27], [1, 33]], method=["wald", "baptista-pike"])
     before = result.conf_int.copy()
     summary = result.summary()
-    assert "8.556" in summary and "bp-exact" in summary
+    assert "8.556" in summary and "baptista-pike-exact" in summary
     np.testing.assert_array_equal(before, result.conf_int)
     copy = result.conf_int
     copy[0, 0] = -1

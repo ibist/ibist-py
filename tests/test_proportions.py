@@ -148,7 +148,8 @@ def test_vector_trial_counts_and_duplicate_method_requests():
 def test_correction_and_midp_flags_affect_only_applicable_rows():
     result = prop_1s_ci(5, 40, method=["wilson", "wald", "clopper-pearson", "blaker"],
                         correct=True, midp=True)
-    assert result.methods == ("wilson-cc", "wald-cc", "clopper-pearson-midp", "blaker")
+    assert result.methods == ("wilson-corrected", "wald-corrected",
+                              "clopper-pearson-midp", "blaker")
     for i, (method, correct, midp) in enumerate([
         ("wilson", True, False), ("wald", True, False),
         ("clopper-pearson", False, True), ("blaker", False, False),
@@ -157,7 +158,8 @@ def test_correction_and_midp_flags_affect_only_applicable_rows():
             5, 40, method=method, correct=correct, midp=midp
         ).conf_int[0])
     for kwargs in (dict(method="blaker", correct=True), dict(midp=True),
-                   dict(method="midp"), dict(method="wilsoncc"), dict(method=[])):
+                   dict(method="midp"),
+                   dict(method="wilson-corrected"), dict(method=[])):
         with pytest.raises(ValueError):
             prop_1s_ci(5, 40, **kwargs)
 

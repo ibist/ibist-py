@@ -65,7 +65,7 @@ power; otherwise the dominant-tail approximation follows base R conventions.
 | `exact_method` | Rejection rule |
 | --- | --- |
 | `quantile` | Fixed critical counts from binomial quantiles |
-| `cp` | Inclusive exact binomial tails; central two-sided ordering |
+| `clopper-pearson` | Inclusive exact binomial tails; central two-sided ordering |
 | `midp` | Deterministic rejection based on central mid-p values |
 | `midp-rand` | Quantile boundaries with half rejection mass at boundaries |
 

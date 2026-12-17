@@ -42,7 +42,7 @@ def test_yates_cap_does_not_overcorrect_near_independence():
 
 
 def test_lr_uses_zero_cell_convention_and_independent_normal_tail():
-    result = indep_test([[0, 20], [10, 10]], method="lr")
+    result = indep_test([[0, 20], [10, 10]], method="likelihood-ratio")
     statistic = 2 * (20 * np.log(4 / 3) + 10 * np.log(2) + 10 * np.log(2 / 3))
     assert result.statistic == pytest.approx(statistic)
     assert result.p_value == pytest.approx(2 * norm.sf(np.sqrt(statistic)))
@@ -51,7 +51,7 @@ def test_lr_uses_zero_cell_convention_and_independent_normal_tail():
 
 def test_lr_matches_poisson_loglinear_deviance_and_retains_small_pvalue():
     tab = np.array([[109, 68, 14], [72, 79, 37], [9, 42, 139]])
-    result = indep_test(tab, method="lr")
+    result = indep_test(tab, method="likelihood-ratio")
     expected = tab.sum(axis=1)[:, None] * tab.sum(axis=0)[None, :] / tab.sum()
     # This is the Poisson independence MLE; saturated minus fitted loglik.
     saturated = np.sum(tab * np.log(tab) - tab - gammaln(tab + 1))
@@ -65,7 +65,7 @@ def test_lr_matches_poisson_loglinear_deviance_and_retains_small_pvalue():
     assert "e-" in result.summary()
 
 
-@pytest.mark.parametrize("method", ["pearson", "lr"])
+@pytest.mark.parametrize("method", ["pearson", "likelihood-ratio"])
 def test_asymptotic_symmetries_sparse_warnings_and_independence(method):
     independent = [[10, 20, 30], [20, 40, 60]]
     result = indep_test(independent, method=method)

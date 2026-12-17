@@ -90,11 +90,11 @@ import ibist
 print(ibist.__version__)
 
 result = ibist.or_2x2_ci([[7, 27], [1, 33]],
-                         method=["wald", "gart", "cornfield", "bp"])
+                         method=["wald", "gart", "cornfield", "baptista-pike"])
 print(result)
 print(result.to_frame())
 
-midp = ibist.or_2x2_ci([[7, 27], [1, 33]], method=["cornfield", "bp"], midp=True)
+midp = ibist.or_2x2_ci([[7, 27], [1, 33]], method=["cornfield", "baptista-pike"], midp=True)
 print(midp)
 
 fluorosis = ibist.datasets.load("fluorosis")
@@ -112,7 +112,7 @@ print(ibist.prop_2s_ci([9, 3], [10, 10],
                        method=["newcombe", "mee", "brown-li"]))
 
 table = [[109, 68, 14], [72, 79, 37], [9, 42, 139]]
-print(ibist.indep_test(table, method="lr"))
+print(ibist.indep_test(table, method="likelihood-ratio"))
 print(ibist.nominal_assoc(table).to_frame())
 
 small = [[7, 77], [2, 90]]

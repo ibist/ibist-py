@@ -38,7 +38,7 @@ def _book_ci(family, x, n=None, exposure=None, conf_level=.95, method="wilson",
     from .risk_ratio import _methods
 
     choices = dict(p1=_METHODS, p2=_DIFFERENCE_METHODS, rr=("koopman", "katz"),
-                   or_=("wald", "gart", "cornfield", "bp"),
+                   or_=("wald", "gart", "cornfield", "baptista-pike"),
                    rate2=("log", "score", "exact"))
     key = "or_" if family == "or" else family
     methods = tuple(_methods(method, choices[key]))
@@ -58,7 +58,7 @@ def _book_ci(family, x, n=None, exposure=None, conf_level=.95, method="wilson",
     if family == "p2":
         nuisance_tol = _probability(nuisance_tol, "nuisance_tol")
     exact = tuple(m in ("clopper-pearson", "blaker", "chan-zhang",
-                        "cornfield", "bp", "exact") for m in methods)
+                        "cornfield", "baptista-pike", "exact") for m in methods)
     if family == "or" and any(exact):
         tol = _positive(tol, "tol")
     original_events = None

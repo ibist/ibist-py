@@ -28,8 +28,8 @@ def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
     conf_level : float, default 0.95
         Confidence level strictly between zero and one.
     method : str or sequence of str, default "exact"
-        "exact" (Garwood), "score", "wh" (Wilson--Hilferty), "wald", or
-        "log". Method order and repetitions are retained.
+        "exact" (Garwood), "score", "wilson-hilferty", "wald", or "log".
+        Method order and repetitions are retained.
     correct : bool, default True
         Count-scale corrections for score, WH, and Wald. Exact and log
         intervals are unchanged. This follows the R rate-function defaults.
@@ -92,7 +92,9 @@ def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
     correct = _flag(correct, "correct")
     asym_check = _flag(asym_check, "asym_check")
     _alternative(alternative)
-    methods = _methods(method, ("exact", "score", "wh", "wald", "log"))
+    methods = _methods(
+        method, ("exact", "score", "wilson-hilferty", "wald", "log")
+    )
     count, time = int(counts[0]), float(exposures[0])
     tail = (1 - conf_level) / (2 if alternative == "two.sided" else 1)
     z = float(norm.isf(tail))
@@ -449,7 +451,7 @@ def _one_rate_limits(x, exposure, method, tail, z, correct):
         return lower / exposure, upper / exposure
     if method == "score":
         return _score_limits(x, exposure, z, correct)
-    if method == "wh":
+    if method == "wilson-hilferty":
         a, b = (x + 0.5, x + 0.5) if correct else (x, x + 1)
         lower = a * (1 - 1 / (9 * a) - z / (3 * math.sqrt(a)))**3 if a else 0
         upper = b * (1 - 1 / (9 * b) + z / (3 * math.sqrt(b)))**3

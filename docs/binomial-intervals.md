@@ -41,7 +41,8 @@ R-style abbreviations.
 
 Correction and mid-p apply only to their relevant methods in a mixed call.
 Requesting a flag that affects none of the selected methods is an error.
-There is no method named `midp` or `wilsoncc`; use the separate flags.
+There is no separate `midp` or corrected-Wilson method choice; use the
+`midp` and `correct` flags.
 The reported point estimate is always `x/n`, including for Agresti--Coull.
 All endpoints are restricted to [0,1]. Wald limits can collapse at zero or
 all successes; Wilson is the default approximate method.
@@ -91,7 +92,8 @@ The result is the existing `CIResult` with:
 - `estimate`: a float for one input, otherwise a NumPy vector in input order.
 - `conf_int`: a fresh two-column array of full-precision lower/upper limits,
   ordered by input and then method.
-- `methods`: one label per interval, including `wilson-cc`, `wald-cc`, or
+- `methods`: one label per interval, including `wilson-corrected`,
+  `wald-corrected`, or
   `clopper-pearson-midp` where applicable.
 - `inputs`: a fresh DataFrame with one row per interval, containing the
   zero-based input index, success count `x`, and trial count `n`.

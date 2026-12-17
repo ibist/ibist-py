@@ -1,10 +1,10 @@
 {
   "source": "R source in ibist-R; independently checked in Python tests",
-  "r_revision": "b5451e708b4ddab3f4475d975a6b3969f03b3084",
+  "r_revision": "3a4636ccd5c429211b7b925222b355302304ceb2",
   "source_md5": {
-    "R/ci.R": "f07f2da728454c635f7953745b52eeb3",
-    "R/prop_1s_ci.R": "857232afb875ce5d10fb8cfbd1277e7c",
-    "R/prop_2s_ci.R": "cb37d9b854b716895ce19732174536ef"
+    "R/ci.R": "4fd47a613c08d58d2d6d819dee70cf80",
+    "R/prop_1s_ci.R": "a962e88e7712eb80ed52b81627f6ec7b",
+    "R/prop_2s_ci.R": "2710f0235ea938704a92596ca511f769"
   },
   "cases": [
     {
@@ -46,8 +46,8 @@
       },
       "estimate": 0.0163518590244157,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.0877271851518849, 0.0713753261274692],
       "conf_int": [
@@ -94,8 +94,8 @@
       },
       "estimate": 0.0163518590244157,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.0877271851518849, 0.0713753261274692],
       "conf_int": [
@@ -142,8 +142,8 @@
       },
       "estimate": 0.0163518590244157,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.0877271851518849, 0.0713753261274692],
       "conf_int": [
@@ -190,8 +190,8 @@
       },
       "estimate": 0.0163518590244157,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.0877271851518849, 0.0713753261274692],
       "conf_int": [
@@ -238,8 +238,8 @@
       },
       "estimate": 0.0163518590244157,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.0877271851518849, 0.0713753261274692],
       "conf_int": [
@@ -286,8 +286,8 @@
       },
       "estimate": 0.0163518590244157,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.0877271851518849, 0.0713753261274692],
       "conf_int": [
@@ -334,8 +334,8 @@
       },
       "estimate": 0.0163518590244157,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.0877271851518849, 0.0713753261274692],
       "conf_int": [
@@ -382,8 +382,8 @@
       },
       "estimate": 0.0163518590244157,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.0877271851518849, 0.0713753261274692],
       "conf_int": [
@@ -430,8 +430,8 @@
       },
       "estimate": 0.0163518590244157,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.0877271851518849, 0.0713753261274692],
       "conf_int": [
@@ -478,8 +478,8 @@
       },
       "estimate": 0.108658536585366,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.38, 0.271341463414634],
       "conf_int": [
@@ -526,8 +526,8 @@
       },
       "estimate": 0.108658536585366,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.38, 0.271341463414634],
       "conf_int": [
@@ -574,8 +574,8 @@
       },
       "estimate": 0.108658536585366,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.38, 0.271341463414634],
       "conf_int": [
@@ -622,8 +622,8 @@
       },
       "estimate": 0.108658536585366,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.38, 0.271341463414634],
       "conf_int": [
@@ -670,8 +670,8 @@
       },
       "estimate": 0.108658536585366,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.38, 0.271341463414634],
       "conf_int": [
@@ -718,8 +718,8 @@
       },
       "estimate": 0.108658536585366,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.38, 0.271341463414634],
       "conf_int": [
@@ -766,8 +766,8 @@
       },
       "estimate": 0.108658536585366,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.38, 0.271341463414634],
       "conf_int": [
@@ -814,8 +814,8 @@
       },
       "estimate": 0.108658536585366,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.38, 0.271341463414634],
       "conf_int": [
@@ -862,8 +862,8 @@
       },
       "estimate": 0.108658536585366,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.38, 0.271341463414634],
       "conf_int": [
@@ -910,8 +910,8 @@
       },
       "estimate": 0.2,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.8, 0.6],
       "conf_int": [
@@ -958,8 +958,8 @@
       },
       "estimate": 0.2,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.8, 0.6],
       "conf_int": [
@@ -1006,8 +1006,8 @@
       },
       "estimate": 0.2,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.8, 0.6],
       "conf_int": [
@@ -1054,8 +1054,8 @@
       },
       "estimate": 0.2,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.8, 0.6],
       "conf_int": [
@@ -1102,8 +1102,8 @@
       },
       "estimate": 0.2,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.8, 0.6],
       "conf_int": [
@@ -1150,8 +1150,8 @@
       },
       "estimate": 0.2,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.8, 0.6],
       "conf_int": [
@@ -1198,8 +1198,8 @@
       },
       "estimate": 0.2,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.8, 0.6],
       "conf_int": [
@@ -1246,8 +1246,8 @@
       },
       "estimate": 0.2,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.8, 0.6],
       "conf_int": [
@@ -1294,8 +1294,8 @@
       },
       "estimate": 0.2,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.8, 0.6],
       "conf_int": [
@@ -1342,8 +1342,8 @@
       },
       "estimate": 0.6,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.9, 0.3],
       "conf_int": [
@@ -1390,8 +1390,8 @@
       },
       "estimate": 0.6,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.9, 0.3],
       "conf_int": [
@@ -1438,8 +1438,8 @@
       },
       "estimate": 0.6,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.9, 0.3],
       "conf_int": [
@@ -1486,8 +1486,8 @@
       },
       "estimate": 0.6,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.9, 0.3],
       "conf_int": [
@@ -1534,8 +1534,8 @@
       },
       "estimate": 0.6,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.9, 0.3],
       "conf_int": [
@@ -1582,8 +1582,8 @@
       },
       "estimate": 0.6,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.9, 0.3],
       "conf_int": [
@@ -1630,8 +1630,8 @@
       },
       "estimate": 0.6,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.9, 0.3],
       "conf_int": [
@@ -1678,8 +1678,8 @@
       },
       "estimate": 0.6,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.9, 0.3],
       "conf_int": [
@@ -1726,8 +1726,8 @@
       },
       "estimate": 0.6,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.9, 0.3],
       "conf_int": [
@@ -1774,8 +1774,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -1822,8 +1822,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -1870,8 +1870,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -1918,8 +1918,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -1966,8 +1966,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -2014,8 +2014,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -2062,8 +2062,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -2110,8 +2110,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -2158,8 +2158,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -2206,8 +2206,8 @@
       },
       "estimate": 0.166666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.3, 0.133333333333333],
       "conf_int": [
@@ -2254,8 +2254,8 @@
       },
       "estimate": 0.166666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.3, 0.133333333333333],
       "conf_int": [
@@ -2302,8 +2302,8 @@
       },
       "estimate": 0.166666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.3, 0.133333333333333],
       "conf_int": [
@@ -2350,8 +2350,8 @@
       },
       "estimate": 0.166666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.3, 0.133333333333333],
       "conf_int": [
@@ -2398,8 +2398,8 @@
       },
       "estimate": 0.166666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.3, 0.133333333333333],
       "conf_int": [
@@ -2446,8 +2446,8 @@
       },
       "estimate": 0.166666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.3, 0.133333333333333],
       "conf_int": [
@@ -2494,8 +2494,8 @@
       },
       "estimate": 0.166666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.3, 0.133333333333333],
       "conf_int": [
@@ -2542,8 +2542,8 @@
       },
       "estimate": 0.166666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.3, 0.133333333333333],
       "conf_int": [
@@ -2590,8 +2590,8 @@
       },
       "estimate": 0.166666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.3, 0.133333333333333],
       "conf_int": [
@@ -2638,8 +2638,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 0],
       "conf_int": [
@@ -2686,8 +2686,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 0],
       "conf_int": [
@@ -2734,8 +2734,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 0],
       "conf_int": [
@@ -2782,8 +2782,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 0],
       "conf_int": [
@@ -2830,8 +2830,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 0],
       "conf_int": [
@@ -2878,8 +2878,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 0],
       "conf_int": [
@@ -2926,8 +2926,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 0],
       "conf_int": [
@@ -2974,8 +2974,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 0],
       "conf_int": [
@@ -3022,8 +3022,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 0],
       "conf_int": [
@@ -3070,8 +3070,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -3118,8 +3118,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -3166,8 +3166,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -3214,8 +3214,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -3262,8 +3262,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -3310,8 +3310,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -3358,8 +3358,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -3406,8 +3406,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -3454,8 +3454,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -3502,8 +3502,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -3550,8 +3550,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -3598,8 +3598,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -3646,8 +3646,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -3694,8 +3694,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -3742,8 +3742,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -3790,8 +3790,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -3838,8 +3838,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -3886,8 +3886,8 @@
       },
       "estimate": 1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 0],
       "conf_int": [
@@ -3934,8 +3934,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 1],
       "conf_int": [
@@ -3982,8 +3982,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 1],
       "conf_int": [
@@ -4030,8 +4030,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 1],
       "conf_int": [
@@ -4078,8 +4078,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 1],
       "conf_int": [
@@ -4126,8 +4126,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 1],
       "conf_int": [
@@ -4174,8 +4174,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 1],
       "conf_int": [
@@ -4222,8 +4222,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 1],
       "conf_int": [
@@ -4270,8 +4270,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 1],
       "conf_int": [
@@ -4318,8 +4318,8 @@
       },
       "estimate": 0,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [1, 1],
       "conf_int": [
@@ -4366,8 +4366,8 @@
       },
       "estimate": -0.133333333333333,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.666666666666667, 0.8],
       "conf_int": [
@@ -4414,8 +4414,8 @@
       },
       "estimate": -0.133333333333333,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.666666666666667, 0.8],
       "conf_int": [
@@ -4462,8 +4462,8 @@
       },
       "estimate": -0.133333333333333,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.666666666666667, 0.8],
       "conf_int": [
@@ -4510,8 +4510,8 @@
       },
       "estimate": -0.133333333333333,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.666666666666667, 0.8],
       "conf_int": [
@@ -4558,8 +4558,8 @@
       },
       "estimate": -0.133333333333333,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.666666666666667, 0.8],
       "conf_int": [
@@ -4606,8 +4606,8 @@
       },
       "estimate": -0.133333333333333,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.666666666666667, 0.8],
       "conf_int": [
@@ -4654,8 +4654,8 @@
       },
       "estimate": -0.133333333333333,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.666666666666667, 0.8],
       "conf_int": [
@@ -4702,8 +4702,8 @@
       },
       "estimate": -0.133333333333333,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.666666666666667, 0.8],
       "conf_int": [
@@ -4750,8 +4750,8 @@
       },
       "estimate": -0.133333333333333,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0.666666666666667, 0.8],
       "conf_int": [
@@ -4798,8 +4798,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -4846,8 +4846,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -4894,8 +4894,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -4942,8 +4942,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -4990,8 +4990,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -5038,8 +5038,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -5086,8 +5086,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -5134,8 +5134,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -5182,8 +5182,8 @@
       },
       "estimate": -1,
       "methods": [
-        "newcombe-cc",
-        "wald-cc"
+        "newcombe-corrected",
+        "wald-corrected"
       ],
       "sample_proportions": [0, 1],
       "conf_int": [
@@ -6070,8 +6070,8 @@
       },
       "estimate": 0.466666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc",
+        "newcombe-corrected",
+        "wald-corrected",
         "miettinen-nurminen",
         "mee",
         "agresti-caffo",
@@ -6126,8 +6126,8 @@
       },
       "estimate": 0.466666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc",
+        "newcombe-corrected",
+        "wald-corrected",
         "miettinen-nurminen",
         "mee",
         "agresti-caffo",
@@ -6182,8 +6182,8 @@
       },
       "estimate": 0.466666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc",
+        "newcombe-corrected",
+        "wald-corrected",
         "miettinen-nurminen",
         "mee",
         "agresti-caffo",
@@ -6238,8 +6238,8 @@
       },
       "estimate": 0.466666666666667,
       "methods": [
-        "newcombe-cc",
-        "wald-cc",
+        "newcombe-corrected",
+        "wald-corrected",
         "miettinen-nurminen",
         "mee",
         "agresti-caffo",

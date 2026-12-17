@@ -1,6 +1,6 @@
 {
- "source": "R/asymcheck.R",
- "source_md5": "471539890a8d5362030230e95bdc2623",
+ "source": "R/asym_check.R",
+ "source_md5": "ba333ebf69c700951b4ed1d3ea644e8d",
  "cases": [
   {
    "kind": "indep",
@@ -69,16 +69,16 @@
       15
      ]
     ],
-    "method": "lr"
+    "method": "likelihood-ratio"
    },
    "result": {
     "procedure": "independence",
-    "method": "lr",
+    "method": "likelihood-ratio",
     "applicable": true,
     "condition_met": true,
     "checks": [
      {
-      "method": "lr",
+      "method": "likelihood-ratio",
       "criterion": "minimum expected count",
       "value": 8.5,
       "threshold": 5,
@@ -86,7 +86,7 @@
       "condition_met": true
      },
      {
-      "method": "lr",
+      "method": "likelihood-ratio",
       "criterion": "fraction expected >= 5",
       "value": 1,
       "threshold": 1,

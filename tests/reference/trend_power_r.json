@@ -1,11 +1,11 @@
 {
   "source": "ibist-R working sources; independent Python checks also used",
-  "r_revision": "ba3a71a8f45be440071dfaebc1faaacbd9c1732f",
+  "r_revision": "3a4636ccd5c429211b7b925222b355302304ceb2",
   "source_md5": {
-    "R/ca_trend_test.R": "2d7131633ec14316e3ca9ddebf8d7f6c",
-    "R/trend_test.R": "3a23ece7ed2377ce5dc04775742f6e9f",
-    "R/power_p1s.R": "67dbc22caa63e929964b2ae6d3b1bde0",
-    "R/power_p2s.R": "3e1e05599fb8444635721c1eeaa82e47"
+    "R/ca_trend_test.R": "7a84d893743cdcd02406872b6f2d4b79",
+    "R/trend_test.R": "71cdf3978af265da3b6713c532b127a1",
+    "R/power_p1s.R": "9f4ea491b386d2c3bbf4dc7897a705de",
+    "R/power_p2s.R": "bba184d3fee7ab99352fdf52ebdb949d"
   },
   "cases": [
     {
@@ -254,7 +254,7 @@
         "n": 50,
         "p0": 0.1,
         "p1": 0.25,
-        "sig_level": 0.0202998927167495,
+        "sig_level": 0.0202998927167494,
         "power": 0.8,
         "alternative": "two.sided",
         "method":
@@ -288,7 +288,7 @@
         "p0": 0.1,
         "p1": 0.25,
         "exact": true,
-        "exact_method": "cp"
+        "exact_method": "clopper-pearson"
       },
       "result": {
         "n": 35,
@@ -415,7 +415,7 @@
         "p0": 0.1,
         "power": 0.8,
         "exact": true,
-        "exact_method": "cp"
+        "exact_method": "clopper-pearson"
       },
       "result": {
         "n": 50,
@@ -436,7 +436,7 @@
         "p1": 0.25,
         "power": 0.8,
         "exact": true,
-        "exact_method": "cp"
+        "exact_method": "clopper-pearson"
       },
       "result": {
         "n": 50,
@@ -459,7 +459,7 @@
         "power": 0.8,
         "sig_level": null,
         "exact": true,
-        "exact_method": "cp"
+        "exact_method": "clopper-pearson"
       },
       "result": {
         "n": 50,

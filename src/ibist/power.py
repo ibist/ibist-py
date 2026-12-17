@@ -111,7 +111,7 @@ def power_p1s_test(n=None, p0=None, p1=None, power=None, *, sig_level=0.05,
         Half-count continuity correction for normal calculations.
     exact : bool, default False
         Use a binomial rejection region instead of a normal approximation.
-    exact_method : {"quantile", "midp", "midp-rand", "cp"}, default "quantile"
+    exact_method : {"quantile", "midp", "midp-rand", "clopper-pearson"}, default "quantile"
         Quantile critical counts, deterministic central mid-p rejection,
         randomized half-mass boundaries, or inclusive exact binomial tails.
     strict : bool, default False
@@ -190,7 +190,7 @@ def power_p1s_test(n=None, p0=None, p1=None, power=None, *, sig_level=0.05,
     alternative = _choice(alternative, ("two.sided", "less", "greater"),
                            "alternative")
     exact_method = _choice(
-        exact_method, ("quantile", "midp", "midp-rand", "cp"), "exact_method")
+        exact_method, ("quantile", "midp", "midp-rand", "clopper-pearson"), "exact_method")
     size_rule = _choice(size_rule, ("close", "minimal"), "size_rule")
     tol = _positive(tol, "tol")
     max_n = math.floor(_positive(max_n, "max_n"))
@@ -258,7 +258,7 @@ def power_p1s_test(n=None, p0=None, p1=None, power=None, *, sig_level=0.05,
         values[missing] = _root(lambda v: evaluate(**{missing: v})[0] - power,
                                 intervals, tol, missing)
     size = evaluate()[1] if exact else None
-    suffix = {"quantile": "exact binomial", "cp": "exact Clopper--Pearson",
+    suffix = {"quantile": "exact binomial", "clopper-pearson": "exact Clopper--Pearson",
               "midp": "deterministic mid-p test",
               "midp-rand": "randomized mid-p boundaries"}
     label = suffix[exact_method] if exact else "normal approximation"

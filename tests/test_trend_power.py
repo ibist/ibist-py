@@ -79,7 +79,7 @@ def test_exact_power_uses_full_null_and_alternative_rejection_probabilities():
     randomized = ((x < low) | (x > high)).astype(float)
     randomized += 0.5 * ((x == low) | (x == high))
     rules = {"quantile": quantile, "midp-rand": randomized,
-             "cp": (2 * np.minimum(cdf, sf) <= alpha).astype(float),
+             "clopper-pearson": (2 * np.minimum(cdf, sf) <= alpha).astype(float),
              "midp": (2 * np.minimum(cdf - pmf0 / 2, sf - pmf0 / 2) <= alpha)}
     for method, reject in rules.items():
         result = power_p1s_test(n=n, p0=p0, p1=p1, exact=True,

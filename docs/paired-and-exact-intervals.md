@@ -13,7 +13,7 @@ metadata. Method requests preserve order and repetitions.
 from ibist import or_paired_ci, prop_paired_ci
 
 or_paired_ci([[51, 30], [10, 41]], method=["wald", "wilson", "blaker"])
-prop_paired_ci(8, 25, 180, method=["score", "waldcc", "agresti-min"])
+prop_paired_ci(8, 25, 180, method=["score", "wald"], correct=True)
 prop_paired_ci(3, 0, 4, method="wang", precision=0.0001)
 ```
 
@@ -24,11 +24,12 @@ one zero count. With no discordant pairs, warn and return an undefined
 estimate with `[0, inf]`. Concordant pairs do not affect conditional ORs.
 
 `prop_paired_ci(b, c, n)` estimates `(b-c)/n` and requires positive `n` with
-`b+c <= n`. Methods are `score` (default, Tango), `wald`, `waldcc`,
-`agresti-min`, and `wang`. `tol=1e-8` controls score roots. Boundary fits are
+`b+c <= n`. Methods are `score` (default, Tango), `wald`, `agresti-min`, and
+`wang`. `correct=True` adds `1/n` to the Wald margin and labels the result
+`wald-corrected`. `tol=1e-8` controls score roots. Boundary fits are
 included in constrained likelihood calculations. Python uses tighter fits
 than R's existing optimizer; R comparison tolerance is `3e-4` absolute.
-Waldcc adds `1/n`; Agresti--Min adjusts counts by 0.5 and total pairs by 2.
+Agresti--Min adjusts counts by 0.5 and total pairs by 2.
 
 Wang uses the shared native C++ implementation with R's `precision=1e-5`,
 `grid_one=30`, and `grid_two=20` defaults. Limits are rounded as in R.

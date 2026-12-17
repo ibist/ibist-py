@@ -8,6 +8,7 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.stats import norm
 
+from .contingency import _flag
 from .odds_ratio import _exp, _probability, _validate_table
 from .proportions import prop_1s_ci
 from .results import CIResult, ConfidenceInterval, _ci_orientation
@@ -143,8 +144,8 @@ def or_paired_ci(x, *, conf_level=0.95, method="wald", side=None,
                     alternative=alternative)
 
 
-def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", side=None,
-                   alternative=None, tol=1e-8, precision=1e-5, grid_one=30,
+def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
+                   side=None, alternative=None, tol=1e-8, precision=1e-5, grid_one=30,
                    grid_two=20) -> CIResult:
     """Calculate intervals for the paired proportion difference (b-c)/n.
 
@@ -160,8 +161,11 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", side=None,
     conf_level : float, default 0.95
         Confidence level strictly between zero and one.
     method : str or sequence of str, default "score"
-        "score" (Tango), "wald", "waldcc", "agresti-min", or "wang".
+        "score" (Tango), "wald", "agresti-min", or "wang".
         Requested order and repetitions are retained.
+    correct : bool, default False
+        Apply the continuity correction to Wald intervals by adding 1/n to
+        the margin. It applies only when method includes "wald".
     side : {"two.sided", "lower", "upper"}, optional
         Omitted or None selects two-sided limits. One-sided bounds use the
         full error probability. Lower bounds have upper endpoint 1;
@@ -182,8 +186,8 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", side=None,
     -------
     CIResult
         Observed scalar difference (b-c)/n in estimate, one conf_int row per
-        requested method, method labels, side, conf_level, and null_value=0.
-        All limits are restricted to [-1, 1].
+        requested method, method labels, side, conf_level, correct, and
+        null_value=0. All limits are restricted to [-1, 1].
 
     Raises
     ------
@@ -198,7 +202,7 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", side=None,
 
     Notes
     -----
-    Wald uses the paired multinomial variance; Waldcc adds 1/n to its
+    Wald uses the paired multinomial variance; correct=True adds 1/n to its
     margin. Agresti--Min computes a Wald interval using b+0.5, c+0.5, and
     n+2 internally, retaining (b-c)/n as the reported estimate. Tango score
     inversion fits the multinomial likelihood under a candidate difference.
@@ -224,8 +228,8 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", side=None,
     >>> result = prop_paired_ci(8, 25, 180)
     >>> round(result.estimate, 4)
     -0.0944
-    >>> prop_paired_ci(8, 25, 180, method=["waldcc", "agresti-min"]).methods
-    ('waldcc', 'agresti-min')
+    >>> prop_paired_ci(8, 25, 180, method="wald", correct=True).methods
+    ('wald-corrected',)
     >>> result = prop_paired_ci(3, 0, 4, method="wang", precision=0.0001)
     >>> result.conf_int.shape
     (1, 2)
@@ -236,8 +240,10 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", side=None,
     if n == 0 or b + c > n:
         raise ValueError("n must be positive and b+c must not exceed n.")
     conf_level = _probability(conf_level, "conf_level")
-    methods = _methods(method, ("score", "wald", "waldcc", "agresti-min",
-                                "wang"))
+    methods = _methods(method, ("score", "wald", "agresti-min", "wang"))
+    correct = _flag(correct, "correct")
+    if correct and "wald" not in methods:
+        raise ValueError("correct applies only to Wald intervals.")
     tol = _positive(tol, "tol")
     precision = _positive(precision, "precision")
     grid_one = _grid(grid_one, "grid_one")
@@ -261,8 +267,8 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", side=None,
                           name == "agresti-min" else (b, c, n))
             center = (bb - cc) / nn
             variance = max(0.0, (bb + cc - (bb - cc)**2 / nn) / nn**2)
-            margin = z * math.sqrt(variance) + (1 / n if name == "waldcc"
-                                                else 0)
+            margin = z * math.sqrt(variance) + (1 / n if name == "wald" and
+                                                correct else 0)
             lower, upper = center - margin, center + margin
         lower = float(np.clip(lower, -1, 1))
         upper = float(np.clip(upper, -1, 1))
@@ -270,10 +276,11 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", side=None,
             upper = 1.0
         if side == "upper":
             lower = -1.0
-        intervals.append(ConfidenceInterval(name, lower, upper))
+        label = "wald-corrected" if name == "wald" and correct else name
+        intervals.append(ConfidenceInterval(label, lower, upper))
     return CIResult(estimate, tuple(intervals), conf_level,
                     "paired proportion difference", null_value=0.0,
-                    alternative=alternative)
+                    alternative=alternative, correct=correct)
 
 
 def _paired_score(b, c, n, delta):

@@ -210,7 +210,7 @@ def indep_test(x, *, method="pearson", correct=False, asym_check=False,
     ----------
     x : array_like or pandas.DataFrame
         Nonnegative integer counts, with positive row and column margins.
-    method : {"pearson", "lr", "fisher"}, default "pearson"
+    method : {"pearson", "likelihood-ratio", "fisher"}, default "pearson"
         Pearson chi-square, likelihood-ratio G-square, or conditional Fisher.
     correct : bool, default False
         R's capped Yates correction, only for Pearson on a 2 by 2 table.
@@ -273,12 +273,12 @@ def indep_test(x, *, method="pearson", correct=False, asym_check=False,
 
     Examples
     --------
-    >>> result = indep_test([[12, 8], [5, 15]], method="lr")
+    >>> result = indep_test([[12, 8], [5, 15]], method="likelihood-ratio")
     >>> result.df
     1
     """
-    if not isinstance(method, str) or method not in ("pearson", "lr", "fisher"):
-        raise ValueError("method must be pearson, lr, or fisher.")
+    if not isinstance(method, str) or method not in ("pearson", "likelihood-ratio", "fisher"):
+        raise ValueError("method must be pearson, likelihood-ratio, or fisher.")
     correct = _flag(correct, "correct")
     asym_check = _flag(asym_check, "asym_check")
     tab, observed = _table(x)

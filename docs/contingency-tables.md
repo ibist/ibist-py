@@ -20,7 +20,7 @@ integer precision; this explicit bound is a Python input restriction.
 
 - `pearson` computes Pearson's chi-square statistic. `correct=True` is
   available only for 2 by 2 counts and uses R's capped Yates correction.
-- `lr` computes the likelihood-ratio G-square statistic; a zero cell
+- `likelihood-ratio` computes the likelihood-ratio G-square statistic; a zero cell
   contributes zero. Both asymptotic methods warn when expected counts are
   below five and use the chi-square survival function with `(R-1)*(C-1)` df.
 - `fisher` conditions on both margins and orders tables by conditional

@@ -1,10 +1,10 @@
 {
   "source": "R source in ibist-R; independently checked in Python tests",
-  "r_revision": "3136d611835d77a2f081937fab9c0b64a428a910",
+  "r_revision": "3a4636ccd5c429211b7b925222b355302304ceb2",
   "source_md5": {
-    "R/indep_test.R": "3ab28d65b4e437a4ed05047c773bb075",
-    "R/nominal_assoc.R": "1c21f000677241fc801687fdaa663e48",
-    "R/or_common.R": "a2db63b397d109756a5398035549052f"
+    "R/indep_test.R": "5539051a74f115119c3fc0443de1b6a1",
+    "R/nominal_assoc.R": "f40ccfeb04d9e474e20b247e9082e15d",
+    "R/or_common.R": "2d7b1ea80cf57fa0395dfca256041498"
   },
   "cases": [
     {
@@ -66,7 +66,7 @@
         [1366, 14205],
         [383, 4983]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -132,7 +132,7 @@
         [72, 79, 37],
         [9, 42, 139]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -223,7 +223,7 @@
         [0, 20],
         [10, 10]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -310,7 +310,7 @@
         [11, 10],
         [10, 10]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -386,7 +386,7 @@
         [41, 14, 100, 73],
         [76, 15, 90, 14]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -459,7 +459,7 @@
         [2, 22, 54],
         [62, 35, 42]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -535,7 +535,7 @@
         [40, 30, 72],
         [47, 61, 35]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -623,7 +623,7 @@
         [62, 60, 74, 91],
         [5, 88, 81, 87]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -711,7 +711,7 @@
         [49, 29],
         [43, 27]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -784,7 +784,7 @@
         [32, 16, 47, 62, 93],
         [57, 14, 66, 34, 100]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -845,7 +845,7 @@
         [84, 99, 96, 10],
         [74, 76, 25, 42]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -911,7 +911,7 @@
         [67, 65, 71, 72, 56],
         [29, 23, 45, 35, 7]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -991,7 +991,7 @@
         [79, 23, 71, 89, 13],
         [1, 56, 98, 5, 5]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1064,7 +1064,7 @@
         [8, 81, 19, 68],
         [44, 64, 57, 15]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1140,7 +1140,7 @@
         [65, 22],
         [65, 19]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1213,7 +1213,7 @@
         [84, 88, 12, 63],
         [64, 85, 70, 44]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1289,7 +1289,7 @@
         [84, 31, 79, 67],
         [52, 12, 92, 25]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1372,7 +1372,7 @@
         [72, 3, 92, 44],
         [29, 23, 57, 51]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1446,7 +1446,7 @@
         [24, 18],
         [85, 93]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1537,7 +1537,7 @@
         [71, 55],
         [58, 64]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1624,7 +1624,7 @@
         [59, 31],
         [61, 16]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1695,7 +1695,7 @@
         [22, 33, 1],
         [19, 75, 58]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1779,7 +1779,7 @@
         [82, 83, 22, 100, 99],
         [95, 78, 47, 13, 11]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1857,7 +1857,7 @@
         [99, 32, 84, 12, 66],
         [32, 95, 69, 4, 48]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1922,7 +1922,7 @@
         [41, 61, 14, 87, 65],
         [33, 7, 47, 56, 45]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -1983,7 +1983,7 @@
         [28, 7, 13, 16],
         [55, 81, 85, 66]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2044,7 +2044,7 @@
         [13, 95, 100],
         [39, 66, 58]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2115,7 +2115,7 @@
         [39, 59, 57],
         [65, 50, 60]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2189,7 +2189,7 @@
         [26, 15, 32],
         [18, 17, 27]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2259,7 +2259,7 @@
         [26, 72, 71],
         [12, 2, 22]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2339,7 +2339,7 @@
         [69, 72, 36, 28],
         [8, 25, 75, 30]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2412,7 +2412,7 @@
         [73, 49, 71, 54],
         [45, 20, 35, 64]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2483,7 +2483,7 @@
         [47, 43, 48],
         [92, 34, 73]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2562,7 +2562,7 @@
         [66, 53, 55],
         [11, 25, 36]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2641,7 +2641,7 @@
         [48, 67, 20, 82],
         [66, 54, 86, 80]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2725,7 +2725,7 @@
         [32, 12, 2, 47, 18],
         [87, 4, 64, 83, 59]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2803,7 +2803,7 @@
         [10, 8, 44],
         [44, 24, 50]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2894,7 +2894,7 @@
         [67, 27],
         [62, 73]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -2981,7 +2981,7 @@
         [73, 98],
         [10, 60]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -3057,7 +3057,7 @@
         [85, 6, 98],
         [79, 56, 68]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -3130,7 +3130,7 @@
         [2, 48, 29, 49],
         [69, 72, 2, 41]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -3191,7 +3191,7 @@
         [92, 55, 49],
         [21, 73, 99]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -3262,7 +3262,7 @@
         [50, 2, 75],
         [36, 91, 19]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },
@@ -3346,7 +3346,7 @@
         [17, 80, 72, 17],
         [90, 4, 13, 66]
       ],
-      "method": "lr",
+      "method": "likelihood-ratio",
       "options": {
         "correct": false
       },

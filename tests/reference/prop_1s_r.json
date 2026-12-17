@@ -1,9 +1,9 @@
 {
   "source": "R source in ibist-R; independently checked in Python tests",
-  "r_revision": "cf91e1cf877a051c94008e237fce1dfb1c07082b",
+  "r_revision": "3a4636ccd5c429211b7b925222b355302304ceb2",
   "source_md5": {
-    "R/ci.R": "f07f2da728454c635f7953745b52eeb3",
-    "R/prop_1s_ci.R": "857232afb875ce5d10fb8cfbd1277e7c"
+    "R/ci.R": "4fd47a613c08d58d2d6d819dee70cf80",
+    "R/prop_1s_ci.R": "a962e88e7712eb80ed52b81627f6ec7b"
   },
   "cases": [
     {
@@ -75,8 +75,8 @@
         [0, 0.5]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -185,8 +185,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -295,8 +295,8 @@
         [0, 0.5]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -405,8 +405,8 @@
         [0, 0.5]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -515,8 +515,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -625,8 +625,8 @@
         [0, 0.5]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -735,8 +735,8 @@
         [0, 0.5]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -845,8 +845,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -955,8 +955,8 @@
         [0, 0.5]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -1065,8 +1065,8 @@
         [0.5, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -1175,8 +1175,8 @@
         [0.5, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -1285,8 +1285,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -1395,8 +1395,8 @@
         [0.5, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -1505,8 +1505,8 @@
         [0.5, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -1615,8 +1615,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -1725,8 +1725,8 @@
         [0.5, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -1835,8 +1835,8 @@
         [0.5, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -1945,8 +1945,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -2055,8 +2055,8 @@
         [0, 0.25]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -2165,8 +2165,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -2275,8 +2275,8 @@
         [0, 0.25]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -2385,8 +2385,8 @@
         [0, 0.25]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -2495,8 +2495,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -2605,8 +2605,8 @@
         [0, 0.25]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -2715,8 +2715,8 @@
         [0, 0.25]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -2825,8 +2825,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -2935,8 +2935,8 @@
         [0, 0.25]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -3045,8 +3045,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -3155,8 +3155,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -3265,8 +3265,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -3375,8 +3375,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -3485,8 +3485,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -3595,8 +3595,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -3705,8 +3705,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -3815,8 +3815,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -3925,8 +3925,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -4035,8 +4035,8 @@
         [0.75, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -4145,8 +4145,8 @@
         [0.75, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -4255,8 +4255,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -4365,8 +4365,8 @@
         [0.75, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -4475,8 +4475,8 @@
         [0.75, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -4585,8 +4585,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -4695,8 +4695,8 @@
         [0.75, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -4805,8 +4805,8 @@
         [0.75, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -4915,8 +4915,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -5025,8 +5025,8 @@
         [0, 0.05]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -5135,8 +5135,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -5245,8 +5245,8 @@
         [0, 0.05]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -5355,8 +5355,8 @@
         [0, 0.05]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -5465,8 +5465,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -5575,8 +5575,8 @@
         [0, 0.05]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -5685,8 +5685,8 @@
         [0, 0.05]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -5795,8 +5795,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -5905,8 +5905,8 @@
         [0, 0.05]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -6015,8 +6015,8 @@
         [0, 0.271578656582265]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -6125,8 +6125,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -6235,8 +6235,8 @@
         [0, 0.229843200757529]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -6345,8 +6345,8 @@
         [0, 0.335938509691368]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -6455,8 +6455,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -6565,8 +6565,8 @@
         [0, 0.306044516362667]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -6675,8 +6675,8 @@
         [0, 0.394364623890593]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -6785,8 +6785,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -6895,8 +6895,8 @@
         [0, 0.370696737355787]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7005,8 +7005,8 @@
         [0.247368905696225, 0.752631094303775]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7115,8 +7115,8 @@
         [0.316927998737451, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7225,8 +7225,8 @@
         [0, 0.683072001262549]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7335,8 +7335,8 @@
         [0.140102483847719, 0.859897516152281]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7445,8 +7445,8 @@
         [0.189925806062221, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7555,8 +7555,8 @@
         [0, 0.810074193937779]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7665,8 +7665,8 @@
         [0.0427256268490119, 0.957274373150988]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7775,8 +7775,8 @@
         [0.0821721044070223, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7885,8 +7885,8 @@
         [0, 0.917827895592978]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -7995,8 +7995,8 @@
         [0.95, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -8105,8 +8105,8 @@
         [0.95, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -8215,8 +8215,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -8325,8 +8325,8 @@
         [0.95, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -8435,8 +8435,8 @@
         [0.95, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -8545,8 +8545,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -8655,8 +8655,8 @@
         [0.95, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -8765,8 +8765,8 @@
         [0.95, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -8875,8 +8875,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -8985,8 +8985,8 @@
         [0, 0.0125]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -9095,8 +9095,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -9205,8 +9205,8 @@
         [0, 0.0125]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -9315,8 +9315,8 @@
         [0, 0.0125]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -9425,8 +9425,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -9535,8 +9535,8 @@
         [0, 0.0125]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -9645,8 +9645,8 @@
         [0, 0.0125]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -9755,8 +9755,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -9865,8 +9865,8 @@
         [0, 0.0125]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -9975,8 +9975,8 @@
         [0, 0.0691357694585088]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -10085,8 +10085,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -10195,8 +10195,8 @@
         [0, 0.0582758595381872]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -10305,8 +10305,8 @@
         [0, 0.0858827342019907]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -10415,8 +10415,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -10525,8 +10525,8 @@
         [0, 0.0781040705144126]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -10635,8 +10635,8 @@
         [0, 0.101085691128172]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -10745,8 +10745,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -10855,8 +10855,8 @@
         [0, 0.094927111793331]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -10965,8 +10965,8 @@
         [0.386184452848112, 0.613815547151888]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -11075,8 +11075,8 @@
         [0.420963999368725, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -11185,8 +11185,8 @@
         [0, 0.579036000631274]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -11295,8 +11295,8 @@
         [0.33255124192386, 0.66744875807614]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -11405,8 +11405,8 @@
         [0.357462903031111, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -11515,8 +11515,8 @@
         [0, 0.642537096968889]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -11625,8 +11625,8 @@
         [0.283862813424506, 0.716137186575494]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -11735,8 +11735,8 @@
         [0.303586052203511, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -11845,8 +11845,8 @@
         [0, 0.696413947796489]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -11955,8 +11955,8 @@
         [0.9875, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -12065,8 +12065,8 @@
         [0.9875, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -12175,8 +12175,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -12285,8 +12285,8 @@
         [0.9875, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -12395,8 +12395,8 @@
         [0.9875, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -12505,8 +12505,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -12615,8 +12615,8 @@
         [0.9875, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -12725,8 +12725,8 @@
         [0.9875, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -12835,8 +12835,8 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc"
+        "wilson-corrected",
+        "wald-corrected"
       ],
       "inputs": [
         {
@@ -12958,18 +12958,18 @@
         [0.920546651905412, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker",
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker",
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker"
@@ -13371,23 +13371,23 @@
         [0.977932768542929, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker",
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker",
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker",
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker"
@@ -13529,23 +13529,23 @@
         [0, 1]
       ],
       "methods": [
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker",
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker",
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker",
-        "wilson-cc",
-        "wald-cc",
+        "wilson-corrected",
+        "wald-corrected",
         "agresti-coull",
         "clopper-pearson-midp",
         "blaker"

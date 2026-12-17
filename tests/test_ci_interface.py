@@ -87,7 +87,7 @@ def test_r_ci_interface_reference(case):
                                        if n != "or_common_ci"])
 def test_ci_method_repetitions_match_r(name, args):
     function = getattr(ibist, name)
-    method = function(**args).methods[0].split("-cc")[0]
+    method = function(**args).methods[0].removesuffix("-corrected")
     result = function(**args, method=[method, method], side="lower")
     assert result.methods == (method, method)
     np.testing.assert_array_equal(result.conf_int[0], result.conf_int[1])

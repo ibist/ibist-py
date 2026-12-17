@@ -82,9 +82,9 @@ def asym_check(object, *args, method=None, **kwargs):
         accept rate_1s_ci arguments. Extra Fisher options are unsupported
         in pre-checks; the diagnostic does not depend on tail enumeration.
     method : str or sequence of str, optional
-        For raw counts: pearson, lr, fisher, mantel-haenszel, or one-rate
-        interval methods exact, score, wh, wald, log. For a callable, its
-        own method argument. Omit when checking a result.
+        For raw counts: pearson, likelihood-ratio, fisher, mantel-haenszel,
+        or one-rate interval methods exact, score, wilson-hilferty, wald, log. For a
+        callable, its own method argument. Omit when checking a result.
 
     Returns
     -------
@@ -221,7 +221,7 @@ def asym_check(object, *args, method=None, **kwargs):
         if isinstance(object, TestResult) and object.observed is not None:
             label = object.method.lower()
             selected = ("fisher" if "fisher" in label else
-                        "lr" if "g-squared" in label else
+                        "likelihood-ratio" if "g-squared" in label else
                         "pearson" if "pearson" in label else None)
             if selected is not None:
                 return _indep(object.observed, selected, "yates" in label)
@@ -240,7 +240,7 @@ def asym_check(object, *args, method=None, **kwargs):
             raise ValueError("Raw Mantel-Haenszel checks accept counts only.")
         return _mh(object)
     function = (indep_test if isinstance(method, str) and
-                method in ("pearson", "lr", "fisher") else rate_1s_ci)
+                method in ("pearson", "likelihood-ratio", "fisher") else rate_1s_ci)
     return asym_check(function, object, *args, method=method, **kwargs)
 
 
@@ -253,8 +253,8 @@ def _result(procedure, method, applicable, rows, details, notes,
 
 def _indep(x, method="pearson", correct=False):
     from .contingency import _expected, _flag, _table
-    if not isinstance(method, str) or method not in ("pearson", "lr", "fisher"):
-        raise ValueError("method must be pearson, lr, or fisher.")
+    if not isinstance(method, str) or method not in ("pearson", "likelihood-ratio", "fisher"):
+        raise ValueError("method must be pearson, likelihood-ratio, or fisher.")
     correct = _flag(correct, "correct")
     tab, observed = _table(x)
     if correct and (method != "pearson" or tab.shape != (2, 2)):
@@ -275,7 +275,7 @@ def _indep(x, method="pearson", correct=False):
     notes = (["Expected-count rules are approximation screening heuristics."]
              if applicable else
              ["Conditional Fisher inference needs no asymptotic check."])
-    if method == "lr":
+    if method == "likelihood-ratio":
         notes.append("Pearson screening rules do not establish G-squared "
                      "accuracy.")
     frame = pd.DataFrame(expected, index=observed.index,
@@ -325,7 +325,9 @@ def _rate(x, exposure=1., conf_level=.95, method="exact", correct=True,
     conf_level = _probability(conf_level, "conf_level")
     correct = _flag(correct, "correct")
     side, _ = _ci_orientation(side, alternative)
-    methods = tuple(_methods(method, ("exact", "score", "wh", "wald", "log")))
+    methods = tuple(_methods(
+        method, ("exact", "score", "wilson-hilferty", "wald", "log")
+    ))
     fallback = tuple(x == 0 and (m == "log" or
                      (m == "wald" and not correct)) for m in methods)
     approximate = tuple(m != "exact" and not f

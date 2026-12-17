@@ -30,7 +30,7 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
         ``"wald"``: log-Wald interval, requiring positive cells.
         ``"gart"``: log-Wald interval after adding 0.5 to every cell.
         ``"cornfield"``: invert the two one-sided conditional tails.
-        ``"bp"``: invert the probability-ordered two-sided conditional test.
+        ``"baptista-pike"``: invert the probability-ordered two-sided conditional test.
     midp : bool, default False
         Modify conditional intervals using mid-p probabilities. Cornfield
         subtracts half the observed-table probability from each tail. BP
@@ -131,7 +131,7 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
         methods = list(method)
     else:
         raise ValueError("method must be a method name or a sequence of names.")
-    valid = ("wald", "gart", "cornfield", "bp")
+    valid = ("wald", "gart", "cornfield", "baptista-pike")
     if not methods or any(not isinstance(m, str) or m not in valid
                           for m in methods):
         raise ValueError(f"method must contain one or more of {valid}.")

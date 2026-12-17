@@ -166,7 +166,7 @@ def prop_1s_ci(x, n, *, conf_level=0.95, method="wilson", correct=False,
             lower, upper = cache[key]
             label = name
             if correct and name in ("wald", "wilson"):
-                label += "-cc"
+                label += "-corrected"
             if midp and name == "clopper-pearson":
                 label += "-midp"
             intervals.append(ConfidenceInterval(label, lower, upper))
@@ -499,7 +499,8 @@ def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
             upper = 1.0
         if alternative == "less":
             lower = -1.0
-        label = name + ("-cc" if correct and name in ("newcombe", "wald") else "")
+        label = name + ("-corrected" if correct and name in ("newcombe", "wald")
+                        else "")
         intervals.append(ConfidenceInterval(label, float(lower), float(upper)))
     samples = tuple((int(a), int(b)) for a, b in zip(counts, sizes))
     result = CIResult(estimate, tuple(intervals), conf_level,

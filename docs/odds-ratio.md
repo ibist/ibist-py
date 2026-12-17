@@ -4,7 +4,7 @@
 from ibist import or_2x2_ci
 
 result = or_2x2_ci([[7, 27], [1, 33]],
-                   method=["wald", "gart", "cornfield", "bp"])
+                   method=["wald", "gart", "cornfield", "baptista-pike"])
 print(result)
 ```
 
@@ -32,7 +32,7 @@ non-negative integers. The default is a 95% Wald interval, matching R.
   follows Gart. The common reported estimate remains unadjusted, as in R.
 - `cornfield`: condition on both margins and invert the two one-sided tails
   of Fisher's noncentral hypergeometric distribution at alpha/2.
-- `bp`: invert the two-sided conditional test that orders possible tables
+- `baptista-pike`: invert the two-sided conditional test that orders possible tables
   by their probabilities under the candidate odds ratio, at alpha.
 
 With `midp=True`, Cornfield subtracts half the observed-table probability

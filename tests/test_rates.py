@@ -32,8 +32,10 @@ def test_score_limits_satisfy_corrected_count_equations(correct):
 
 
 def test_wh_negative_limit_is_clipped_and_other_zero_rules_match_r():
-    wh = rate_1s_ci(0, 10, method="wh")
-    np.testing.assert_allclose(wh.conf_int[0], [0, 0.24639362099673709])
+    wilson_hilferty = rate_1s_ci(0, 10, method="wilson-hilferty")
+    np.testing.assert_allclose(
+        wilson_hilferty.conf_int[0], [0, 0.24639362099673709]
+    )
     log = rate_1s_ci(0, 10, method="log")
     wald = rate_1s_ci(0, 10, method="wald", correct=False)
     np.testing.assert_allclose(log.conf_int[0], [0, -np.log(0.025) / 10])
@@ -41,7 +43,9 @@ def test_wh_negative_limit_is_clipped_and_other_zero_rules_match_r():
     assert rate_1s_ci(0, method="wald").conf_int[0, 1] != log.conf_int[0, 1]
 
 
-@pytest.mark.parametrize("method", ["exact", "score", "wh", "wald", "log"])
+@pytest.mark.parametrize("method", [
+    "exact", "score", "wilson-hilferty", "wald", "log"
+])
 def test_one_rate_scale_and_one_sided_equivalence(method):
     result = rate_1s_ci(5, 10, method=method, conf_level=0.9)
     lower = rate_1s_ci(5, 10, method=method, alternative="greater")
@@ -172,7 +176,7 @@ def test_rate_r_regression(case):
         result = function(case["x"], case["exposure"], **case["options"])
     np.testing.assert_allclose(result.estimate, float(case["estimate"]))
     expected = np.array(case["conf_int"], dtype=float)
-    if case.get("negative_wh_lower"):
+    if case.get("negative_wilson_hilferty_lower"):
         # Preserve raw R references; this intentional difference is reviewed.
         expected = np.maximum(expected, 0)
     actual = result.conf_int

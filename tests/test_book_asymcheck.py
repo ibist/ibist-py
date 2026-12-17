@@ -43,7 +43,9 @@ def test_original_book_quantities_determine_adequacy():
         assert check.condition_met is expected
     assert asym_check(rate_2s_ci, [10, 11]).condition_met is False
     assert asym_check(rate_2s_ci, [11, 11]).condition_met is True
-    assert asym_check(rate_1s_ci, 3, method="wh").condition_met is None
+    assert asym_check(
+        rate_1s_ci, 3, method="wilson-hilferty"
+    ).condition_met is None
 
 
 def test_pre_attached_post_preserve_inference_and_copy_inputs():
@@ -96,7 +98,7 @@ def test_prechecks_run_no_inference_and_validate_options(monkeypatch):
     monkeypatch.setattr(ibist.risk_ratio, "_koopman_lower", fail)
     assert not asym_check(prop_1s_ci, 0, 40, method="blaker").applicable
     assert not asym_check(or_2x2_ci, [[0, 40], [16, 24]],
-                         method="bp").applicable
+                         method="baptista-pike").applicable
     assert asym_check(rr_2x2_ci, [[38, 62], [267, 717]]).condition_met
     with pytest.raises(ValueError):
         asym_check(prop_1s_ci, 2, 10, midp=True)

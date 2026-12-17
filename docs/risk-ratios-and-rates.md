@@ -47,7 +47,7 @@ rate_2s_ci([9, 12], exposure=[1817.6, 7496.3], method=["score", "exact"])
 
 | Function | Default | Other methods | Correction default |
 | --- | --- | --- | --- |
-| `rate_1s_ci()` | `exact` | `score`, `wh`, `wald`, `log` | `True` |
+| `rate_1s_ci()` | `exact` | `score`, `wilson-hilferty`, `wald`, `log` | `True` |
 | `rate_2s_ci()` | `log` | `score`, `exact` | No correction option |
 
 The confidence level defaults to 0.95. Counts are nonnegative integers and

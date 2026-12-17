@@ -1,9 +1,9 @@
 {
   "source": "R source in ibist-R; independently checked in Python tests",
-  "r_revision": "fd58164b8f1dc95c9c4916aa9dab4c6f3ddd436d",
+  "r_revision": "3a4636ccd5c429211b7b925222b355302304ceb2",
   "source_md5": {
-    "R/or_2x2_ci.R": "65465fd2969d9a96e834bb4801d54705",
-    "R/ci.R": "56e12bc8c7aef9d2603ffc0855980376"
+    "R/or_2x2_ci.R": "dde8eb5dbda3cc4d28259501cb9289fd",
+    "R/ci.R": "4fd47a613c08d58d2d6d819dee70cf80"
   },
   "cases": [
     {
@@ -32,7 +32,7 @@
           "upper": 195.492113954763
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 1.32765364342081,
           "upper": 94.7088925909431
         }
@@ -64,7 +64,7 @@
           "upper": 98.8359386755067
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 1.73700665264849,
           "upper": 48.3876279431134
         }
@@ -96,7 +96,7 @@
           "upper": 396.994002170917
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 1.00000000873386,
           "upper": 195.492113953136
         }
@@ -128,7 +128,7 @@
           "upper": 199.616645737188
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 1.32765363698482,
           "upper": 98.8359386753805
         }
@@ -160,7 +160,7 @@
           "upper": 2008.86180379836
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.718927306258187,
           "upper": 1001.45043944773
         }
@@ -192,7 +192,7 @@
           "upper": 1005.57511224931
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.718927316494398,
           "upper": 501.863222720688
         }
@@ -216,7 +216,7 @@
         {
           "method": "gart",
           "lower": 0.362320645071675,
-          "upper": 2.75998625417046
+          "upper": 2.75998625417047
         },
         {
           "method": "cornfield-exact",
@@ -224,7 +224,7 @@
           "upper": 3.36122814132668
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.321472170528631,
           "upper": 3.11068917091208
         }
@@ -248,7 +248,7 @@
         {
           "method": "gart",
           "lower": 0.362320645071675,
-          "upper": 2.75998625417046
+          "upper": 2.75998625417047
         },
         {
           "method": "cornfield-midp",
@@ -256,7 +256,7 @@
           "upper": 2.8987669729237
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.371140270172624,
           "upper": 2.69439905275604
         }
@@ -288,7 +288,7 @@
           "upper": 4.10040170691016
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.277697239622521,
           "upper": 3.60104408893219
         }
@@ -320,7 +320,7 @@
           "upper": 3.56229625972789
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.297097093136374,
           "upper": 3.36590295605202
         }
@@ -352,7 +352,7 @@
           "upper": 6.07849945827918
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.179076560805137,
           "upper": 5.58420351843403
         }
@@ -384,7 +384,7 @@
           "upper": 5.34955657038615
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.179076573730653,
           "upper": 5.58420351313898
         }
@@ -416,7 +416,7 @@
           "upper": 2.40293170970844
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 1.13441419263182,
           "upper": 2.38246625683898
         }
@@ -448,7 +448,7 @@
           "upper": 2.35292008447151
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 1.16509273626631,
           "upper": 2.32931696076743
         }
@@ -480,7 +480,7 @@
           "upper": 2.57010975874813
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 1.06682690368964,
           "upper": 2.54944856528635
         }
@@ -512,7 +512,7 @@
           "upper": 2.51774342278415
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 1.07340099417889,
           "upper": 2.49248252420146
         }
@@ -544,7 +544,7 @@
           "upper": 2.93039571437526
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.926618522179214,
           "upper": 2.92225117615315
         }
@@ -576,7 +576,7 @@
           "upper": 2.87305952504374
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.926618528795366,
           "upper": 2.85610607861956
         }
@@ -599,8 +599,8 @@
         },
         {
           "method": "gart",
-          "lower": 0.0302245921033702,
-          "upper": 1.87560322434614
+          "lower": 0.0302245921033701,
+          "upper": 1.87560322434615
         },
         {
           "method": "cornfield-exact",
@@ -608,7 +608,7 @@
           "upper": 3.17216211822433
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.0108733661406246,
           "upper": 2.15443469131049
         }
@@ -631,8 +631,8 @@
         },
         {
           "method": "gart",
-          "lower": 0.0302245921033702,
-          "upper": 1.87560322434614
+          "lower": 0.0302245921033701,
+          "upper": 1.87560322434615
         },
         {
           "method": "cornfield-midp",
@@ -640,7 +640,7 @@
           "upper": 2.145969245207
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.0226625847615582,
           "upper": 2.15443468694366
         }
@@ -672,7 +672,7 @@
           "upper": 4.58611434226265
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.00520875427152743,
           "upper": 3.17216211822434
         }
@@ -704,7 +704,7 @@
           "upper": 3.22537467069022
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.0106313506110013,
           "upper": 2.15443469173201
         }
@@ -736,7 +736,7 @@
           "upper": 9.62520922379695
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.00100806747314076,
           "upper": 7.09978635549407
         }
@@ -768,7 +768,7 @@
           "upper": 7.14400544290745
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.00202424209354833,
           "upper": 5.17130966236881
         }
@@ -786,7 +786,7 @@
       "intervals": [
         {
           "method": "gart",
-          "lower": 0.00945842191124515,
+          "lower": 0.00945842191124513,
           "upper": 1.82304602364579
         },
         {
@@ -795,7 +795,7 @@
           "upper": 2.02899284651662
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0,
           "upper": 1.43382058013236
         }
@@ -813,7 +813,7 @@
       "intervals": [
         {
           "method": "gart",
-          "lower": 0.00945842191124515,
+          "lower": 0.00945842191124513,
           "upper": 1.82304602364579
         },
         {
@@ -822,7 +822,7 @@
           "upper": 1.34885056749641
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0,
           "upper": 1.2805791697275
         }
@@ -849,7 +849,7 @@
           "upper": 2.87947175300544
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0,
           "upper": 2.54572989369713
         }
@@ -876,7 +876,7 @@
           "upper": 2.02899284651662
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0,
           "upper": 1.59282397712208
         }
@@ -903,7 +903,7 @@
           "upper": 5.69750689074498
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0,
           "upper": 4.31968690935633
         }
@@ -930,7 +930,7 @@
           "upper": 4.31968690935633
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0,
           "upper": 3.1945696326998
         }
@@ -957,7 +957,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 1.55200784029219,
           "upper": "inf"
         }
@@ -984,7 +984,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 1.58740105012526,
           "upper": "inf"
         }
@@ -1011,7 +1011,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.759835687554898,
           "upper": "inf"
         }
@@ -1038,7 +1038,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 1.47800571017891,
           "upper": "inf"
         }
@@ -1065,7 +1065,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.481524569681778,
           "upper": "inf"
         }
@@ -1092,7 +1092,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.658293135726258,
           "upper": "inf"
         }
@@ -1119,7 +1119,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 1.55200784029219,
           "upper": "inf"
         }
@@ -1146,7 +1146,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 1.58740105012526,
           "upper": "inf"
         }
@@ -1173,7 +1173,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.759835687554898,
           "upper": "inf"
         }
@@ -1200,7 +1200,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 1.47800571017891,
           "upper": "inf"
         }
@@ -1227,7 +1227,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0.481524569681778,
           "upper": "inf"
         }
@@ -1254,7 +1254,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0.658293135726259,
           "upper": "inf"
         }
@@ -1281,7 +1281,7 @@
           "upper": 4.04526825320471
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0,
           "upper": 2.4686269666207
         }
@@ -1308,7 +1308,7 @@
           "upper": 2.4686269666207
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0,
           "upper": 1.37228132326535
         }
@@ -1335,7 +1335,7 @@
           "upper": 6.29422863405994
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0,
           "upper": 4.04526825320471
         }
@@ -1362,7 +1362,7 @@
           "upper": 4.04526825320471
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0,
           "upper": 2.4686269666207
         }
@@ -1389,7 +1389,7 @@
           "upper": 15.8421451960251
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0,
           "upper": 10.7780291578087
         }
@@ -1416,7 +1416,7 @@
           "upper": 10.7780291578087
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0,
           "upper": 7.20344759391785
         }
@@ -1434,7 +1434,7 @@
       "intervals": [
         {
           "method": "gart",
-          "lower": 4.65474881900263,
+          "lower": 4.65474881900262,
           "upper": 4393.14790016566
         },
         {
@@ -1443,7 +1443,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 5.84803547386224,
           "upper": "inf"
         }
@@ -1461,7 +1461,7 @@
       "intervals": [
         {
           "method": "gart",
-          "lower": 4.65474881900263,
+          "lower": 4.65474881900262,
           "upper": 4393.14790016566
         },
         {
@@ -1470,7 +1470,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 5.84803548239916,
           "upper": "inf"
         }
@@ -1497,7 +1497,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 2.94283095772522,
           "upper": "inf"
         }
@@ -1524,7 +1524,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 5.84803547286237,
           "upper": "inf"
         }
@@ -1551,7 +1551,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 1.43096908490203,
           "upper": "inf"
         }
@@ -1578,7 +1578,7 @@
           "upper": "inf"
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 2.36475415431943,
           "upper": "inf"
         }
@@ -1605,7 +1605,7 @@
           "upper": 0.241003271375551
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0,
           "upper": 0.170997596254808
         }
@@ -1632,7 +1632,7 @@
           "upper": 0.154539315916001
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0,
           "upper": 0.170997589974128
         }
@@ -1659,7 +1659,7 @@
           "upper": 0.351765966436195
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0,
           "upper": 0.339808845452721
         }
@@ -1686,7 +1686,7 @@
           "upper": 0.241003271375551
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0,
           "upper": 0.170997595934544
         }
@@ -1713,7 +1713,7 @@
           "upper": 0.725390303843344
         },
         {
-          "method": "bp-exact",
+          "method": "baptista-pike-exact",
           "lower": 0,
           "upper": 0.698827116146854
         }
@@ -1740,7 +1740,7 @@
           "upper": 0.54218707782792
         },
         {
-          "method": "bp-midp",
+          "method": "baptista-pike-midp",
           "lower": 0,
           "upper": 0.422876939392318
         }

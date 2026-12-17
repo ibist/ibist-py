@@ -1,17 +1,17 @@
 {
- "r_revision": "8d11ff071a1399ae33fcc5ee08aa04feaecb0f57",
+ "r_revision": "3a4636ccd5c429211b7b925222b355302304ceb2",
  "source_md5": {
-  "R/ci.R": "64851bf438d2c71762919b63e45bcfca",
-  "R/asymcheck.R": "471539890a8d5362030230e95bdc2623",
-  "R/asymcheck_book.R": "529c48abdb25e0822716cf152c88ce6b",
-  "R/prop_1s_ci.R": "20719122c154837f76d3ad23a4ad9697",
-  "R/prop_2s_ci.R": "18dcef11922117a1f024b57ddd3e4751",
-  "R/rr_2x2_ci.R": "8ea0dce432b5cf3eaaf1d576729a5139",
-  "R/or_2x2_ci.R": "d768add184a6838abf40cb708a853121",
-  "R/rate_1s_ci.R": "d1cd9a76089554bb215ef7864d40c481",
-  "R/rate_2s_ci.R": "df3176498771eee0a8cd9ae91657b7cb",
-  "R/rate_test.R": "8aee90f9867ab7fa08dc2a7c3d131dac",
-  "R/indep_test.R": "d4cdaca1abd63698b9b8c74a2373b304"
+  "R/ci.R": "4fd47a613c08d58d2d6d819dee70cf80",
+  "R/asym_check.R": "ba333ebf69c700951b4ed1d3ea644e8d",
+  "R/asymcheck_book.R": "976ca9869da0d24fbf86bac678b176b2",
+  "R/prop_1s_ci.R": "810c705d9fd69b2ed9a7ad37b45809a9",
+  "R/prop_2s_ci.R": "e474961b9402c5d4c0e82ce735445d0a",
+  "R/rr_2x2_ci.R": "d5e34658437f7d3ec368f09c50950105",
+  "R/or_2x2_ci.R": "dde8eb5dbda3cc4d28259501cb9289fd",
+  "R/rate_1s_ci.R": "fb2e0b1d718faa9b811567b727092822",
+  "R/rate_2s_ci.R": "204a535ef75122a6f405bafd9932565a",
+  "R/rate_test.R": "2f228766bfc56516fffdc8d3fca0acb3",
+  "R/indep_test.R": "5539051a74f115119c3fc0443de1b6a1"
  },
  "cases": [
   {
@@ -633,7 +633,7 @@
      "wald",
      "gart",
      "cornfield",
-     "bp"
+     "baptista-pike"
     ],
     "midp": true,
     "side": "upper",
@@ -645,7 +645,7 @@
      "wald",
      "gart",
      "cornfield",
-     "bp"
+     "baptista-pike"
     ],
     "applicable": true,
     "checks": [
@@ -710,7 +710,7 @@
       "sample": 1
      },
      {
-      "method": "bp",
+      "method": "baptista-pike",
       "criterion": "n * p.hat * (1-p.hat)",
       "value": 23.56,
       "threshold": null,
@@ -720,7 +720,7 @@
       "sample": 0
      },
      {
-      "method": "bp",
+      "method": "baptista-pike",
       "criterion": "n * p.hat * (1-p.hat)",
       "value": 194.551829268293,
       "threshold": null,
@@ -759,7 +759,7 @@
        "applicable": false
       },
       {
-       "method": "bp",
+       "method": "baptista-pike",
        "applicable": false
       }
      ],
@@ -1337,7 +1337,7 @@
    "args": {
     "x": 3,
     "method": [
-     "wh",
+     "wilson-hilferty",
      "score",
      "exact"
     ]
@@ -1345,14 +1345,14 @@
    "result": {
     "procedure": "one-sample Poisson rate interval",
     "method": [
-     "wh",
+     "wilson-hilferty",
      "score",
      "exact"
     ],
     "applicable": true,
     "checks": [
      {
-      "method": "wh",
+      "method": "wilson-hilferty",
       "criterion": "observed events",
       "value": 3,
       "threshold": null,
@@ -1360,7 +1360,7 @@
       "condition_met": null
      },
      {
-      "method": "wh",
+      "method": "wilson-hilferty",
       "criterion": "plug-in skewness",
       "value": 0.577350269189626,
       "threshold": null,

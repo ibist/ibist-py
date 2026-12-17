@@ -63,14 +63,14 @@ def test_paired_odds_concordance_reversal_and_no_discordance():
 def test_paired_wald_family_uses_paired_variance(side, level):
     b, c, n = 8, 25, 180
     result = prop_paired_ci(b, c, n, side=side, conf_level=level,
-                            method=["wald", "waldcc", "agresti-min"])
+                            method=["wald", "agresti-min"], correct=True)
     z = norm.isf((1 - level) / (2 if side == "two.sided" else 1))
     for i, name in enumerate(result.methods):
         bb, cc, nn = ((b + 0.5, c + 0.5, n + 2) if name == "agresti-min"
                       else (b, c, n))
         center = (bb - cc) / nn
         variance = (bb + cc - (bb - cc)**2 / nn) / nn**2
-        margin = z * np.sqrt(variance) + (1/n if name == "waldcc" else 0)
+        margin = z * np.sqrt(variance) + (1/n if name == "wald-corrected" else 0)
         expected = np.clip([center - margin, center + margin], -1, 1)
         if side == "lower":
             expected[1] = 1
@@ -78,6 +78,7 @@ def test_paired_wald_family_uses_paired_variance(side, level):
             expected[0] = -1
         np.testing.assert_allclose(result.conf_int[i], expected)
     assert result.estimate == (b - c) / n
+    assert result.methods == ("wald-corrected", "agresti-min")
 
 
 @pytest.mark.parametrize("counts", [(8, 25, 180), (7, 3, 20), (0, 0, 8),

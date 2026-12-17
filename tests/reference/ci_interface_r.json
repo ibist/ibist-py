@@ -1,17 +1,18 @@
 {
   "source": "R CI interface; supplemental to independent formula tests",
-  "r_revision": "33125308502c6d23f36d1e4badf13af8aaf989d9",
+  "r_revision": "3a4636ccd5c429211b7b925222b355302304ceb2",
   "source_md5": {
-    "R/ci.R": "64851bf438d2c71762919b63e45bcfca",
-    "R/prop_1s_ci.R": "509514cbb35670a60a71397fabf2617e",
-    "R/prop_2s_ci.R": "4a72c1e28a9191411cb76fd1c93b255d",
-    "R/rr_2x2_ci.R": "393dc1a924678617760a71521ecfb76c",
-    "R/or_2x2_ci.R": "42a012d81b1c948e1fd0598054a0601e",
-    "R/rate_1s_ci.R": "edc6cc9f060829bc527f813f69a4247f",
-    "R/rate_2s_ci.R": "54c4dd893e799bd9522055185a3b01c2",
-    "R/or_paired_ci.R": "46b9a8295bf3c34804b09ef1410071d7",
-    "R/prop_paired_ci.R": "bd403625c8a8e5e437a6dee4976485fb",
-    "R/or_common.R": "5fb03d958ceab442568524be0fdc75d9"
+    "R/asym_check.R": "ba333ebf69c700951b4ed1d3ea644e8d",
+    "R/ci.R": "4fd47a613c08d58d2d6d819dee70cf80",
+    "R/prop_1s_ci.R": "a962e88e7712eb80ed52b81627f6ec7b",
+    "R/prop_2s_ci.R": "2710f0235ea938704a92596ca511f769",
+    "R/rr_2x2_ci.R": "d5e34658437f7d3ec368f09c50950105",
+    "R/or_2x2_ci.R": "dde8eb5dbda3cc4d28259501cb9289fd",
+    "R/rate_1s_ci.R": "fb2e0b1d718faa9b811567b727092822",
+    "R/rate_2s_ci.R": "204a535ef75122a6f405bafd9932565a",
+    "R/or_paired_ci.R": "74b24497ed062146305a2d7f9d6a5641",
+    "R/prop_paired_ci.R": "fab1038476d968299ca903a1d901c0cb",
+    "R/or_common.R": "2d7b1ea80cf57fa0395dfca256041498"
   },
   "defaults": [
     {
@@ -516,7 +517,7 @@
         "blaker"
       ],
       "conf_int": [
-        [0.0699388594639393, 0.211650581373177]
+        [0.0699388594639394, 0.211650581373177]
       ]
     },
     {
@@ -1656,7 +1657,7 @@
         "wald"
       ],
       "conf_int": [
-        [0.0890143787978657, 0.310985621202134]
+        [0.0890143787978658, 0.310985621202134]
       ]
     },
     {
@@ -1979,7 +1980,7 @@
         "newcombe"
       ],
       "conf_int": [
-        [0.023206857348973, 0.365708121186159]
+        [0.0232068573489731, 0.365708121186159]
       ]
     },
     {
@@ -3211,7 +3212,7 @@
         "cornfield-exact"
       ],
       "conf_int": [
-        [3.71516817737651, 18.8358449269498]
+        [3.71516817737649, 18.8358449269498]
       ]
     },
     {
@@ -3223,16 +3224,16 @@
         ],
         "conf_level": 0.2,
         "side": "two.sided",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "two.sided",
       "estimate": 8.55555555555556,
       "conf_level": 0.2,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
-        [4.12499999815788, 10.0740740770034]
+        [4.12499999815787, 10.0740740770034]
       ]
     },
     {
@@ -3307,13 +3308,13 @@
         ],
         "conf_level": 0.2,
         "side": "lower",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "lower",
       "estimate": 8.55555555555556,
       "conf_level": 0.2,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
         [10.2087587958172, "Inf"]
@@ -3379,7 +3380,7 @@
         "cornfield-exact"
       ],
       "conf_int": [
-        [0, 5.42602597500543]
+        [0, 5.42602597500542]
       ]
     },
     {
@@ -3391,16 +3392,16 @@
         ],
         "conf_level": 0.2,
         "side": "upper",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "upper",
       "estimate": 8.55555555555556,
       "conf_level": 0.2,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
-        [0, 5.42602597500543]
+        [0, 5.42602597500542]
       ]
     },
     {
@@ -3442,7 +3443,7 @@
         "gart"
       ],
       "conf_int": [
-        [1.84789862780995, 20.0764116577582]
+        [1.84789862780995, 20.0764116577581]
       ]
     },
     {
@@ -3463,7 +3464,7 @@
         "cornfield-exact"
       ],
       "conf_int": [
-        [1.62510332103811, 94.7088925910211]
+        [1.62510332103811, 94.7088925910217]
       ]
     },
     {
@@ -3475,16 +3476,16 @@
         ],
         "conf_level": 0.8,
         "side": "two.sided",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "two.sided",
       "estimate": 8.55555555555556,
       "conf_level": 0.8,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
-        [1.73700665710705, 44.2460155957234]
+        [1.73700665710705, 44.2460155957238]
       ]
     },
     {
@@ -3559,13 +3560,13 @@
         ],
         "conf_level": 0.8,
         "side": "lower",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "lower",
       "estimate": 8.55555555555556,
       "conf_level": 0.8,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
         [2.29231185168844, "Inf"]
@@ -3631,7 +3632,7 @@
         "cornfield-exact"
       ],
       "conf_int": [
-        [0, 44.2460155943338]
+        [0, 44.2460155943341]
       ]
     },
     {
@@ -3643,16 +3644,16 @@
         ],
         "conf_level": 0.8,
         "side": "upper",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "upper",
       "estimate": 8.55555555555556,
       "conf_level": 0.8,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
-        [0, 44.2460155943338]
+        [0, 44.2460155943341]
       ]
     },
     {
@@ -3673,7 +3674,7 @@
         "wald"
       ],
       "conf_int": [
-        [0.99049028165399, 73.9003019211527]
+        [0.990490281653991, 73.9003019211527]
       ]
     },
     {
@@ -3715,7 +3716,7 @@
         "cornfield-exact"
       ],
       "conf_int": [
-        [0.973273632882455, 396.994002170917]
+        [0.973273632882454, 396.994002170917]
       ]
     },
     {
@@ -3727,13 +3728,13 @@
         ],
         "conf_level": 0.95,
         "side": "two.sided",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "two.sided",
       "estimate": 8.55555555555556,
       "conf_level": 0.95,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
         [1.00000000873386, 195.492113953136]
@@ -3811,13 +3812,13 @@
         ],
         "conf_level": 0.95,
         "side": "lower",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "lower",
       "estimate": 8.55555555555556,
       "conf_level": 0.95,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
         [1.23248884907775, "Inf"]
@@ -3895,13 +3896,13 @@
         ],
         "conf_level": 0.95,
         "side": "upper",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "upper",
       "estimate": 8.55555555555556,
       "conf_level": 0.95,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
         [0, 195.492113954761]
@@ -3979,16 +3980,16 @@
         ],
         "conf_level": 0.99,
         "side": "two.sided",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "two.sided",
       "estimate": 8.55555555555556,
       "conf_level": 0.99,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
-        [0.718927306258188, 1001.45043944773]
+        [0.718927306258187, 1001.45043944773]
       ]
     },
     {
@@ -4063,13 +4064,13 @@
         ],
         "conf_level": 0.99,
         "side": "lower",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "lower",
       "estimate": 8.55555555555556,
       "conf_level": 0.99,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
         [0.741523942444145, "Inf"]
@@ -4147,13 +4148,13 @@
         ],
         "conf_level": 0.99,
         "side": "upper",
-        "method": "bp"
+        "method": "baptista-pike"
       },
       "side": "upper",
       "estimate": 8.55555555555556,
       "conf_level": 0.99,
       "methods": [
-        "bp-exact"
+        "baptista-pike-exact"
       ],
       "conf_int": [
         [0, 1001.45043944634]
@@ -4204,13 +4205,13 @@
         "exposure": 10,
         "conf_level": 0.2,
         "side": "two.sided",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "two.sided",
       "estimate": 0.5,
       "conf_level": 0.2,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0.462367323707014, 0.576496281134239]
@@ -4299,13 +4300,13 @@
         "exposure": 10,
         "conf_level": 0.2,
         "side": "lower",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "lower",
       "estimate": 0.5,
       "conf_level": 0.2,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0.730894262029204, "Inf"]
@@ -4394,13 +4395,13 @@
         "exposure": 10,
         "conf_level": 0.2,
         "side": "upper",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "upper",
       "estimate": 0.5,
       "conf_level": 0.2,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0, 0.350044581852418]
@@ -4489,13 +4490,13 @@
         "exposure": 10,
         "conf_level": 0.8,
         "side": "two.sided",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "two.sided",
       "estimate": 0.5,
       "conf_level": 0.8,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0.279121663840847, 0.862829077072327]
@@ -4584,13 +4585,13 @@
         "exposure": 10,
         "conf_level": 0.8,
         "side": "lower",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "lower",
       "estimate": 0.5,
       "conf_level": 0.8,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0.350044581852418, "Inf"]
@@ -4679,13 +4680,13 @@
         "exposure": 10,
         "conf_level": 0.8,
         "side": "upper",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "upper",
       "estimate": 0.5,
       "conf_level": 0.8,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0, 0.730894262029204]
@@ -4774,13 +4775,13 @@
         "exposure": 10,
         "conf_level": 0.95,
         "side": "two.sided",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "two.sided",
       "estimate": 0.5,
       "conf_level": 0.95,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0.189638763044309, 1.09595587506604]
@@ -4869,13 +4870,13 @@
         "exposure": 10,
         "conf_level": 0.95,
         "side": "lower",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "lower",
       "estimate": 0.5,
       "conf_level": 0.95,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0.228346471926959, "Inf"]
@@ -4964,13 +4965,13 @@
         "exposure": 10,
         "conf_level": 0.95,
         "side": "upper",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "upper",
       "estimate": 0.5,
       "conf_level": 0.95,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0, 0.983050327422392]
@@ -5059,13 +5060,13 @@
         "exposure": 10,
         "conf_level": 0.99,
         "side": "two.sided",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "two.sided",
       "estimate": 0.5,
       "conf_level": 0.99,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0.127116044483525, 1.34094557321721]
@@ -5154,13 +5155,13 @@
         "exposure": 10,
         "conf_level": 0.99,
         "side": "lower",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "lower",
       "estimate": 0.5,
       "conf_level": 0.99,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0.150448694116725, "Inf"]
@@ -5249,13 +5250,13 @@
         "exposure": 10,
         "conf_level": 0.99,
         "side": "upper",
-        "method": "wh"
+        "method": "wilson-hilferty"
       },
       "side": "upper",
       "estimate": 0.5,
       "conf_level": 0.99,
       "methods": [
-        "wh"
+        "wilson-hilferty"
       ],
       "conf_int": [
         [0, 1.23772658655587]
