@@ -7,10 +7,10 @@
     "Kalmbach, D. A., Pillai, V., and Drake, C. L. (2018). Nocturnal insomnia symptoms and stress-induced cognitive intrusions in risk for depression: a 2-year prospective study. PLOS ONE, 13(2), e0192088."
   ],
   "notes": [
-    "The dataset is constructed by applying the following criteria: Baseline depression score < 10. Age >= 18. Non-missing gender, cognitive intrusion (IES), and WASO. At least one stressor in the past year. Exclusion of extreme nocturnal wakefulness (> 90 minutes). The resulting dataset (n = 1730) includes all three cognitive intrusion tertiles. In the original paper, the analytic sample was further restricted by removing observations with missing IEStert, which effectively excludes the middle tertile (coded as IESgrp = 1), yielding a smaller sample (n = 1126). This optional restriction is not applied here but can be reproduced by subsetting: depress_paper <- subset(depress, !is.na(IEStert)) Variable definitions follow the original study documentation provided in the supplementary spreadsheet (S1 Table)."
+    "The dataset is constructed by applying the following criteria: Baseline depression score < 10. Age >= 18. Non-missing gender, cognitive intrusion (IES), and WASO. At least one stressor in the past year. Exclusion of extreme nocturnal wakefulness (> 90 minutes). The resulting dataset (n = 1730) includes all three cognitive intrusion tertiles. In the original paper, the analytic sample was further restricted by excluding the middle cognitive-intrusion tertile. In this dataset, that is equivalent to removing observations with IESgrp = 1, yielding the 1,126-participant analytic sample: depress_paper <- subset(depress, IESgrp != 1) Variable definitions follow the original study documentation provided in the supplementary spreadsheet (S1 Table)."
   ],
   "nrows": 1730,
-  "ncols": 9,
+  "ncols": 8,
   "columns": [
     {
       "name": "age",
@@ -28,7 +28,7 @@
       "name": "gender",
       "type": "number",
       "r_class": ["haven_labelled", "vctrs_vctr", "double"],
-      "description": "Gender of the participant (coded per original survey).",
+      "description": "Gender coded as 1 = women and 0 = men.",
       "label": "A Gender",
       "units": null,
       "levels": null,
@@ -94,18 +94,6 @@
       "value_labels": []
     },
     {
-      "name": "IEStert",
-      "type": "number",
-      "r_class": ["numeric"],
-      "description": "Tertile of cognitive intrusion score based on the Impact of Event Scale (IES).",
-      "label": null,
-      "units": null,
-      "levels": null,
-      "ordered": false,
-      "missing_count": 604,
-      "value_labels": []
-    },
-    {
       "name": "IESgrp",
       "type": "number",
       "r_class": ["numeric"],
@@ -132,16 +120,16 @@
   ],
   "provenance": {
     "repository": "https://github.com/ibist/ibist-R",
-    "r_revision": "fd58164b8f1dc95c9c4916aa9dab4c6f3ddd436d",
-    "r_version": "4.5.2",
+    "r_revision": "406b8f8e8c2adede7797a9541deefdf4b9a0bc9f",
+    "r_version": "4.6.2",
     "package_version": "0.1-1",
     "uncommitted_preparation_changes": false,
     "prepared_file": "data/depress.rda",
-    "prepared_md5": "b26c5d5414c823a76c8b0dd6cc423a32",
+    "prepared_md5": "c03d1d30eee5b0c74175014b01602ad4",
     "preparation_script": "data-raw/depress.R",
-    "preparation_md5": "a66e357cdf8c01d499774e6859c156ec",
+    "preparation_md5": "07005e87a9d4630254664b11f4357994",
     "documentation_file": "man/depress.Rd",
-    "documentation_md5": "df905ed5f76048510cb40671cac146d4",
+    "documentation_md5": "6ff577e6bac82d0cc50883eabfd05ff9",
     "exporter": "data-raw/export-python.R",
     "exporter_md5": "bef7478778684be846d3f3c8d95d4173",
     "raw_inputs": [
@@ -156,6 +144,6 @@
         "md5": null
       }
     ],
-    "data_md5": "364f81f4be3efdf844f9f17ca4895ccf"
+    "data_md5": "13cb76ad72a2c0fe93f6a520e4ef884e"
   }
 }

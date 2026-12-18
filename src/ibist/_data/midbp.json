@@ -26,10 +26,10 @@
       "name": "gender",
       "type": "category",
       "r_class": ["factor"],
-      "description": "Gender (Men, Women).",
+      "description": "Gender factor with levels Women and Men; Women is the reference level.",
       "label": null,
       "units": null,
-      "levels": ["Men", "Women"],
+      "levels": ["Women", "Men"],
       "ordered": false,
       "missing_count": 0,
       "value_labels": []
@@ -61,16 +61,16 @@
   ],
   "provenance": {
     "repository": "https://github.com/ibist/ibist-R",
-    "r_revision": "fd58164b8f1dc95c9c4916aa9dab4c6f3ddd436d",
-    "r_version": "4.5.2",
+    "r_revision": "406b8f8e8c2adede7797a9541deefdf4b9a0bc9f",
+    "r_version": "4.6.2",
     "package_version": "0.1-1",
     "uncommitted_preparation_changes": false,
     "prepared_file": "data/midbp.rda",
-    "prepared_md5": "db5af7f472d942855883302aa92427c6",
+    "prepared_md5": "ece2389eaf034998868504157a787828",
     "preparation_script": "data-raw/midbp.R",
-    "preparation_md5": "c6457575212ae9d8ce4800fd898a7b97",
+    "preparation_md5": "76f8d616126ee2f7d220514d6a27c753",
     "documentation_file": "man/midbp.Rd",
-    "documentation_md5": "31eea70dedcaa8bf5afb0aa414485f59",
+    "documentation_md5": "38f7049d8ddd1cf0b51daa1bb662bd05",
     "exporter": "data-raw/export-python.R",
     "exporter_md5": "bef7478778684be846d3f3c8d95d4173",
     "raw_inputs": [
@@ -80,6 +80,6 @@
         "md5": "c1ff34d4c54c61e9dc45fb63a4172c7c"
       }
     ],
-    "data_md5": "4f704a70e017c84ada26be43064a9683"
+    "data_md5": "a32a6e633487a4f17d56f2d261243c24"
   }
 }

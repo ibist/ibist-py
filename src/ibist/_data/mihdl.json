@@ -5,7 +5,7 @@
   "description": "Aggregated data on event counts and person-years by HDL cholesterol category and gender. Suitable for Poisson rate modeling and incidence rate comparisons.",
   "source": [],
   "notes": [
-    "The dataset provides grouped count data for modeling rates using Poisson regression with an offset for log person-years."
+    "The dataset provides grouped count data for modeling rates using Poisson regression with an offset for log person-years. The gender factor is ordered with Women first, so Women is the reference level in treatment contrasts."
   ],
   "nrows": 24,
   "ncols": 4,
@@ -14,7 +14,7 @@
       "name": "hdl",
       "type": "integer",
       "r_class": ["integer"],
-      "description": "HDL category (integer, 1--12)",
+      "description": "HDL cholesterol category (mmol/L): 1 = <1.00, 2 = 1.00--1.14, 3 = 1.15--1.29, 4 = 1.30--1.44, 5 = 1.45--1.59, 6 = 1.60--1.74, 7 = 1.75--1.89, 8 = 1.90--2.04, 9 = 2.05--2.19, 10 = 2.20--2.34, 11 = 2.35--2.49, and 12 = >=2.50.",
       "label": null,
       "units": null,
       "levels": null,
@@ -26,10 +26,10 @@
       "name": "gender",
       "type": "category",
       "r_class": ["factor"],
-      "description": "Gender (factor: Men, Women)",
+      "description": "Gender factor with levels Women and Men; Women is the reference level.",
       "label": null,
       "units": null,
-      "levels": ["Men", "Women"],
+      "levels": ["Women", "Men"],
       "ordered": false,
       "missing_count": 0,
       "value_labels": []
@@ -61,16 +61,16 @@
   ],
   "provenance": {
     "repository": "https://github.com/ibist/ibist-R",
-    "r_revision": "fd58164b8f1dc95c9c4916aa9dab4c6f3ddd436d",
-    "r_version": "4.5.2",
+    "r_revision": "406b8f8e8c2adede7797a9541deefdf4b9a0bc9f",
+    "r_version": "4.6.2",
     "package_version": "0.1-1",
     "uncommitted_preparation_changes": false,
     "prepared_file": "data/mihdl.rda",
-    "prepared_md5": "e35c360e76588a708e0181727d55d1b6",
+    "prepared_md5": "eb78a8c319b1e8aedd9fe063812f89ad",
     "preparation_script": "data-raw/mihdl.R",
-    "preparation_md5": "0dea8fd3c474ee41962f60efc0b421fa",
+    "preparation_md5": "a1c84cb7e825e47ae5a367ff7cf1a454",
     "documentation_file": "man/mihdl.Rd",
-    "documentation_md5": "850a5c64fd12c1396ae279abff1e3740",
+    "documentation_md5": "642b0dc59a09642e0aa8d86a154ad6b1",
     "exporter": "data-raw/export-python.R",
     "exporter_md5": "bef7478778684be846d3f3c8d95d4173",
     "raw_inputs": [
@@ -80,6 +80,6 @@
         "md5": "cd7306277c701fbc46691c061524db43"
       }
     ],
-    "data_md5": "e6a4f85a6b1bde0a742e7d636a4eccfa"
+    "data_md5": "bc4ffa2836fe42dd9c970324298c93da"
   }
 }

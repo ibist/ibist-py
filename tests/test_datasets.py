@@ -10,7 +10,7 @@ import pytest
 from ibist import datasets
 
 
-SIZES = {"asah": (309, 4), "depress": (1730, 9), "fluorosis": (24, 5),
+SIZES = {"asah": (309, 4), "depress": (1730, 8), "fluorosis": (24, 5),
          "midbp": (16, 4), "mihdl": (24, 4), "nrs": (91795, 6), "rds": (16, 4)}
 
 
@@ -50,6 +50,11 @@ def test_r_factor_order_and_numeric_labels_are_preserved():
     assert gender["value_labels"] == [{"value": 0, "label": "Male"},
                                       {"value": 1, "label": "Female"}]
     assert gender["label"] == "A Gender"
+    assert gender["description"] == "Gender coded as 1 = women and 0 = men."
+    assert datasets.load("midbp").metadata["columns"][1]["levels"] == [
+        "Women", "Men"]
+    assert datasets.load("mihdl").metadata["columns"][1]["levels"] == [
+        "Women", "Men"]
 
 
 def test_missing_values_and_nullable_integer_columns():
@@ -59,7 +64,8 @@ def test_missing_values_and_nullable_integer_columns():
                                          "ex": 1405, "pa": 1445, "nrs": 1480}
     assert len(nrs.dropna()) == 90122
     depress = datasets.load("depress").to_frame()
-    assert depress["IEStert"].isna().sum() == 604
+    assert "IEStert" not in depress
+    assert len(depress.loc[depress["IESgrp"] != 1]) == 1126
     assert depress["depress2yr"].isna().sum() == 499
 
 
