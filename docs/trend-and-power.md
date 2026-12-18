@@ -142,7 +142,7 @@ Rate-power checks cover closed-form sample sizes, every design inverse,
 directional tails, null power, and unit/allocation invariance. A separate
 export supplies 19 representative R cases; comparison allows `5e-8`
 relative or `1e-10` absolute error.
-Four published Minitab powers and two rounded sample sizes also match;
+Four published reference powers and two rounded sample sizes also match;
 these use the uncorrected normal method and full two-sided power where
 applicable. The [published validation report][rv] records inputs, results,
 sources, and which options the examples cover.

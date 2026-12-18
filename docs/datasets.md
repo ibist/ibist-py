@@ -68,3 +68,10 @@ labels such as the depression dataset's gender coding remain numeric with a
 label mapping; they are not silently recoded to factors. Integer columns with
 missing values become pandas nullable `Int64`, while factors become categorical
 columns retaining the original level order and ordered status.
+
+The depression dataset's source data and variable definitions are available
+from the study's [S1 Dataset ZIP][s1-zip] and [S1 Table][s1-table]. Raw files
+are not bundled with the Python package.
+
+[s1-zip]: https://doi.org/10.1371/journal.pone.0192088.s001
+[s1-table]: https://doi.org/10.1371/journal.pone.0192088.s002
