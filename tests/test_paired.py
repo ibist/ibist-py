@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from scipy.optimize import minimize_scalar
 from scipy.special import xlogy
-from scipy.stats import binom, norm
+from scipy.stats import beta, binom, norm
 
 from ibist import or_paired_ci, prop_paired_ci
 from ibist.paired import _paired_score
@@ -115,6 +115,34 @@ def test_score_boundary_closed_forms_and_low_confidence():
     assert result.conf_int[0, 0] > result.estimate
     assert _paired_score(7, 3, 20, result.conf_int[0, 0]) == pytest.approx(
         norm.ppf(0.2), abs=1e-7)
+
+
+def test_fay_lumbard_melded_interval_matches_published_example():
+    result = prop_paired_ci(12, 4, 38, method="melded")
+    np.testing.assert_allclose(result.conf_int[0],
+                               [-0.02015857, 0.42043567], atol=5e-9)
+    reverse = prop_paired_ci(4, 12, 38, method="melded")
+    np.testing.assert_allclose(result.conf_int[0],
+                               -reverse.conf_int[0, ::-1], atol=1e-10)
+    lower = prop_paired_ci(12, 4, 38, method="melded", side="lower")
+    assert lower.conf_int[0, 1] == 1
+    same_bound = prop_paired_ci(12, 4, 38, method="melded",
+                                conf_level=0.975, side="lower")
+    assert same_bound.conf_int[0, 0] == pytest.approx(
+        result.conf_int[0, 0], abs=1e-10)
+
+
+def test_fay_lumbard_melded_boundary_point_masses():
+    none = prop_paired_ci(0, 0, 12, method="melded")
+    limit = beta.ppf(0.975, 1, 12)
+    np.testing.assert_allclose(none.conf_int[0], [-limit, limit], atol=1e-12)
+    assert prop_paired_ci(5, 0, 5, method="melded",
+                          side="lower").conf_int[0, 1] == 1
+    opposite = prop_paired_ci(0, 5, 5, method="melded", side="lower")
+    np.testing.assert_array_equal(opposite.conf_int[0], [-1, 1])
+    mixed = prop_paired_ci(3, 4, 7, method="melded", side="lower")
+    expected = 2*beta.ppf(0.05, 3, 5)-1
+    assert mixed.conf_int[0, 0] == pytest.approx(expected, abs=1e-12)
 
 
 def test_wang_bundle_has_matching_hash_and_finite_sample_coverage():

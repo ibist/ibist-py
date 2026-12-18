@@ -5,8 +5,9 @@ from numbers import Real
 import warnings
 
 import numpy as np
+from scipy.integrate import quad
 from scipy.optimize import brentq
-from scipy.stats import norm
+from scipy.stats import beta, norm
 
 from .contingency import _flag
 from .odds_ratio import _exp, _probability, _validate_table
@@ -161,7 +162,8 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
     conf_level : float, default 0.95
         Confidence level strictly between zero and one.
     method : str or sequence of str, default "score"
-        "score" (Tango), "wald", "agresti-min", or "wang".
+        "score" (Tango), "wald", "agresti-min", "wang", or
+        "melded" (Fay--Lumbard).
         Requested order and repetitions are retained.
     correct : bool, default False
         Apply the continuity correction to Wald intervals by adding 1/n to
@@ -209,7 +211,10 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
     Python's constrained fits are more accurate than R's current coarse
     optimization, so score limits can differ slightly.
 
-    Wang uses the C++ core shared with R and its numerical inductive-order
+    Fay--Lumbard melds beta confidence distributions for discordance and the
+    direction of discordant pairs. Limits use numerical integration and root
+    finding and match the equations in R prop.paired.ci(). Wang uses the C++
+    core shared with R and its numerical inductive-order
     construction. Finite nuisance grids approximate the supremum; their
     settings do not certify exact nominal coverage. Enumeration uses O(n^2)
     states and can be expensive even for moderate n. At most one million
@@ -222,6 +227,8 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
     Tango (1998), Statistics in Medicine 17, 891--908.
     Agresti and Min (2005), Statistics in Medicine 24, 729--740.
     Wang (2012), Statistics & Probability Letters 82, 1623--1628.
+    Fay and Lumbard (2021), Statistics in Medicine 40, 1147--1159,
+    doi:10.1002/sim.8829.
 
     Examples
     --------
@@ -240,7 +247,8 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
     if n == 0 or b + c > n:
         raise ValueError("n must be positive and b+c must not exceed n.")
     conf_level = _probability(conf_level, "conf_level")
-    methods = _methods(method, ("score", "wald", "agresti-min", "wang"))
+    methods = _methods(method, ("score", "wald", "agresti-min", "wang",
+                                "melded"))
     correct = _flag(correct, "correct")
     if correct and "wald" not in methods:
         raise ValueError("correct applies only to Wald intervals.")
@@ -259,6 +267,11 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
                 b, n - b - c, c, level, precision, grid_one, grid_two))
             upper = (1.0 if side == "lower" else -_wang_lower(
                 c, n - b - c, b, level, precision, grid_one, grid_two))
+        elif name == "melded":
+            lower = (-1.0 if side == "upper" else
+                     _paired_melded_lower(b, c, n, tail))
+            upper = (1.0 if side == "lower" else
+                     -_paired_melded_lower(c, b, n, tail))
         elif name == "score":
             lower = _paired_score_limit(b, c, n, z, tol)
             upper = _paired_score_limit(b, c, n, -z, tol)
@@ -281,6 +294,39 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
     return CIResult(estimate, tuple(intervals), conf_level,
                     "paired proportion difference", null_value=0.0,
                     alternative=alternative, correct=correct)
+
+
+def _paired_melded_lower(b, c, n, tail):
+    m = b + c
+    at_zero = 1.0 if b == 0 else float(beta.cdf(.5, b, c + 1))
+    if at_zero == tail:
+        return 0.0
+    positive = at_zero < tail
+    a, d = ((m, n - m + 1) if positive else (m + 1, n - m))
+    if d == 0:
+        quantile = 0.0 if b == 0 else beta.ppf(tail, b, c + 1)
+        return float(2*quantile - 1)
+    if b == 0:
+        return float(-beta.isf(tail, a, d))
+
+    def cdf(delta):
+        if delta == 0:
+            return at_zero
+        cutoff = float(beta.cdf(abs(delta), a, d))
+        constant = cutoff if positive else 0.0
+        if cutoff == 1:
+            return constant
+
+        def integrand(u):
+            t = beta.ppf(u, a, d)
+            return beta.cdf((1 + delta/t)/2, b, c + 1)
+
+        value, _ = quad(integrand, cutoff, 1, epsrel=1e-9,
+                        epsabs=tail*1e-9, limit=300)
+        return constant + value
+
+    bounds = (0.0, 1.0) if positive else (-1.0, 0.0)
+    return float(brentq(lambda delta: cdf(delta)-tail, *bounds, xtol=1e-12))
 
 
 def _paired_score(b, c, n, delta):

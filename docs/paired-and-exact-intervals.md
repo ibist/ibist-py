@@ -15,6 +15,7 @@ from ibist import or_paired_ci, prop_paired_ci
 or_paired_ci([[51, 30], [10, 41]], method=["wald", "wilson", "blaker"])
 prop_paired_ci(8, 25, 180, method=["score", "wald"], correct=True)
 prop_paired_ci(3, 0, 4, method="wang", precision=0.0001)
+prop_paired_ci(12, 4, 38, method="melded")
 ```
 
 `or_paired_ci()` estimates `b/c` from off-diagonal counts `b=x[0,1]` and
@@ -24,10 +25,10 @@ one zero count. With no discordant pairs, warn and return an undefined
 estimate with `[0, inf]`. Concordant pairs do not affect conditional ORs.
 
 `prop_paired_ci(b, c, n)` estimates `(b-c)/n` and requires positive `n` with
-`b+c <= n`. Methods are `score` (default, Tango), `wald`, `agresti-min`, and
-`wang`. `correct=True` adds `1/n` to the Wald margin and labels the result
-`wald-corrected`. `tol=1e-8` controls score roots. Boundary fits are
-included in constrained likelihood calculations. Python uses tighter fits
+`b+c <= n`. Methods are `score` (default, Tango), `wald`, `agresti-min`,
+`wang`, and `melded`. `correct=True` adds `1/n` to the Wald margin and labels
+the result `wald-corrected`. `tol=1e-8` controls score roots. Boundary fits
+are included in constrained likelihood calculations. Python uses tighter fits
 than R's existing optimizer; R comparison tolerance is `3e-4` absolute.
 Agresti--Min adjusts counts by 0.5 and total pairs by 2.
 
@@ -37,6 +38,18 @@ Finite nuisance grids approximate the supremum and do not certify nominal
 coverage. The paired state space grows quadratically; Python rejects more
 than one million states. Increase grids for more nuisance search resolution.
 The implementation preserves R's initial fixed-grid calculation as well.
+
+The `melded` method follows Fay and Lumbard (2021), equations 7--10. With
+`m=b+c`, it forms independent beta confidence variables
+`B_L ~ Beta(b,c+1)`, `B_U ~ Beta(b+1,c)`, `T_L ~ Beta(m,n-m+1)`, and
+`T_U ~ Beta(m+1,n-m)`, with boundary cases treated as point masses. The
+paired difference is transformed as `Delta=T(2B-1)`. The lower endpoint is
+the appropriate lower-tail quantile of this product, switching between
+`T_L` and `T_U` according to `P(B_L <= 1/2)`; the upper limit follows by
+swapping `b` and `c` and reflecting. Integration and root finding compute
+the limits. The method agrees with the exact conditional McNemar decision at
+zero; a general proof of nominal coverage remains open. For `(b,c,n)=(12,4,38)`,
+the 95% interval is approximately `(-0.02015857, 0.42043567)`.
 
 ## Independent exact differences
 
