@@ -73,18 +73,6 @@ def power_r1s_test(n=None, r0=None, r1=None, power=None, *, sig_level=0.05,
     n, or the other rate for rate inversion. Level inversion uses logit
     coordinates of magnitude at most 36. Exposure is not a solved quantity.
 
-    References
-    ----------
-    Minitab, LLC. Example of Power and Sample Size for 1-Sample Poisson
-    Rate; Methods and Formulas for the same procedure. Minitab Support,
-    accessed 2026-11-08. https://support.minitab.com
-    Published powers .842947 and .898200 match for n=25 and 30, r0=15,
-    r1=13, level .05, and alternative="less", without correction.
-
-    R Core Team. The Poisson Distribution. R stats documentation.
-    https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html
-    Documents the Poisson mean and variance used in the derivation above.
-
     Examples
     --------
     >>> from ibist import power_r1s_test
@@ -191,19 +179,6 @@ def power_r2s_test(n=None, r1=None, r2=None, *, sig_level=0.05, power=None,
     it can be inaccurate with few expected events. Rate inversion first
     seeks r1<r2 or r2>r1, then the other branch. Search bounds follow
     power_r1s_test(). Round n up for subject recruitment and recompute power.
-
-    References
-    ----------
-    Minitab, LLC. Example of Power and Sample Size for 2-Sample Poisson
-    Rate; Methods and Formulas for the same procedure. Minitab Support,
-    accessed 2026-11-08. https://support.minitab.com
-    With strict=True, baseline rate 35, level .05, and unit exposures,
-    rates 32 and 38 give .902793 and .902550 power at n=79 and 86 per
-    group. Target power .9 gives those rounded sample sizes.
-
-    R Core Team. The Poisson Distribution. R stats documentation.
-    https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html
-    Documents the Poisson mean and variance used in the derivation above.
 
     Examples
     --------

@@ -153,8 +153,4 @@ References are listed in the function help: Cochran (1954) and Armitage
 (1955) for trend inference; the R package's documented rejection rules and
 base R `power.prop.test()` conventions for power; Clopper and Pearson (1934)
 for inclusive binomial inference. Book sources remain unchanged.
-Rate power uses the Poisson mean and variance documented in the
-[R stats reference][poisson];
-the planning formulas are derived explicitly in each function's help.
-
-[poisson]: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html
+Rate-power planning formulas are derived explicitly in each function's help.

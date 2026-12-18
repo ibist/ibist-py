@@ -139,13 +139,10 @@ def asym_check(object, *args, method=None, **kwargs):
     inference rejects these unestimable tests. Details retain convergence,
     rank, and fitted-value boundary distance.
 
+    The variance-sum threshold preserves ibist-R's existing diagnostic.
+
     References
     ----------
-    R Core Team. Fisher's Exact Test for Count Data, Details (Cochran
-    conditions). R stats documentation, https://stat.ethz.ch/R-manual/
-    NIST/SEMATECH e-Handbook, 1.3.6.6.19, Poisson Distribution (skewness).
-    https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm
-    The variance-sum threshold preserves ibist-R's existing diagnostic.
     Companion textbook, Chapters 11--12 (proportions), 14 (contingency tables),
     15 (RR/OR and MH), and 21--22 (rates), inferential summaries and practical
     notes. Book guidelines do not guarantee coverage or approximation accuracy.
