@@ -33,20 +33,26 @@ copy containing observed events, expected events, and trial/frequency n.
 | `stukel` | Binomial logit | Estimable added terms, one or two |
 
 All methods are asymptotic. Pearson and deviance aggregate matching design
-rows AND offsets. They do not pool small groups. Weights must encode
-integer trials or frequencies; Poisson variance weights must be one.
+rows AND offsets. Pooling is disabled by default; `pool=True` pools adjacent
+groups in fitted-mean order until `min_n` and `min_expected` are met. Pooling
+applies only to Pearson and deviance, including mixed-method calls. Weights
+must encode integer trials or frequencies; Poisson variance weights must be
+one.
 Zero-weight rows are excluded. Constrained/penalized fits, quasi families,
 estimated dispersion, missing retained data, and active boundary means
 are unsupported. Grouped Poisson tests assess means and do not replace
 individual-count dispersion diagnostics.
 
-Hosmer-Lemeshow uses SAS target-frequency groups. Set `g` (default 10,
+Hosmer-Lemeshow uses SAS target-frequency groups. Set `n_groups` (default 10,
 minimum 3) to request a group count; tied probabilities are kept together
-at 14 significant digits, so actual groups may be fewer. Quantile-based
-implementations can differ. Osius-Rojek uses SAS's J-centering variant.
+at 14 significant digits, so actual groups may be fewer. Use
+`grouping="quantile"` for weighted type-7 quantile cutpoints, computed without
+expanding frequency-weighted rows; tied fitted probabilities remain together.
+Osius-Rojek uses SAS's J-centering variant.
 Stukel uses efficient scores of two signed squared-linear-predictor terms,
 including offsets, without an augmented fit. Function help gives formulas
-and numerical tolerances.
+and numerical tolerances. Quantile cutpoints use the type-7 convention
+(Hyndman and Fan, 1996).
 
 ## Approximation diagnostics
 
@@ -67,9 +73,9 @@ binomial and Poisson-offset examples. Independent formula/score checks
 supplement eight representative R cases. See the authoritative
 [validation report][validation] for published values and source provenance.
 
-R uses `glm_gof()` for logistic and Poisson goodness-of-fit tests.
-it is not silently redirected through the new, unpooled interface. Book
-sources remain unchanged. Thorough checks are reserved for before a push.
+The Python interface follows the R package's `glm_gof()` interface, including
+optional pooling for Pearson and deviance methods. It does not replace or
+redirect a separate legacy function.
 
 [validation]:
 https://github.com/ibist/ibist-R/blob/main/GLM_GOF_VALIDATION.md

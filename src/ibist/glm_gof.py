@@ -54,7 +54,8 @@ class GLMGOFResults(Sequence):
         return self.summary()
 
 
-def glm_gof(fit, *, method="pearson", g=10, asym_check=False):
+def glm_gof(fit, *, method="pearson", n_groups=10, grouping="target",
+            pool=False, min_n=5, min_expected=5, asym_check=False):
     """Test goodness of fit of a fitted binomial or Poisson GLM.
 
     Parameters
@@ -62,16 +63,29 @@ def glm_gof(fit, *, method="pearson", g=10, asym_check=False):
     fit : fitted statsmodels GLM result
         Converged, unpenalized Binomial or Poisson model with dispersion one.
         Binomial endog may be binary, proportions with integer trial weights,
-        or success/failure columns. Frequency weights must be integer counts.
+        or success/failure columns. Formula-based two-level categorical
+        responses use the second category as the event, matching R. Numeric
+        responses use 1 as the event. Frequency weights must be integer counts.
         Analytic/survey weights, constrained fits, and other families are
         unsupported. Poisson variance weights must all be one.
     method : str or sequence of str, default "pearson"
         pearson, deviance, hosmer-lemeshow, osius-rojek, or stukel. Last three
         require a Binomial logit model. Order and repetitions are retained.
-    g : int, default 10
+    n_groups : int, default 10
         Requested Hosmer-Lemeshow groups, >=3. Probability ties stay together;
         actual groups may be fewer. Ties use 14 significant digits.
-        Nondefault g requires that method.
+        A nondefault value requires that method.
+    grouping : {"target", "quantile"}, default "target"
+        Hosmer-Lemeshow grouping rule. Quantile grouping uses weighted type-7
+        quantiles without expanding frequency-weighted observations.
+    pool : bool, default False
+        Pool adjacent covariate-pattern groups for Pearson and deviance until
+        both count thresholds are met. With multiple methods, this applies
+        only to Pearson and deviance.
+    min_n : float, default 5
+        Minimum total count for each pooled group.
+    min_expected : float, default 5
+        Minimum expected event count for each pooled group.
     asym_check : bool, default False
         Attach method-specific approximation diagnostics. All methods here
         are asymptotic. Adequacy is unassessed pending stabilized R checks.
@@ -103,21 +117,36 @@ def glm_gof(fit, *, method="pearson", g=10, asym_check=False):
     -----
     Matches R glm_gof(). Pearson and deviance aggregate identical design rows
     AND offsets, preserving fitted expected totals, and use J-rank df. There
-    is no automatic pooling. For individual Poisson outcomes, aggregation
-    checks grouped means rather than all aspects of individual dispersion.
+    is no automatic pooling; optional pooling is controlled by ``pool``. For
+    individual Poisson outcomes, aggregation checks grouped means rather than
+    all aspects of individual dispersion.
+
+    For grouped binomial data, Pearson is sum((O-E)**2 / (E*(1-E/n))) and
+    deviance is 2*sum(O*log(O/E) + (n-O)*log((n-O)/(n-E))). For Poisson
+    data, Pearson is sum((O-E)**2/E) and deviance is
+    2*sum(O*log(O/E) - (O-E)). Here O, E, and n are observed events,
+    expected events, and trials (or frequencies); df is J-rank. Optional
+    pooling merges adjacent patterns in fitted-mean order until each group
+    reaches min_n and min_expected.
 
     Hosmer-Lemeshow uses SAS's target-frequency grouping, always combining
     probability ties, with actual group count minus two df. An intercept is
-    required. Quantile-based implementations can produce different groups.
+    required. Quantile grouping uses type-7 quantiles of the expanded weighted
+    sample without expanding its rows. Tied fitted probabilities stay whole.
 
-    Osius-Rojek uses the SAS variant centered at J, not J-rank. Its variance
-    is 2*sum(1-1/n) plus squared residual norm after projecting
-    (1-2*p)/sqrt(n*p*(1-p)) onto the weighted model space. The returned
-    statistic is the squared standardized statistic, on one df.
+    Hosmer-Lemeshow groups fitted probabilities using the SAS target-frequency
+    rule. For group h, E_h and n_h are the expected events and trials; the
+    statistic sums (O_h-E_h)**2/[E_h*(1-E_h/n_h)] and uses H-2 df.
 
-    Stukel tests eta**2 times the positive/negative eta indicators using an
-    efficient score test, with offsets included in eta. Nuisance projection
-    removes original model terms. df is the estimable increment, one or two;
+    Osius-Rojek uses the SAS variant centered at J, not J-rank. For profile
+    trials n_i and probabilities p_i, its variance is
+    2*sum(1-1/n_i) plus the squared residual norm after projecting
+    (1-2*p_i)/sqrt(n_i*p_i*(1-p_i)) onto the weighted model space. The
+    returned statistic is the squared standardized statistic, on one df.
+
+    Stukel adds z1=eta**2*I(eta>=0) and z2=eta**2*I(eta<0) in an efficient
+    score test, with offsets included in eta. Nuisance projection removes
+    original model terms. df is the estimable increment, one or two;
     zero increment is an error. No augmented fit is run. Column-scaled SVD
     projections use relative tolerance 1e-10. Projection noise below
     1e-10*max(original column norm, 1) is discarded; standardizing variance
@@ -131,6 +160,8 @@ def glm_gof(fit, *, method="pearson", g=10, asym_check=False):
     Tests, chapter 79, pp. 6050-6053. https://support.sas.com/documentation/
     Hosmer and Lemeshow (1980). Communications in Statistics A9, 1043-1069.
     Osius and Rojek (1992). JASA 87, 1145-1152.
+    Hyndman and Fan (1996). The American Statistician 50, 361-365.
+    doi:10.1080/00031305.1996.10473566.
     Stukel (1988). JASA 83, 426-431.
 
     Examples
@@ -148,10 +179,13 @@ def glm_gof(fit, *, method="pearson", g=10, asym_check=False):
     """
     asym_check = _flag(asym_check, "asym_check")
     data = _data(fit)
-    methods = _methods(method, g, data)
+    methods = _methods(method, n_groups, grouping, data, pool, min_n,
+                       min_expected)
     results = []
     for name in methods:
-        parts = _parts(data, name, g)
+        parts = _parts(data, name, n_groups, grouping=grouping,
+                       pool=pool and name in ("pearson", "deviance"),
+                       min_n=min_n, min_expected=min_expected)
         check = _check(data, name, parts)
         if check.condition_met is False:
             warnings.warn(name + ": approximation criterion not met; inspect "
@@ -209,6 +243,18 @@ def _data(fit):
     if family == "poisson" and np.any(var != 1):
         raise ValueError("Poisson analytic variance weights are unsupported.")
     mu = np.asarray(fit.fittedvalues, dtype=float)
+    original = getattr(model.data, "orig_endog", None)
+    frame = getattr(model.data, "frame", None)
+    formula = getattr(model, "formula", None)
+    response_name = (formula.split("~", 1)[0].strip()
+                     if isinstance(formula, str) else None)
+    if (isinstance(original, pd.DataFrame) and original.shape[1] == 2 and
+            isinstance(frame, pd.DataFrame) and response_name in frame and
+            isinstance(frame[response_name].dtype, pd.CategoricalDtype)):
+        # Patsy encodes the first category as 1 in its two-column response;
+        # R treats the second level as the binomial event.
+        y = 1-y
+        mu = 1-mu
     offset = np.broadcast_to(np.asarray(getattr(model, "_offset_exposure", 0),
                                         dtype=float), y.shape)
     n = freq * var * trials if family == "binomial" else freq
@@ -247,22 +293,40 @@ def _data(fit):
     return data
 
 
-def _methods(method, g, data):
+def _methods(method, n_groups, grouping, data, pool, min_n, min_expected):
     from .risk_ratio import _methods as choose
     methods = tuple(choose(method, ("pearson", "deviance", "hosmer-lemeshow",
                                     "osius-rojek", "stukel")))
-    if (isinstance(g, (bool, np.bool_)) or not isinstance(g, Real) or
-            not np.isfinite(g) or g < 3 or int(g) != g):
-        raise ValueError("g must be an integer >=3.")
-    if g != 10 and "hosmer-lemeshow" not in methods:
-        raise ValueError("g applies only to Hosmer-Lemeshow.")
+    if (isinstance(n_groups, (bool, np.bool_)) or
+            not isinstance(n_groups, Real) or not np.isfinite(n_groups) or
+            n_groups < 3 or int(n_groups) != n_groups):
+        raise ValueError("n_groups must be an integer >=3.")
+    if n_groups != 10 and "hosmer-lemeshow" not in methods:
+        raise ValueError("n_groups applies only to Hosmer-Lemeshow.")
+    if not isinstance(grouping, str) or grouping not in ("target", "quantile"):
+        raise ValueError("grouping must be 'target' or 'quantile'.")
+    if grouping != "target" and "hosmer-lemeshow" not in methods:
+        raise ValueError("grouping applies only to Hosmer-Lemeshow.")
+    if not isinstance(pool, (bool, np.bool_)):
+        raise ValueError("pool must be True or False.")
+    if pool and not any(m in ("pearson", "deviance") for m in methods):
+        raise ValueError("pool applies only to Pearson and deviance.")
+    if (isinstance(min_n, (bool, np.bool_)) or not isinstance(min_n, Real) or
+            not np.isfinite(min_n) or min_n <= 0):
+        raise ValueError("min_n must be a positive number.")
+    if (isinstance(min_expected, (bool, np.bool_)) or
+            not isinstance(min_expected, Real) or
+            not np.isfinite(min_expected) or min_expected < 0):
+        raise ValueError("min_expected must be a non-negative number.")
     if (any(m not in ("pearson", "deviance") for m in methods) and
             (data["family"] != "binomial" or data["link"] != "logit")):
         raise ValueError("Requested method requires a Binomial logit model.")
     return methods
 
 
-def _hl(data, g):
+def _hl(data, n_groups, grouping):
+    if grouping == "quantile":
+        return _hl_quantile(data, n_groups)
     q = _basis(data["x"])
     if np.max(np.abs(1 - q@q.sum(axis=0))) > 1e-7:
         raise ValueError("Hosmer-Lemeshow requires an intercept.")
@@ -271,30 +335,67 @@ def _hl(data, g):
     _, ids = np.unique(p, return_inverse=True)
     blocks = np.column_stack([np.bincount(ids, weights=data[k][order])
                               for k in ("observed", "expected", "n")])
-    target = np.floor(blocks[:, 2].sum()/g + .5)
+    target = np.floor(blocks[:, 2].sum()/n_groups + .5)
     group, current, size = [], 0, 0
     for i, row in enumerate(blocks):
         f = row[2]
-        if (i > 0 and current < g-1 and
+        if (i > 0 and current < n_groups-1 and
                 not (size < target and size + np.floor(f/2) <= target)):
             current += 1
             size = 0
         group.append(current)
         size += f
     group = np.asarray(group)
-    if current > 0 and size < blocks[:, 2].sum()/(2*g):
+    if current > 0 and size < blocks[:, 2].sum()/(2*n_groups):
         group[group == current] = current-1
     values = np.column_stack([np.bincount(group, weights=blocks[:, j])
                               for j in range(3)])
     return pd.DataFrame(values, columns=("observed", "expected", "n"))
 
 
-def _parts(data, method, g, validate=True):
+def _hl_quantile(data, n_groups):
+    order = np.argsort(data["mu"], kind="stable")
+    probabilities = data["mu"][order]
+    cumulative = np.cumsum(data["n"][order])
+    h = 1 + (data["n"].sum()-1) * np.linspace(
+        0, 1, int(n_groups)+1)
+    index = np.floor(h).astype(int)
+    lower = np.searchsorted(cumulative, index-1, side="right")
+    upper = np.searchsorted(cumulative, np.ceil(h).astype(int)-1,
+                            side="right")
+    breaks = probabilities[lower].copy()
+    interpolate = ((h > index) & (probabilities[upper] != breaks))
+    fraction = h[interpolate]-index[interpolate]
+    breaks[interpolate] = ((1-fraction)*breaks[interpolate] +
+                           fraction*probabilities[upper[interpolate]])
+    breaks = np.unique(breaks)
+    if len(breaks) < 2:
+        group = np.zeros(len(data["mu"]), dtype=int)
+    else:
+        group = np.maximum(np.searchsorted(
+            breaks, data["mu"], side="left")-1, 0)
+    values = np.column_stack([
+        np.bincount(group, weights=data[key], minlength=group.max()+1)
+        for key in ("observed", "expected", "n")])
+    return pd.DataFrame(values, columns=("observed", "expected", "n"))
+
+
+def _parts(data, method, n_groups, validate=True, grouping="target",
+           pool=False, min_n=5, min_expected=5):
     groups = pd.DataFrame({k: data[k] for k in ("observed", "expected", "n")})
+    pooling = False
+    if pool and method in ("pearson", "deviance"):
+        groups = _pool(groups, min_n, min_expected)
+        pooling = True
     parts = dict(groups=groups, df=len(groups)-data["rank"])
     if method == "hosmer-lemeshow":
-        parts["groups"] = _hl(data, g)
+        parts["groups"] = _hl(data, n_groups, grouping)
         parts["df"] = len(parts["groups"])-2
+        parts["requested_groups"] = int(n_groups)
+        parts["grouping"] = grouping
+    if method in ("pearson", "deviance"):
+        parts.update(pooling=pooling, min_n=min_n,
+                     min_expected=min_expected)
     if method == "osius-rojek":
         v = (1-2*data["mu"])/np.sqrt(data["variance"])
         residual = v-data["q"]@(data["q"].T@v)
@@ -317,6 +418,28 @@ def _parts(data, method, g, validate=True):
         raise ValueError("No positive residual or added-term degrees of "
                          "freedom.")
     return parts
+
+
+def _pool(groups, min_n, min_expected):
+    ordered = groups.assign(_mean=groups.expected/groups.n).sort_values(
+        "_mean", kind="stable")
+    pooled = []
+    observed = expected = n = 0.0
+    for row in ordered.itertuples(index=False):
+        observed += row.observed
+        expected += row.expected
+        n += row.n
+        if n >= min_n and expected >= min_expected:
+            pooled.append((observed, expected, n))
+            observed = expected = n = 0.0
+    if n > 0:
+        if pooled:
+            previous = pooled[-1]
+            pooled[-1] = (previous[0] + observed,
+                          previous[1] + expected, previous[2] + n)
+        else:
+            pooled.append((observed, expected, n))
+    return pd.DataFrame(pooled, columns=("observed", "expected", "n"))
 
 
 def _stat(data, method, parts):
@@ -342,14 +465,22 @@ def _check(data, method, parts):
     rows = [(method, "asymptotic adequacy", None, None, None, None)]
     notes = ["Adequacy is unassessed pending stabilization of R checks.",
              "Computability does not establish approximation accuracy."]
-    return _result("GLM goodness of fit", method, True, rows,
-                   dict(family=data["family"], link=data["link"],
-                        rank=data["rank"], converged=True,
-                        boundary_fitted=False,
-                        groups=tab, minimum_fitted_margin=float(np.min(
-                            np.minimum(data["mu"], 1-data["mu"])
-                            if data["family"] == "binomial" else data["mu"]))),
-                   notes)
+    details = dict(family=data["family"], link=data["link"],
+                   rank=data["rank"], converged=True, boundary_fitted=False,
+                   groups=tab, minimum_fitted_margin=float(np.min(
+                       np.minimum(data["mu"], 1-data["mu"])
+                       if data["family"] == "binomial" else data["mu"])))
+    if "pooling" in parts:
+        details.update(pooling=parts["pooling"], min_n=parts["min_n"],
+                       min_expected=parts["min_expected"])
+    if "grouping" in parts:
+        details.update(grouping=parts["grouping"],
+                       requested_groups=parts["requested_groups"],
+                       actual_groups=len(tab))
+    if method in ("pearson", "deviance"):
+        notes.append("Adjacent groups were pooled." if parts["pooling"] else
+                     "Groups were not pooled.")
+    return _result("GLM goodness of fit", method, True, rows, details, notes)
 
 
 def _combine(checks):
@@ -361,8 +492,13 @@ def _combine(checks):
                    dict(methods=tuple(c.details for c in checks)), notes)
 
 
-def _precheck(fit, *, method="pearson", g=10, asym_check=False):
+def _precheck(fit, *, method="pearson", n_groups=10, grouping="target",
+              pool=False, min_n=5, min_expected=5, asym_check=False):
     _flag(asym_check, "asym_check")
     data = _data(fit)
-    return _combine([_check(data, m, _parts(data, m, g, validate=False))
-                     for m in _methods(method, g, data)])
+    methods = _methods(method, n_groups, grouping, data, pool, min_n,
+                       min_expected)
+    return _combine([_check(data, m, _parts(
+        data, m, n_groups, validate=False, grouping=grouping,
+        pool=pool and m in ("pearson", "deviance"), min_n=min_n,
+        min_expected=min_expected)) for m in methods])

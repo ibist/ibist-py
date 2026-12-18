@@ -10,6 +10,7 @@ import pandas as pd
 import pytest
 from statsmodels.genmod.generalized_linear_model import GLM
 from statsmodels.genmod import families
+import statsmodels.formula.api as smf
 from statsmodels.tools.tools import add_constant
 from scipy.special import logit
 
@@ -49,6 +50,76 @@ def test_published_sas_logistic_statistics(sas_fit):
         assert fit.p_value == pytest.approx(p, rel=0, abs=5.1e-5)
     assert list(results[2].groups.n) == [55]*9 + [57]
     assert list(results.to_frame().df) == [544, 544, 8, 1, 2]
+
+
+def test_pooling_applies_to_pearson_and_deviance_only(sas_fit):
+    result = glm_gof(sas_fit, method=["pearson", "deviance", "stukel"],
+                     pool=True, asym_check=True)
+    assert len(result[0].groups) < len(result[2].groups)
+    assert len(result[1].groups) == len(result[0].groups)
+    for fit in result[:2]:
+        assert fit.diagnostics.details["pooling"] is True
+        assert fit.diagnostics.details["min_n"] == 5
+        assert fit.diagnostics.details["min_expected"] == 5
+
+
+def test_formula_factor_response_uses_second_category_as_event():
+    x = np.repeat(np.arange(6), 20)
+    successes = [2, 3, 5, 9, 13, 17]
+    response = np.concatenate([
+        np.r_[np.ones(count), np.zeros(20-count)] for count in successes])
+    frame = pd.DataFrame({"x": x, "event": response.astype(int)})
+    frame["event_factor"] = pd.Categorical(frame.event, categories=[0, 1])
+    factor_fit = smf.glm("event_factor ~ x", data=frame,
+                         family=families.Binomial()).fit()
+    numeric_fit = smf.glm("event ~ x", data=frame,
+                          family=families.Binomial()).fit()
+    frame["event_reversed"] = pd.Categorical(response.astype(int),
+                                               categories=[1, 0])
+    frame["non_event"] = 1-response
+    reversed_fit = smf.glm("event_reversed ~ x", data=frame,
+                           family=families.Binomial()).fit()
+    non_event_fit = smf.glm("non_event ~ x", data=frame,
+                            family=families.Binomial()).fit()
+    methods = ["pearson", "deviance", "hosmer-lemeshow", "osius-rojek",
+               "stukel"]
+    factor_result = glm_gof(factor_fit, method=methods)
+    numeric_result = glm_gof(numeric_fit, method=methods)
+    np.testing.assert_allclose(
+        [result.statistic for result in factor_result],
+        [result.statistic for result in numeric_result], rtol=1e-10)
+    reversed_result = glm_gof(reversed_fit, method=methods)
+    non_event_result = glm_gof(non_event_fit, method=methods)
+    np.testing.assert_allclose(
+        [result.statistic for result in reversed_result],
+        [result.statistic for result in non_event_result], rtol=1e-10)
+
+
+def test_weighted_quantile_grouping_matches_r_reference():
+    y = np.array([0, 0, 2, 2, 5, 6])
+    n = np.repeat(10, 6)
+    x = add_constant(np.arange(6))
+    fit = GLM(np.c_[y, n-y], x, family=families.Binomial()).fit()
+    result = glm_gof(fit, method="hosmer-lemeshow", n_groups=4,
+                     grouping="quantile", asym_check=True)
+    expected_groups = np.array([
+        [0, 0.641978257702663, 20],
+        [2, 1.07666504987586, 10],
+        [7, 6.68152833950392, 20],
+        [6, 6.59982835380094, 10],
+    ])
+    np.testing.assert_allclose(result.groups, expected_groups,
+                               rtol=0, atol=1e-9)
+    assert result.statistic == pytest.approx(1.73377790753919, rel=2e-7)
+    assert result.df == 2
+    assert result.p_value == pytest.approx(0.420256956423809, rel=2e-7)
+    assert result.diagnostics.details["grouping"] == "quantile"
+    assert result.diagnostics.details["requested_groups"] == 4
+    assert result.diagnostics.details["actual_groups"] == 4
+    pre = asym_check(glm_gof, fit, method="hosmer-lemeshow", n_groups=4,
+                    grouping="quantile")
+    assert pre.details["grouping"] == "quantile"
+    assert pre.details["actual_groups"] == 4
 
 
 def test_published_grouped_binomial_and_poisson():
@@ -148,7 +219,7 @@ def test_family_validation_ties_and_zero_variance():
     with pytest.raises(ValueError):
         glm_gof(fit, method="unknown")
     with pytest.raises(ValueError):
-        glm_gof(fit, g=4)
+        glm_gof(fit, n_groups=4)
     gaussian = GLM([1, 3, 2, 5], add_constant(range(4))).fit()
     with pytest.raises(ValueError, match="Binomial/Poisson"):
         glm_gof(gaussian)

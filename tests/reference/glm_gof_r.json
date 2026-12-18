@@ -1,7 +1,7 @@
 {
  "source_md5": {
-  "R/glm_gof.R": "65671b48fdffe4bb9913608797a714bc",
-  "R/asymcheck.R": "7a9f03b868fbc57c5db8449da2788878"
+  "R/glm_gof.R": "543b328ee1cd95b8689e372c86238fc2",
+  "R/asym_check.R": "a61a2da2d63d3ce134e386373e9e61af"
  },
  "training_md5": "2eabf9e88ef4d67e6a3d9b2ee5705f53",
  "cases": [
@@ -66,7 +66,7 @@
      "pearson",
      "deviance"
     ],
-    "g": 10
+    "n_groups": 10
    },
    "result": [
     {
@@ -209,7 +209,7 @@
      "osius-rojek",
      "stukel"
     ],
-    "g": 5
+    "n_groups": 5
    },
    "result": [
     {
@@ -384,7 +384,7 @@
      "pearson",
      "deviance"
     ],
-    "g": 10
+    "n_groups": 10
    },
    "result": [
     {
@@ -533,7 +533,7 @@
      "pearson",
      "deviance"
     ],
-    "g": 10
+    "n_groups": 10
    },
    "result": [
     {
@@ -713,7 +713,7 @@
      "pearson",
      "deviance"
     ],
-    "g": 10
+    "n_groups": 10
    },
    "result": [
     {
@@ -854,7 +854,7 @@
     "method": [
      "stukel"
     ],
-    "g": 10
+    "n_groups": 10
    },
    "result": [
     {
@@ -970,7 +970,7 @@
      "pearson",
      "deviance"
     ],
-    "g": 10
+    "n_groups": 10
    },
    "result": [
     {
@@ -1112,7 +1112,7 @@
      "pearson",
      "deviance"
     ],
-    "g": 10
+    "n_groups": 10
    },
    "result": [
     {
