@@ -94,6 +94,7 @@ rr_2x2_ci([[4, 15], [2, 13]], method="unconditional",
           tsmethod="square")
 or_2x2_ci([[4, 15], [2, 13]], method="unconditional",
           tsmethod="central")
+or_2x2_ci([[2, 24], [1, 25]], method="agresti-min")
 ```
 
 `prop_test()` handles a one-sample binomial test and a two-sample equality
@@ -106,6 +107,11 @@ on the combined event total. The nuisance probability is evaluated on a
 100-point grid. Enumeration is capped at one million tables. The
 `chan-zhang` risk-difference interval retains its separate enclosure
 algorithm; it is the central exact interval method for that estimand.
+
+For odds ratios, `method="agresti-min"` selects the squared-score ordering,
+includes ties in the `T >= T_obs` tail, and uses a 1,000-point nuisance grid.
+For the paper's Table 1 (2/26 versus 1/26), it gives (0.23, 29.4) to the
+published precision.
 
 ## Common odds ratios
 

@@ -11,7 +11,7 @@ import pytest
 from scipy.stats import fisher_exact, nchypergeom_fisher, norm
 from scipy.stats.contingency import odds_ratio
 
-from ibist import CIResult, or_2x2_ci
+from ibist import CIResult, asym_check, or_2x2_ci
 from ibist.odds_ratio import _ConditionalTable
 
 
@@ -37,6 +37,26 @@ def test_baptista_pike_published_fagerland_example():
     midp = or_2x2_ci([[7, 27], [1, 33]], method="baptista-pike", midp=True)
     np.testing.assert_allclose(exact.conf_int[0], [1.000, 195.495], atol=.004)
     np.testing.assert_allclose(midp.conf_int[0], [1.328, 98.838], atol=.003)
+
+
+def test_agresti_min_reproduces_paper_table_1():
+    result = or_2x2_ci([[2, 24], [1, 25]], method="agresti-min")
+    grid = or_2x2_ci(
+        [[2, 24], [1, 25]], method="agresti-min", inversion="grid"
+    )
+    comparison = or_2x2_ci(
+        [[2, 24], [1, 25]], method="unconditional", tsmethod="square"
+    )
+    assert result.methods == ("agresti-min:root",)
+    assert [round(result.conf_int[0, 0], 2),
+            round(result.conf_int[0, 1], 1)] == [.23, 29.4]
+    assert grid.methods == ("agresti-min:grid",)
+    np.testing.assert_array_equal(grid.conf_int, comparison.conf_int)
+    assert asym_check(result).applicable is False
+    with pytest.raises(ValueError, match="two-sided"):
+        or_2x2_ci([[2, 24], [1, 25]], method="agresti-min", side="lower")
+    with pytest.raises(ValueError, match="applies only"):
+        or_2x2_ci([[2, 24], [1, 25]], method="wald", inversion="grid")
 
 
 def test_cornfield_against_scipy_for_all_small_nondegenerate_tables():

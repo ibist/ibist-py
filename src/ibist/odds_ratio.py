@@ -15,7 +15,8 @@ from .results import CIResult, ConfidenceInterval, _ci_orientation
 def or_2x2_ci(x, *, conf_level: float = 0.95,
               method: str | Sequence[str] = "wald", midp: bool = False,
               tol: float = 1e-8, side=None, alternative=None,
-              asym_check=False, tsmethod="central") -> CIResult:
+              asym_check=False, tsmethod="central",
+              inversion="root") -> CIResult:
     """Estimate an odds ratio and calculate one or more confidence intervals.
 
     Parameters
@@ -33,6 +34,8 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
         ``"baptista-pike"``: invert the probability-ordered two-sided
         conditional test.
         ``"unconditional"``: invert an unconditional score test.
+        ``"agresti-min"``: invert Agresti and Min's two-sided unconditional
+        squared-score test for the odds ratio.
     midp : bool, default False
         Modify conditional intervals using mid-p probabilities. Cornfield
         subtracts half the observed-table probability from each tail. BP
@@ -52,6 +55,10 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
 
     tsmethod : {"central", "square"}, default "central"
         Two-sided ordering for the unconditional method.
+    inversion : {"root", "grid"}, default "root"
+        Numerical inversion for ``method="agresti-min"``. ``"root"`` uses
+        log-scale bisection; ``"grid"`` uses the general parameter-grid
+        inversion.
 
     asym_check : bool, default False
         Attach the book's approximation checks in result.diagnostics.
@@ -101,12 +108,19 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
     mid-p inversion may have no accepted interior point; a ValueError is
     raised if an interval cannot be bracketed.
 
-    The square ordering is related to the single-test score-inversion
-    approach discussed by Agresti and Min (2002). Its odds-ratio endpoints do
-    not reproduce their published numerical results in the examples checked;
-    this method is described as Agresti--Min-type rather than as their exact
-    published interval. The discrepancy does not by itself establish which
-    calculation is in error.
+    The odds-ratio squared-score test is the Agresti-Min test. The
+    ``method="unconditional"`` path retains the general parameter-grid
+    inversion for comparison with implementations such as exact2x2.
+
+    ``method="agresti-min"`` uses the two-sided squared-score ordering
+    described by Agresti and Min (2002), with inclusive ties. By default,
+    ``inversion="root"`` maximizes over a 1,000-point nuisance-risk grid,
+    brackets limits on the log odds-ratio scale, and uses bisection.
+    ``inversion="grid"`` uses the general parameter-grid inversion with its
+    100-point nuisance-risk grid. The root inversion reproduces their Table 1
+    to the reported precision. Since the exact p-value can be discontinuous,
+    either numerical inversion may miss disconnected parts of the accepted
+    set.
 
     References
     ----------
@@ -145,12 +159,20 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
     else:
         raise ValueError("method must be a method name or a sequence of names.")
     valid = ("wald", "gart", "cornfield", "baptista-pike",
-             "unconditional")
+             "unconditional", "agresti-min")
     if not methods or any(not isinstance(m, str) or m not in valid
                           for m in methods):
         raise ValueError(f"method must contain one or more of {valid}.")
     if tsmethod not in ("central", "square"):
         raise ValueError("tsmethod must be 'central' or 'square'.")
+    if inversion not in ("root", "grid"):
+        raise ValueError("inversion must be 'root' or 'grid'.")
+    if "agresti-min" in methods and side != "two.sided":
+        raise ValueError(
+            "agresti-min provides a two-sided confidence interval."
+        )
+    if "agresti-min" not in methods and inversion != "root":
+        raise ValueError("inversion applies only to method='agresti-min'.")
     a, b, c, d = (float(v) for v in tab.ravel())
     numerator, denominator = a * d, b * c
     estimate = (numerator / denominator if denominator else
@@ -168,19 +190,35 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
             se = np.sqrt(np.sum(1 / cells))
             lower, upper = (_exp(log_or - z * se), _exp(log_or + z * se))
             label = name
-        elif name == "unconditional":
-            from ._unconditional import _unconditional_score_ci
+        elif name in ("unconditional", "agresti-min"):
+            from ._unconditional import (
+                _agresti_min_score_ci,
+                _unconditional_score_ci,
+            )
             sizes = (int(tab[0].sum()), int(tab[1].sum()))
             if not all(sizes):
                 raise ValueError(
                     "both sample sizes must be positive for unconditional CIs."
                 )
-            lower, upper = _unconditional_score_ci(
-                (int(a), int(c)),
-                sizes,
-                "odds_ratio", conf_level, alternative, tsmethod, tol,
-            )
-            label = f"unconditional-{tsmethod}"
+            if name == "agresti-min":
+                if inversion == "root":
+                    lower, upper = _agresti_min_score_ci(
+                        (int(a), int(c)), sizes, conf_level,
+                        nuisance_grid=1000, tol=tol,
+                    )
+                else:
+                    lower, upper = _unconditional_score_ci(
+                        (int(a), int(c)), sizes, "odds_ratio", conf_level,
+                        "two.sided", "square", tol, nuisance_grid=100,
+                    )
+            else:
+                lower, upper = _unconditional_score_ci(
+                    (int(a), int(c)),
+                    sizes,
+                    "odds_ratio", conf_level, alternative, tsmethod, tol,
+                )
+            label = (f"agresti-min:{inversion}" if name == "agresti-min" else
+                     f"unconditional-{tsmethod}")
         else:
             if conditional is None:
                 conditional = _ConditionalTable(tab)

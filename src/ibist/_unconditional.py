@@ -10,7 +10,8 @@ _TABLE_LIMIT = 1_000_000
 
 
 def _exact_unconditional_score(x, n, parameter, null_value, alternative,
-                               tsmethod="central", tol=1e-8):
+                               tsmethod="central", tol=1e-8,
+                               nuisance_grid=100):
     n1, n2 = (int(value) for value in n)
     if (n1 + 1) * (n2 + 1) > _TABLE_LIMIT:
         raise ValueError("Exact unconditional enumeration requires at most "
@@ -27,39 +28,48 @@ def _exact_unconditional_score(x, n, parameter, null_value, alternative,
         informative = ~((x1 == 0) & (x2 == 0))
     if parameter == "odds_ratio":
         informative &= ~((x1 == n1) & (x2 == n2))
+    tie_tol = (64 * np.finfo(float).eps * max(1.0, abs(observed))
+               if math.isfinite(observed) else 0.0)
+    upper_included = score >= observed - tie_tol
+    lower_included = score <= observed + tie_tol
     if alternative == "greater":
         return _unconditional_tail_max(
-            x1, x2, (score >= observed) & informative, n, parameter,
-            null_value, tol)
+            x1, x2, upper_included & informative, n, parameter,
+            null_value, tol, nuisance_grid)
     if alternative == "less":
         return _unconditional_tail_max(
-            x1, x2, (score <= observed) & informative,
+            x1, x2, lower_included & informative,
             n, parameter,
-            null_value, tol)
+            null_value, tol, nuisance_grid)
     if tsmethod == "square":
+        square_tol = (64 * np.finfo(float).eps *
+                      max(1.0, observed**2)
+                      if math.isfinite(observed) else 0.0)
         return _unconditional_tail_max(
-            x1, x2, (score**2 >= observed**2) & informative,
+            x1, x2, (score**2 >= observed**2 - square_tol) & informative,
             n, parameter,
-            null_value, tol)
+            null_value, tol, nuisance_grid)
     upper_tail = _unconditional_tail_max(
-        x1, x2, (score >= observed) & informative,
-        n, parameter, null_value, tol
+        x1, x2, upper_included & informative,
+        n, parameter, null_value, tol, nuisance_grid
     )
     lower_tail = _unconditional_tail_max(
-        x1, x2, (score <= observed) & informative,
-        n, parameter, null_value, tol
+        x1, x2, lower_included & informative,
+        n, parameter, null_value, tol, nuisance_grid
     )
     return min(1.0, 2 * min(upper_tail, lower_tail))
 
 
 def _unconditional_score_ci(x, n, parameter, conf_level, alternative,
-                            tsmethod="central", tol=1e-6):
+                            tsmethod="central", tol=1e-6,
+                            nuisance_grid=100):
     alpha = 1 - conf_level
     grid = (np.linspace(-1, 1, 101) if parameter == "difference" else
             np.exp(np.linspace(-24, 24, 101)))
     values = np.array([
         _exact_unconditional_score(
-            x, n, parameter, float(value), alternative, tsmethod, tol
+            x, n, parameter, float(value), alternative, tsmethod, tol,
+            nuisance_grid
         ) for value in grid
     ])
     accepted = np.flatnonzero(values >= alpha)
@@ -71,23 +81,71 @@ def _unconditional_score_ci(x, n, parameter, conf_level, alternative,
     if alternative != "less" and first > 0:
         lower = _ci_boundary(
             grid[first - 1], grid[first], x, n, parameter, alpha,
-            alternative, tsmethod, tol, lower=True,
+            alternative, tsmethod, tol, nuisance_grid, lower=True,
         )
     if alternative != "greater" and last + 1 < len(grid):
         upper = _ci_boundary(
             grid[last], grid[last + 1], x, n, parameter, alpha,
-            alternative, tsmethod, tol, lower=False,
+            alternative, tsmethod, tol, nuisance_grid, lower=False,
         )
     return float(lower), float(upper)
 
 
+def _agresti_min_score_ci(x, n, conf_level, nuisance_grid=1000, tol=1e-8):
+    """Invert the Agresti-Min squared-score test on the log-OR scale."""
+    n1, n2 = (int(value) for value in n)
+    x1, x2 = (int(value) for value in x)
+    denominator = (n1 - x1) * x2
+    sample_or = (x1 * (n2 - x2) / denominator
+                 if denominator else math.nan)
+    if not math.isfinite(sample_or) or sample_or <= 0:
+        sample_or = ((x1 + 0.5) * (n2 - x2 + 0.5) /
+                     ((n1 - x1 + 0.5) * (x2 + 0.5)))
+    center = math.log(sample_or)
+    alpha = 1 - conf_level
+
+    def p_minus_alpha(log_or):
+        return _exact_unconditional_score(
+            x, n, "odds_ratio", math.exp(log_or), "two.sided", "square",
+            nuisance_grid=nuisance_grid,
+        ) - alpha
+
+    def bisect(left, right):
+        f_left = p_minus_alpha(left)
+        f_right = p_minus_alpha(right)
+        if f_left == 0:
+            return left
+        if f_right == 0:
+            return right
+        if math.copysign(1, f_left) == math.copysign(1, f_right):
+            raise ValueError("Could not bracket an Agresti-Min interval limit.")
+        for _ in range(100):
+            middle = (left + right) / 2
+            f_middle = p_minus_alpha(middle)
+            if f_middle == 0:
+                return middle
+            if math.copysign(1, f_middle) == math.copysign(1, f_left):
+                left = middle
+                f_left = f_middle
+            else:
+                right = middle
+            if right - left <= tol:
+                break
+        return (left + right) / 2
+
+    lower = bisect(center - 20, center)
+    upper = bisect(center, center + 20)
+    return math.exp(lower), math.exp(upper)
+
+
 def _ci_boundary(left, right, x, n, parameter, alpha, alternative,
-                 tsmethod, tol, lower):
+                 tsmethod, tol, nuisance_grid, lower):
     while right - left > tol * max(1.0, abs(left), abs(right)):
         middle = ((left + right) / 2 if parameter == "difference" else
                   math.exp((math.log(left) + math.log(right)) / 2))
         p_value = _exact_unconditional_score(
-            x, n, parameter, middle, alternative, tsmethod, tol
+            x, n, parameter, middle, alternative, tsmethod, tol,
+            nuisance_grid
         )
         if lower:
             if p_value >= alpha:
@@ -101,7 +159,8 @@ def _ci_boundary(left, right, x, n, parameter, alpha, alternative,
     return right if lower else left
 
 
-def _unconditional_tail_max(x1, x2, included, n, parameter, null_value, tol):
+def _unconditional_tail_max(x1, x2, included, n, parameter, null_value,
+                             tol, nuisance_grid):
     n1, n2 = (int(value) for value in n)
     if parameter == "difference":
         lower = max(0.0, -null_value)
@@ -110,29 +169,21 @@ def _unconditional_tail_max(x1, x2, included, n, parameter, null_value, tol):
         lower, upper = 0.0, min(1.0, 1 / null_value)
     else:
         lower, upper = 0.0, 1.0
-
-    def probability(q):
-        if parameter == "difference":
-            p1, p2 = q + null_value, q
-        elif parameter == "ratio":
-            p1, p2 = null_value * q, q
-        else:
-            p1 = null_value * q / (1 - q + null_value * q)
-            p2 = q
-        masses1 = binom.pmf(np.arange(n1 + 1), n1, p1)
-        masses2 = binom.pmf(np.arange(n2 + 1), n2, p2)
-        return float(np.sum(np.outer(masses1, masses2).ravel()[included]))
-
-    return _maximize_probability(probability, lower, upper, tol)
-
-
-def _maximize_probability(probability, lower, upper, tol):
-    if lower == upper:
-        return probability(lower)
-    # exact2x2's default ucControl() uses nPgrid=100. Match that grid so
-    # exact-method results agree with the package used for validation.
-    grid = np.linspace(lower, upper, 100)
-    values = np.array([probability(q) for q in grid])
+    # exact2x2's default ucControl() uses nPgrid=100. Keep this grid for
+    # unconditional methods; Agresti-Min requests a denser grid explicitly.
+    grid = (np.array([lower]) if lower == upper else
+            np.linspace(lower, upper, nuisance_grid))
+    if parameter == "difference":
+        p1, p2 = grid + null_value, grid
+    elif parameter == "ratio":
+        p1, p2 = null_value * grid, grid
+    else:
+        p1 = null_value * grid / (1 - grid + null_value * grid)
+        p2 = grid
+    masses1 = binom.pmf(np.arange(n1 + 1)[:, None], n1, p1[None, :])
+    masses2 = binom.pmf(np.arange(n2 + 1)[:, None], n2, p2[None, :])
+    included_matrix = included.reshape((n1 + 1, n2 + 1))
+    values = np.sum(masses1 * (included_matrix @ masses2), axis=0)
     if float(values.max() - values.min()) <= tol:
         return float(min(1.0, values.max()))
     return min(1.0, float(values.max()))
