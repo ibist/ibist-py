@@ -72,10 +72,10 @@ Continuity correction affects only applicable methods in a mixed request.
 ## Common odds ratios
 
 ```python
-from ibist import or_common_ci
+from ibist import or_stratified_ci
 
 tables = [[[7, 3], [2, 8]], [[4, 6], [1, 9]]]
-or_common_ci(tables, side="lower")
+or_stratified_ci(tables, side="lower")
 ```
 
 Input is a list of tables or a NumPy array of shape `(2,2,K)`. The estimate
@@ -90,14 +90,14 @@ points. This is inference about a common OR, separate from homogeneity tests.
 ## Common odds-ratio tests
 
 ```python
-from ibist import or_common_value_test
+from ibist import or_stratified_test
 
-result = or_common_value_test(tables, common_value=1, alternative="greater")
+result = or_stratified_test(tables, common_value=1, alternative="greater")
 print(result.p_value)
 print(result.estimate)
 ```
 
-`or_common_value_test()` mirrors R's `or_common_value_test()`. It tests a
+`or_stratified_test()` mirrors R's `or_stratified_test()`. It tests a
 specified positive finite null odds ratio in every stratum, default
 `common_value=1`.
 Alternatives are `"two.sided"` (default), `"greater"`, and `"less"`.
@@ -107,7 +107,7 @@ observed upper-left counts, including any nonzero support minima.
 One-sided p-values include the observed count. Two-sided p-values double
 the smaller tail and cap the result at one, following Jung (2014). This
 can differ from probability-ordered two-sided Fisher inference: for
-`[[3,1],[1,8]]`, `or_common_value_test([table])` returns `74/715`, while
+`[[3,1],[1,8]]`, `or_stratified_test([table])` returns `74/715`, while
 probability ordering returns `37/715`. One-sided single-stratum tails agree.
 For non-unit `common_value`, ibist uses noncentral hypergeometric
 distributions, following the R implementation. Log-space tail sums retain
@@ -116,7 +116,7 @@ probabilities near `1e-300` without subtracting a CDF from one.
 The result is `TestResult`, with `statistic`, `p_value`, `alternative`,
 `null_value`, conditional common-OR `estimate`, and `n_strata`. R's
 `parameter` repeats the null OR; Python stores it in `null_value`, leaving
-`df=None`. Confidence limits are obtained from `or_common_ci()`. The test
+`df=None`. Confidence limits are obtained from `or_stratified_ci()`. The test
 addresses the specified null value; `or_homogeneity_test()` assesses equality
 of unspecified stratum ORs. Deterministic strata are retained. With a
 singleton total support, all p-values are one and R's estimate convention

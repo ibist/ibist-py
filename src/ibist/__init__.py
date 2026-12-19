@@ -9,7 +9,7 @@ from .agreement import agreement_test
 from .association import AssociationTestResults, assoc_test
 from .contingency import (NominalAssociationResult, TestResult, indep_test,
                           nominal_assoc)
-from .common_odds import or_common_ci, or_common_value_test
+from .stratified_odds import or_stratified_ci, or_stratified_test
 from .ordinal import OrdinalAssociationResult, ordinal_assoc
 from .paired import or_paired_ci, prop_paired_ci
 from .homogeneity import or_homogeneity_test
@@ -31,6 +31,6 @@ __all__ = ["CIResult", "ConfidenceInterval", "NominalAssociationResult",
            "AssociationTestResults", "assoc_test",
            "OrdinalAssociationResult", "ordinal_assoc",
            "TestResult", "datasets", "indep_test", "nominal_assoc",
-           "or_2x2_ci", "or_common_ci", "or_common_value_test", "or_paired_ci",
+           "or_2x2_ci", "or_stratified_ci", "or_stratified_test", "or_paired_ci",
            "prop_paired_ci", "or_homogeneity_test", "prop_1s_ci", "prop_2s_ci",
            "rate_1s_ci", "rate_2s_ci", "rate_test", "rr_2x2_ci"]

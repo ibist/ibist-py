@@ -119,7 +119,7 @@
       "null_value": 0
     },
     {
-      "function_name": "or_common_ci",
+      "function_name": "or_stratified_ci",
       "options": {
         "x": [
           [

@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from scipy.stats import nchypergeom_fisher
 
-from ibist import or_common_ci
+from ibist import or_stratified_ci
 
 
 TABS = [[[7, 3], [2, 8]], [[4, 6], [1, 9]]]
@@ -36,7 +36,7 @@ def direct_distribution(tables, theta):
 @pytest.mark.parametrize("side", ["two.sided", "lower", "upper"])
 @pytest.mark.parametrize("level", [0.2, 0.8, 0.95])
 def test_common_exact_tail_and_mle_equations(algorithm, side, level):
-    result = or_common_ci(TABS, algorithm=algorithm, side=side,
+    result = or_stratified_ci(TABS, algorithm=algorithm, side=side,
                            conf_level=level)
     tail = (1-level) / (2 if side == "two.sided" else 1)
     observed = sum(t[0][0] for t in TABS)
@@ -53,7 +53,7 @@ def test_common_exact_tail_and_mle_equations(algorithm, side, level):
 
 def test_common_single_stratum_matches_conditional_hypergeometric():
     tab = [[7, 27], [1, 33]]
-    result = or_common_ci([tab])
+    result = or_stratified_ci([tab])
     lower, upper = result.conf_int[0]
     assert nchypergeom_fisher.sf(6, 68, 34, 8, lower) == pytest.approx(0.025)
     assert nchypergeom_fisher.cdf(7, 68, 34, 8, upper) == pytest.approx(0.025)
@@ -62,24 +62,24 @@ def test_common_single_stratum_matches_conditional_hypergeometric():
 
 
 def test_common_strata_invariance_boundaries_and_empty_margins():
-    result = or_common_ci(TABS)
+    result = or_stratified_ci(TABS)
     array = np.moveaxis(np.array(TABS), 0, -1)
-    np.testing.assert_allclose(result.conf_int, or_common_ci(array).conf_int)
-    permuted = or_common_ci(TABS[::-1])
+    np.testing.assert_allclose(result.conf_int, or_stratified_ci(array).conf_int)
+    permuted = or_stratified_ci(TABS[::-1])
     np.testing.assert_allclose(result.conf_int, permuted.conf_int)
     reversed_tabs = [np.array(tab)[::-1, :] for tab in TABS]
-    reverse = or_common_ci(reversed_tabs)
+    reverse = or_stratified_ci(reversed_tabs)
     np.testing.assert_allclose(result.conf_int, 1/reverse.conf_int[:, ::-1])
     deterministic = TABS + [[[0, 0], [7, 8]]]
-    deterministic_ci = or_common_ci(deterministic).conf_int
+    deterministic_ci = or_stratified_ci(deterministic).conf_int
     np.testing.assert_allclose(result.conf_int, deterministic_ci)
-    none = or_common_ci([[[0, 0], [0, 0]]])
+    none = or_stratified_ci([[[0, 0], [0, 0]]])
     assert none.estimate == 0
     np.testing.assert_array_equal(none.conf_int, [[0, np.inf]])
-    zero = or_common_ci([[[0, 3], [2, 0]]])
+    zero = or_stratified_ci([[[0, 3], [2, 0]]])
     assert zero.estimate == 0
     assert zero.conf_int[0, 0] == 0
-    infinity = or_common_ci([[[3, 0], [0, 2]]])
+    infinity = or_stratified_ci([[[3, 0], [0, 2]]])
     assert infinity.estimate == np.inf
     assert infinity.conf_int[0, 1] == np.inf
 
@@ -88,16 +88,16 @@ def test_common_strata_invariance_boundaries_and_empty_margins():
                                     [[[1, 2], [3, -1]]], [[[True, 2], [3, 4]]]])
 def test_common_rejects_invalid_tables(value):
     with pytest.raises(ValueError):
-        or_common_ci(value)
+        or_stratified_ci(value)
 
 
 def test_common_aliases_and_invalid_settings():
-    result = or_common_ci(TABS, side="lower")
+    result = or_stratified_ci(TABS, side="lower")
     assert result.side == "lower"
     np.testing.assert_array_equal(result.conf_int,
-        or_common_ci(TABS, alternative="greater").conf_int)
+        or_stratified_ci(TABS, alternative="greater").conf_int)
     for options in [dict(algorithm="unknown"), dict(conf_level=True),
                     dict(side="greater"),
                     dict(side="lower", alternative="less")]:
         with pytest.raises(ValueError):
-            or_common_ci(TABS, **options)
+            or_stratified_ci(TABS, **options)

@@ -7,12 +7,12 @@ functions, references, and executable examples. Read them in Python with:
 ```python
 import ibist
 
-help(ibist.or_common_value_test)
+help(ibist.or_stratified_test)
 help(ibist.prop_1s_ci)
 help(ibist.datasets.load)
 ```
 
-From a shell, use `python -m pydoc ibist.or_common_value_test`. These commands
+From a shell, use `python -m pydoc ibist.or_stratified_test`. These commands
 describe the installed version; consult the changelog for release scope.
 
 Docstrings follow [PEP 257][pep257] for general conventions and
@@ -34,8 +34,8 @@ each function and its guide.
 | `prop_paired_ci()` | `prop_paired_ci()` | [Paired and exact][paired] |
 | `or_2x2_ci()` | `or_2x2_ci()` | [Odds ratios][odds] |
 | `or_paired_ci()` | `or_paired_ci()` | [Paired and exact][paired] |
-| `or_common_ci()` | `or_common_ci()` | [Paired and exact][paired] |
-| `or_common_value_test()` | `or_common_value_test()` | [Paired and exact][paired] |
+| `or_stratified_ci()` | `or_stratified_ci()` | [Paired and exact][paired] |
+| `or_stratified_test()` | `or_stratified_test()` | [Paired and exact][paired] |
 | `or_homogeneity_test()` | `or_homogeneity_test()` | [Tables][tables] |
 | `rr_2x2_ci()` | `rr_2x2_ci()` | [Risk ratios and rates][rates] |
 | `rate_1s_ci()` | `rate_1s_ci()` | [Risk ratios and rates][rates] |

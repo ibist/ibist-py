@@ -12,7 +12,7 @@ from .odds_ratio import _ConditionalTable, _exp, _probability, _validate_table
 from .results import CIResult, ConfidenceInterval, _ci_orientation
 
 
-def or_common_ci(x, *, conf_level=0.95, algorithm="network", side=None,
+def or_stratified_ci(x, *, conf_level=0.95, algorithm="network", side=None,
                  alternative=None) -> CIResult:
     """Estimate a common odds ratio and invert exact conditional tails.
 
@@ -50,7 +50,7 @@ def or_common_ci(x, *, conf_level=0.95, algorithm="network", side=None,
 
     See Also
     --------
-    or_common_value_test : Exact conditional test of a specified common OR.
+    or_stratified_test : Exact conditional test of a specified common OR.
     or_homogeneity_test : Test equality of unspecified stratum ORs.
 
     Notes
@@ -65,7 +65,7 @@ def or_common_ci(x, *, conf_level=0.95, algorithm="network", side=None,
     Network calculation is stable in log space; convolution can underflow
     in extreme tails. A total support exceeding one million points raises
     an error. There is no R runtime dependency. Statistical definitions
-    follow R or_common_ci(); test the specified OR with or_common_value_test()
+    follow R or_stratified_ci(); test the specified OR with or_stratified_test()
     and assess equality of unspecified ORs with or_homogeneity_test().
 
     References
@@ -76,10 +76,10 @@ def or_common_ci(x, *, conf_level=0.95, algorithm="network", side=None,
     Examples
     --------
     >>> tables = [[[7, 3], [2, 8]], [[4, 6], [1, 9]]]
-    >>> result = or_common_ci(tables)
+    >>> result = or_stratified_ci(tables)
     >>> result.methods
     ('exact',)
-    >>> float(or_common_ci(tables, side="lower").conf_int[0, 1])
+    >>> float(or_stratified_ci(tables, side="lower").conf_int[0, 1])
     inf
     """
     side, alternative = _ci_orientation(side, alternative)
@@ -110,7 +110,7 @@ def or_common_ci(x, *, conf_level=0.95, algorithm="network", side=None,
                     null_value=1.0, alternative=alternative)
 
 
-def or_common_value_test(x, *, common_value=1.0,
+def or_stratified_test(x, *, common_value=1.0,
                          alternative="two.sided") -> TestResult:
     """Perform an exact conditional test of a specified common odds ratio.
 
@@ -135,7 +135,7 @@ def or_common_value_test(x, *, common_value=1.0,
         conditional common-OR MLE, independent of common_value. null_value
         stores common_value, also reported as parameter in R. df is None;
         n_strata records the number of strata. Obtain confidence limits with
-        or_common_ci().
+        or_stratified_ci().
         R's convention reports estimate zero for a singleton total support,
         where the common OR is unidentified and every p-value is one.
 
@@ -147,12 +147,12 @@ def or_common_value_test(x, *, common_value=1.0,
 
     See Also
     --------
-    or_common_ci : Confidence limits for a common odds ratio.
+    or_stratified_ci : Confidence limits for a common odds ratio.
     or_homogeneity_test : Test equality of unspecified stratum ORs.
 
     Notes
     -----
-    This follows ibist-R or_common_value_test(). The network algorithm combines
+    This follows ibist-R or_stratified_test(). The network algorithm combines
     fixed-margin noncentral hypergeometric distributions. Log-space tails
     retain very small representable p-values. At most one million total
     support points are allowed; exceeding this limit raises an error.
@@ -172,7 +172,7 @@ def or_common_value_test(x, *, common_value=1.0,
 
     Examples
     --------
-    >>> result = or_common_value_test([[[3, 1], [1, 8]]])
+    >>> result = or_stratified_test([[[3, 1], [1, 8]]])
     >>> round(result.p_value, 4)
     0.1035
     """

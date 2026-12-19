@@ -165,13 +165,13 @@ or `"upper"`. Omitted `side` or `None` selects two-sided limits. For example,
 arguments are rejected. Hypothesis tests retain `alternative`.
 
 Paired and stratified intervals are available as `prop_paired_ci()`,
-`or_paired_ci()`, and `or_common_ci()`. `prop_2s_ci(method="chan-zhang")`
+`or_paired_ci()`, and `or_stratified_ci()`. `prop_2s_ci(method="chan-zhang")`
 provides exact unconditional difference intervals. All use the shared `side`
 convention. Wang runs the C++ core shared with R through a native binding;
 source installs need a C++ compiler, and R is not required. See
 [paired and exact intervals](docs/paired-and-exact-intervals.md).
 
-`or_common_value_test(tables, common_value=1, alternative="two.sided")` tests
+`or_stratified_test(tables, common_value=1, alternative="two.sided")` tests
 a specified common odds ratio, using the same fixed-margin distribution as
-`or_common_ci()`. Its two-sided p-value doubles the smaller inclusive tail;
+`or_stratified_ci()`. Its two-sided p-value doubles the smaller inclusive tail;
 see [paired and exact intervals](docs/paired-and-exact-intervals.md).

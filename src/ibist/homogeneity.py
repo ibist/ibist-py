@@ -51,8 +51,8 @@ def or_homogeneity_test(x, *, method="zelen", correct=False,
 
     See Also
     --------
-    or_common_value_test : Test a specified common odds ratio across strata.
-    or_common_ci : Confidence limits for a common odds ratio.
+    or_stratified_test : Test a specified common odds ratio across strata.
+    or_stratified_ci : Confidence limits for a common odds ratio.
 
     Notes
     -----

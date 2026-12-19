@@ -249,7 +249,7 @@ def indep_test(x, *, method="pearson", correct=False, asym_check=False,
     --------
     nominal_assoc : Descriptive nominal association measures.
     or_2x2_ci : Odds-ratio intervals with several constructions.
-    or_common_value_test : Exact conditional test of a specified common OR.
+    or_stratified_test : Exact conditional test of a specified common OR.
 
     Notes
     -----

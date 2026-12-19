@@ -20,7 +20,7 @@ FUNCTIONS = {
     "rate_2s_ci": dict(x=[9, 12], exposure=[2, 7]),
     "or_paired_ci": dict(x=[[51, 30], [10, 41]]),
     "prop_paired_ci": dict(b=8, c=25, n=180),
-    "or_common_ci": dict(x=[[[7, 3], [2, 8]], [[4, 6], [1, 9]]]),
+    "or_stratified_ci": dict(x=[[[7, 3], [2, 8]], [[4, 6], [1, 9]]]),
 }
 
 
@@ -84,7 +84,7 @@ def test_r_ci_interface_reference(case):
 
 
 @pytest.mark.parametrize("name,args", [(n, a) for n, a in FUNCTIONS.items()
-                                       if n != "or_common_ci"])
+                                       if n != "or_stratified_ci"])
 def test_ci_method_repetitions_match_r(name, args):
     function = getattr(ibist, name)
     method = function(**args).methods[0].removesuffix("-corrected")

@@ -68,7 +68,7 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
     See Also
     --------
     or_paired_ci : Conditional matched-pair odds-ratio intervals.
-    or_common_ci : Conditional common odds-ratio intervals across strata.
+    or_stratified_ci : Conditional common odds-ratio intervals across strata.
     indep_test : Independence tests, including conditional Fisher inference.
 
     Notes
