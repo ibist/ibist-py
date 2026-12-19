@@ -101,6 +101,13 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
     mid-p inversion may have no accepted interior point; a ValueError is
     raised if an interval cannot be bracketed.
 
+    The square ordering is related to the single-test score-inversion
+    approach discussed by Agresti and Min (2002). Its odds-ratio endpoints do
+    not reproduce their published numerical results in the examples checked;
+    this method is described as Agresti--Min-type rather than as their exact
+    published interval. The discrepancy does not by itself establish which
+    calculation is in error.
+
     References
     ----------
     Haldane (1956), Annals of Human Genetics 20, 309--311.
@@ -108,6 +115,7 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
     Gart (1966), JRSS B 28, 164--179.
     Baptista and Pike (1977), Applied Statistics 26, 214--220.
     Fagerland (2012), The Stata Journal 12, 505--514.
+    Agresti and Min (2002), Biostatistics 3, 379--386.
 
     Examples
     --------
