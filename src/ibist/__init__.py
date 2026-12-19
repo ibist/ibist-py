@@ -11,10 +11,12 @@ from .contingency import (NominalAssociationResult, TestResult, indep_test,
                           nominal_assoc)
 from .stratified_odds import or_stratified_ci, or_stratified_test
 from .ordinal import OrdinalAssociationResult, ordinal_assoc
-from .paired import or_paired_ci, prop_paired_ci
+from .paired import (or_paired_ci, or_paired_test, prop_paired_ci,
+                     prop_paired_test, rr_paired_test)
 from .homogeneity import or_homogeneity_test
 from .odds_ratio import or_2x2_ci
-from .proportions import prop_1s_ci, prop_2s_ci
+from .proportions import prop_1s_ci, prop_2s_ci, prop_test
+from .two_sample_tests import or_2x2_test, rr_2x2_test
 from .rates import rate_1s_ci, rate_2s_ci, rate_test
 from .risk_ratio import rr_2x2_ci
 from .power import PowerResult, power_p1s_test, power_p2s_test
@@ -30,7 +32,9 @@ __all__ = ["CIResult", "ConfidenceInterval", "NominalAssociationResult",
            "agreement_test",
            "AssociationTestResults", "assoc_test",
            "OrdinalAssociationResult", "ordinal_assoc",
+           "prop_test", "rr_2x2_test", "or_2x2_test",
            "TestResult", "datasets", "indep_test", "nominal_assoc",
            "or_2x2_ci", "or_stratified_ci", "or_stratified_test", "or_paired_ci",
-           "prop_paired_ci", "or_homogeneity_test", "prop_1s_ci", "prop_2s_ci",
+           "or_paired_test", "prop_paired_ci", "prop_paired_test",
+           "rr_paired_test", "or_homogeneity_test", "prop_1s_ci", "prop_2s_ci",
            "rate_1s_ci", "rate_2s_ci", "rate_test", "rr_2x2_ci"]

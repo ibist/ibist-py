@@ -7,14 +7,223 @@ from numbers import Real
 import numpy as np
 from scipy.optimize import brentq
 from scipy.special import expit
-from scipy.stats import beta, binom, norm
+from scipy.stats import beta, binom, binomtest, chi2, norm
 
-from .contingency import _flag
+from .contingency import TestResult, _flag
+from ._unconditional import (_exact_unconditional_score,
+                            _unconditional_score_ci)
 from .odds_ratio import _probability, _validate_table
 from .results import CIResult, ConfidenceInterval, _ci_orientation
 
 
 _METHODS = ("wilson", "wald", "agresti-coull", "clopper-pearson", "blaker")
+
+
+def prop_test(x, n=None, *, p=None, alternative="two.sided",
+              conf_level=0.95, method="score", correct=True,
+              tsmethod="central"):
+    """Test one binomial proportion or equality of two independent risks.
+
+    Parameters
+    ----------
+    x : integer or length-two array_like
+        Success count(s), or a 2 by 2 table with samples in rows and
+        successes/non-events in columns.
+    n : integer or length-two array_like, optional
+        Trial count(s); omit for table input.
+    p : float, optional
+        One-sample null probability; defaults to 0.5.
+    alternative : {"two.sided", "less", "greater"}, default "two.sided"
+        Alternative hypothesis.
+    conf_level : float, default 0.95
+        Confidence level for the accompanying interval.
+    method : {"score", "exact"}, default "score"
+        R-compatible score test or exact binomial/unconditional inference.
+    correct : bool, default True
+        Apply the score-test continuity correction where supported.
+    tsmethod : {"central", "square"}, default "central"
+        Two-sided ordering for exact two-sample inference. One-sample exact
+        tests use the standard binomial ordering.
+
+    Returns
+    -------
+    TestResult
+        Test statistic, p-value, estimate, confidence interval, and null.
+
+    Notes
+    -----
+    The score method follows R's ``stats::prop.test()``. Exact one-sample
+    inference uses the binomial test; two-sample inference enumerates all
+    product-binomial tables and evaluates inclusive score tails on a
+    100-point grid over the null nuisance risk. Central two-sided inference
+    doubles the smaller of the separately maximized tails; tied outcomes
+    contribute to both tails. Enumeration is limited to one million tables.
+    The exact two-sample interval is Chan--Zhang.
+
+    References
+    ----------
+    Chan and Zhang (1999), Biometrics 55, 1202--1209.
+    """
+    if alternative not in ("two.sided", "less", "greater"):
+        raise ValueError("alternative must be two.sided, less, or greater.")
+    if method not in ("score", "exact"):
+        raise ValueError("method must be 'score' or 'exact'.")
+    if tsmethod not in ("central", "square"):
+        raise ValueError("tsmethod must be 'central' or 'square'.")
+    correct = _flag(correct, "correct")
+    conf_level = _probability(conf_level, "conf_level")
+    raw = np.asarray(x)
+    if raw.ndim == 0 or raw.size == 1:
+        if tsmethod != "central":
+            raise ValueError("tsmethod applies only to exact two-sample tests.")
+        if n is None:
+            raise ValueError("n is required for a one-sample test.")
+        successes, trials = _binomial_counts(x, n)
+        if len(successes) != 1:
+            raise ValueError("one-sample x and n must each contain one value.")
+        count, size = int(successes[0]), int(trials[0])
+        null = 0.5 if p is None else p
+        if (isinstance(null, (bool, np.bool_)) or
+                not isinstance(null, (int, float, np.number)) or
+                not math.isfinite(null) or null < 0 or null > 1 or
+                (method == "score" and not 0 < null < 1)):
+            raise ValueError("p is invalid for the selected method.")
+        if method == "exact":
+            test = binomtest(count, size, p=float(null),
+                             alternative=alternative)
+            interval = prop_1s_ci(
+                count, size, conf_level=conf_level,
+                method="clopper-pearson", alternative=alternative,
+            )
+            return TestResult(
+                float(count), float(test.pvalue),
+                "Exact binomial test", alternative=alternative,
+                estimate=count / size, conf_int=tuple(interval.conf_int[0]),
+                conf_level=conf_level, null_value=float(null),
+                estimate_name="Proportion",
+            )
+        return _prop_one_score_test(
+            count, size, float(null), alternative, conf_level, correct)
+
+    if p is not None:
+        raise ValueError("p is only used for one-sample tests.")
+    counts, sizes = _independent_counts(x, n)
+    if method == "exact":
+        return _prop_two_exact_test(counts, sizes, alternative, conf_level,
+                                    tsmethod)
+    if tsmethod != "central":
+        raise ValueError("tsmethod applies only to exact two-sample tests.")
+    return _prop_two_score_test(counts, sizes, alternative, conf_level,
+                                correct)
+
+
+def _prop_one_score_test(x, n, p, alternative, conf_level, correct):
+    difference = x / n - p
+    correction = min(0.5, abs(x - n * p)) if correct else 0.0
+    denominator = n * p * (1 - p)
+    statistic = ((max(abs(x - n * p) - correction, 0.0))**2 /
+                 denominator)
+    z = math.copysign(math.sqrt(statistic), difference)
+    p_value = _normal_pvalue(z, alternative)
+    interval = _prop_test_one_interval(x, n, alternative, conf_level,
+                                       correction)
+    return TestResult(
+        statistic, p_value, "Score test for one proportion", df=1,
+        alternative=alternative, estimate=x / n,
+        conf_int=interval, conf_level=conf_level, null_value=p,
+        estimate_name="Proportion",
+    )
+
+
+def _prop_test_one_interval(x, n, alternative, conf_level, correction):
+    tail = (1 - conf_level) / (2 if alternative == "two.sided" else 1)
+    z = float(norm.isf(tail))
+    z2n = z * z / (2 * n)
+    estimate = x / n
+    upper_center = estimate + correction / n
+    lower_center = estimate - correction / n
+    upper = (1.0 if upper_center >= 1 else
+             (upper_center + z2n + z * math.sqrt(
+                 upper_center * (1 - upper_center) / n + z2n / (2 * n))) /
+             (1 + 2 * z2n))
+    lower = (0.0 if lower_center <= 0 else
+             (lower_center + z2n - z * math.sqrt(
+                 lower_center * (1 - lower_center) / n + z2n / (2 * n))) /
+             (1 + 2 * z2n))
+    if alternative == "greater":
+        upper = 1.0
+    elif alternative == "less":
+        lower = 0.0
+    return float(max(0, lower)), float(min(1, upper))
+
+
+def _prop_two_score_test(counts, sizes, alternative, conf_level, correct):
+    proportions = counts / sizes
+    difference = float(proportions[0] - proportions[1])
+    reciprocal_total = float(np.sum(1 / sizes))
+    correction = (min(0.5, abs(difference) / reciprocal_total)
+                  if correct else 0.0)
+    pooled = float(counts.sum() / sizes.sum())
+    expected = np.outer(sizes, [pooled, 1 - pooled])
+    observed = np.column_stack((counts, sizes - counts))
+    if pooled in (0, 1):
+        statistic = 0.0
+    else:
+        statistic = float(np.sum(
+            (np.maximum(np.abs(observed - expected) - correction, 0)**2) /
+            expected
+        ))
+    z = math.copysign(math.sqrt(statistic), difference)
+    p_value = _normal_pvalue(z, alternative)
+    tail = (1 - conf_level) / (2 if alternative == "two.sided" else 1)
+    width = (float(norm.isf(tail)) * math.sqrt(float(np.sum(
+        proportions * (1 - proportions) / sizes))) +
+        correction * reciprocal_total)
+    lower, upper = difference - width, difference + width
+    lower, upper = max(-1.0, lower), min(1.0, upper)
+    if alternative == "greater":
+        upper = 1.0
+    elif alternative == "less":
+        lower = -1.0
+    return TestResult(
+        statistic, p_value, "Score test for equality of two proportions",
+        df=1, alternative=alternative, estimate=difference,
+        conf_int=(lower, upper), conf_level=conf_level, null_value=0.0,
+        estimate_name="Proportion difference",
+    )
+
+
+def _prop_two_exact_test(counts, sizes, alternative, conf_level, tsmethod):
+    x = tuple(int(value) for value in counts)
+    n = tuple(int(value) for value in sizes)
+    p_value = _exact_unconditional_score(
+        x, n, "difference", 0.0, alternative, tsmethod=tsmethod)
+    difference = x[0] / n[0] - x[1] / n[1]
+    interval = prop_2s_ci(
+        x, n, conf_level=conf_level,
+        method="chan-zhang" if tsmethod == "central" else "unconditional",
+        alternative=alternative,
+        tsmethod=tsmethod,
+    )
+    from ._unconditional import _unconditional_score_stat
+    statistic = float(_unconditional_score_stat(
+        np.array([x[0]]), np.array([x[1]]), n, "difference", 0.0
+    )[0])
+    return TestResult(
+        statistic, p_value,
+        "Exact unconditional score test for two proportions",
+        alternative=alternative, estimate=difference,
+        conf_int=tuple(interval.conf_int[0]), conf_level=conf_level,
+        null_value=0.0, estimate_name="Proportion difference",
+    )
+
+
+def _normal_pvalue(z, alternative):
+    if alternative == "two.sided":
+        return float(2 * norm.sf(abs(z)))
+    if alternative == "less":
+        return float(norm.cdf(z))
+    return float(norm.sf(z))
 
 
 def prop_1s_ci(x, n, *, conf_level=0.95, method="wilson", correct=False,
@@ -315,12 +524,14 @@ def _blaker_lower(x, n, alpha, tol):
 
 
 _DIFFERENCE_METHODS = ("newcombe", "wald", "miettinen-nurminen", "mee",
-                       "agresti-caffo", "brown-li", "chan-zhang")
+                       "agresti-caffo", "brown-li", "chan-zhang",
+                       "unconditional")
 
 
 def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
                alternative=None, side=None, tol=1e-8,
-               nuisance_tol=1e-10, asym_check=False) -> CIResult:
+               nuisance_tol=1e-10, asym_check=False,
+               tsmethod="central") -> CIResult:
     """Estimate the first independent population proportion minus the second.
 
     Parameters
@@ -336,7 +547,9 @@ def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
         Confidence level strictly between zero and one.
     method : str or sequence of str, default "newcombe"
         "newcombe", "wald", "miettinen-nurminen", "mee", "agresti-caffo",
-        "brown-li", or "chan-zhang". Preserve order and repetitions.
+        "brown-li", "chan-zhang", or "unconditional". Preserve order and
+        repetitions. The unconditional method uses ``tsmethod`` to order
+        two-sided tests.
     correct : bool, default False
         Full continuity correction for Newcombe and Wald only. Other
         selected methods are unchanged. An entirely inapplicable flag is
@@ -359,6 +572,10 @@ def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
         Probability tolerance for Chan--Zhang global nuisance maximization.
         Ambiguous regions are retained conservatively. Enumeration is limited
         to one million possible tables and may be computationally expensive.
+
+    tsmethod : {"central", "square"}, default "central"
+        Ordering used to invert the unconditional score test. This option
+        does not alter Chan--Zhang intervals.
         The outer search encloses disconnected acceptance sets; it does not
         assume monotone tails or use a fixed nuisance grid.
 
@@ -457,6 +674,8 @@ def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
     if correct and not any(m in ("newcombe", "wald") for m in methods):
         raise ValueError("correct applies only to Newcombe and Wald intervals.")
     nuisance_tol = _probability(nuisance_tol, "nuisance_tol")
+    if tsmethod not in ("central", "square"):
+        raise ValueError("tsmethod must be 'central' or 'square'.")
     proportions = counts / sizes
     estimate = float(proportions[0] - proportions[1])
     tail = (1 - conf_level) / (2 if alternative == "two.sided" else 1)
@@ -468,6 +687,12 @@ def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
             limits = _independent_exact_limits(counts, sizes, tail,
                                                 alternative, tol,
                                                 nuisance_tol)
+        elif name == "unconditional":
+            limits = _unconditional_score_ci(
+                tuple(int(value) for value in counts),
+                tuple(int(value) for value in sizes), "difference",
+                conf_level, alternative, tsmethod, tol,
+            )
         elif name == "newcombe":
             one = np.array(_binomial_limits(int(counts[0]), int(sizes[0]), "wilson",
                                              tail, z, correct, False, "two.sided", tol))
@@ -499,8 +724,9 @@ def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
             upper = 1.0
         if alternative == "less":
             lower = -1.0
-        label = name + ("-corrected" if correct and name in ("newcombe", "wald")
-                        else "")
+        label = (f"unconditional-{tsmethod}" if name == "unconditional"
+                 else name + ("-corrected" if correct and
+                              name in ("newcombe", "wald") else ""))
         intervals.append(ConfidenceInterval(label, float(lower), float(upper)))
     samples = tuple((int(a), int(b)) for a, b in zip(counts, sizes))
     result = CIResult(estimate, tuple(intervals), conf_level,
@@ -509,7 +735,8 @@ def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
     from ._asymcheck_book import _attach
     return _attach(result, "p2", asym_check, x=counts, n=sizes,
                    method=methods, conf_level=conf_level, correct=correct,
-                   side=side, tol=tol, nuisance_tol=nuisance_tol)
+                   side=side, tol=tol, nuisance_tol=nuisance_tol,
+                   tsmethod=tsmethod)
 
 
 def _independent_counts(x, n):

@@ -15,7 +15,7 @@ from .results import CIResult, ConfidenceInterval, _ci_orientation
 def or_2x2_ci(x, *, conf_level: float = 0.95,
               method: str | Sequence[str] = "wald", midp: bool = False,
               tol: float = 1e-8, side=None, alternative=None,
-              asym_check=False) -> CIResult:
+              asym_check=False, tsmethod="central") -> CIResult:
     """Estimate an odds ratio and calculate one or more confidence intervals.
 
     Parameters
@@ -30,7 +30,9 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
         ``"wald"``: log-Wald interval, requiring positive cells.
         ``"gart"``: log-Wald interval after adding 0.5 to every cell.
         ``"cornfield"``: invert the two one-sided conditional tails.
-        ``"baptista-pike"``: invert the probability-ordered two-sided conditional test.
+        ``"baptista-pike"``: invert the probability-ordered two-sided
+        conditional test.
+        ``"unconditional"``: invert an unconditional score test.
     midp : bool, default False
         Modify conditional intervals using mid-p probabilities. Cornfield
         subtracts half the observed-table probability from each tail. BP
@@ -47,6 +49,9 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
     tol : float, default 1e-8
         Absolute root-finding tolerance on the log odds-ratio scale. BP
         limits can occur at jumps in the probability-ordered p-value.
+
+    tsmethod : {"central", "square"}, default "central"
+        Two-sided ordering for the unconditional method.
 
     asym_check : bool, default False
         Attach the book's approximation checks in result.diagnostics.
@@ -131,10 +136,13 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
         methods = list(method)
     else:
         raise ValueError("method must be a method name or a sequence of names.")
-    valid = ("wald", "gart", "cornfield", "baptista-pike")
+    valid = ("wald", "gart", "cornfield", "baptista-pike",
+             "unconditional")
     if not methods or any(not isinstance(m, str) or m not in valid
                           for m in methods):
         raise ValueError(f"method must contain one or more of {valid}.")
+    if tsmethod not in ("central", "square"):
+        raise ValueError("tsmethod must be 'central' or 'square'.")
     a, b, c, d = (float(v) for v in tab.ravel())
     numerator, denominator = a * d, b * c
     estimate = (numerator / denominator if denominator else
@@ -152,6 +160,19 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
             se = np.sqrt(np.sum(1 / cells))
             lower, upper = (_exp(log_or - z * se), _exp(log_or + z * se))
             label = name
+        elif name == "unconditional":
+            from ._unconditional import _unconditional_score_ci
+            sizes = (int(tab[0].sum()), int(tab[1].sum()))
+            if not all(sizes):
+                raise ValueError(
+                    "both sample sizes must be positive for unconditional CIs."
+                )
+            lower, upper = _unconditional_score_ci(
+                (int(a), int(c)),
+                sizes,
+                "odds_ratio", conf_level, alternative, tsmethod, tol,
+            )
+            label = f"unconditional-{tsmethod}"
         else:
             if conditional is None:
                 conditional = _ConditionalTable(tab)
@@ -167,7 +188,8 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
                     midp=bool(midp), alternative=alternative)
     from ._asymcheck_book import _attach
     return _attach(result, "or", asym_check, x=tab, method=methods,
-                   conf_level=conf_level, midp=bool(midp), side=side, tol=tol)
+                   conf_level=conf_level, midp=bool(midp), side=side, tol=tol,
+                   tsmethod=tsmethod)
 
 
 def _validate_table(x):

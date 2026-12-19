@@ -15,7 +15,7 @@ from .results import CIResult, ConfidenceInterval, _ci_orientation
 
 def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
               alternative=None, side=None, tol=1e-8,
-              asym_check=False) -> CIResult:
+              asym_check=False, tsmethod="central") -> CIResult:
     """Calculate confidence intervals for the first risk divided by the second.
 
     Parameters
@@ -28,6 +28,7 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
     method : str or sequence of str, default "koopman"
         "koopman" inverts the constrained Pearson score statistic. "katz"
         exponentiates log-Wald limits and requires positive event counts.
+        "unconditional" inverts an unconditional score test.
         Requested order and repeated methods are retained, matching R.
     side : {"two.sided", "lower", "upper"}, optional
         Omitted or None selects two-sided limits. One-sided bounds use the
@@ -38,6 +39,9 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
         Conflicting side and alternative values are rejected.
     tol : float, default 1e-8
         Positive absolute root tolerance on the log risk-ratio scale.
+
+    tsmethod : {"central", "square"}, default "central"
+        Two-sided ordering for the unconditional method.
 
     asym_check : bool, default False
         Attach the book's approximation checks in result.diagnostics.
@@ -107,7 +111,9 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
     if (isinstance(tol, (bool, np.bool_)) or not isinstance(tol, Real)
             or not math.isfinite(tol) or not 0 < tol < 1):
         raise ValueError("tol must be a finite number between zero and one.")
-    methods = _methods(method, ("koopman", "katz"))
+    methods = _methods(method, ("koopman", "katz", "unconditional"))
+    if tsmethod not in ("central", "square"):
+        raise ValueError("tsmethod must be 'central' or 'square'.")
     proportions = counts / sizes
     estimate = (float(proportions[0] / proportions[1])
                 if counts[1] else math.inf if counts[0] else math.nan)
@@ -123,6 +129,13 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
             center = math.log(estimate)
             lower, upper = (_exp(center - z * math.sqrt(variance)),
                             _exp(center + z * math.sqrt(variance)))
+        elif name == "unconditional":
+            from ._unconditional import _unconditional_score_ci
+            lower, upper = _unconditional_score_ci(
+                tuple(int(v) for v in counts),
+                tuple(int(v) for v in sizes), "ratio", conf_level,
+                alternative, tsmethod, tol,
+            )
         else:
             lower = _koopman_lower(counts, sizes, z, float(tol))
             opposite = _koopman_lower(counts[::-1], sizes[::-1], z,
@@ -132,14 +145,17 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
             lower = 0.0
         if alternative == "greater":
             upper = math.inf
-        intervals.append(ConfidenceInterval(name, lower, upper))
+        label = (f"unconditional-{tsmethod}" if name == "unconditional"
+                 else name)
+        intervals.append(ConfidenceInterval(label, lower, upper))
     samples = tuple((int(a), int(b)) for a, b in zip(counts, sizes))
     result = CIResult(estimate, tuple(intervals), conf_level, "risk ratio",
                     null_value=1.0, alternative=alternative,
                     _sample_counts=samples)
     from ._asymcheck_book import _attach
     return _attach(result, "rr", asym_check, x=table, method=methods,
-                   conf_level=conf_level, side=side, tol=tol)
+                   conf_level=conf_level, side=side, tol=tol,
+                   tsmethod=tsmethod)
 
 
 def _methods(method, choices):

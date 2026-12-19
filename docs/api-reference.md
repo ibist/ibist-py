@@ -31,13 +31,19 @@ each function and its guide.
 | --- | --- | --- |
 | `prop_1s_ci()` | `prop_1s_ci()` | [Binomial][binomial] |
 | `prop_2s_ci()` | `prop_2s_ci()` | [Binomial][binomial] |
+| `prop_test()` | `prop_test()` | [Binomial][binomial] |
 | `prop_paired_ci()` | `prop_paired_ci()` | [Paired and exact][paired] |
+| `prop_paired_test()` | `prop_paired_test()` | [Paired and exact][paired] |
+| `rr_paired_test()` | `rr_paired_test()` | [Paired and exact][paired] |
 | `or_2x2_ci()` | `or_2x2_ci()` | [Odds ratios][odds] |
+| `or_2x2_test()` | `or_2x2_test()` | [Odds ratios][odds] |
 | `or_paired_ci()` | `or_paired_ci()` | [Paired and exact][paired] |
+| `or_paired_test()` | `or_paired_test()` | [Paired and exact][paired] |
 | `or_stratified_ci()` | `or_stratified_ci()` | [Paired and exact][paired] |
 | `or_stratified_test()` | `or_stratified_test()` | [Paired and exact][paired] |
 | `or_homogeneity_test()` | `or_homogeneity_test()` | [Tables][tables] |
 | `rr_2x2_ci()` | `rr_2x2_ci()` | [Risk ratios and rates][rates] |
+| `rr_2x2_test()` | `rr_2x2_test()` | [Risk ratios and rates][rates] |
 | `rate_1s_ci()` | `rate_1s_ci()` | [Risk ratios and rates][rates] |
 | `rate_2s_ci()` | `rate_2s_ci()` | [Risk ratios and rates][rates] |
 | `rate_test()` | `rate_test()` | [Risk ratios and rates][rates] |

@@ -14,6 +14,12 @@ The development checkout additionally provides `prop_1s_ci()` for scalar
 and vector binomial counts, `prop_2s_ci()` for independent-proportion
 differences, plus `indep_test()`, `nominal_assoc()`, and
 `or_homogeneity_test()` for contingency tables.
+The development API now also includes `prop_test()`, unconditional
+`rr_2x2_test()` and `or_2x2_test()`, plus paired proportion, risk-ratio, and
+odds-ratio tests. Two-sample risk-difference, risk-ratio, and odds-ratio
+interval functions expose unconditional score constructions. See the
+[paired and exact guide](docs/paired-and-exact-intervals.md) for methods and
+limits.
 It also provides `rr_2x2_ci()` for risk ratios, `rate_1s_ci()` and
 `rate_2s_ci()` for Poisson rate intervals, and `rate_test()` for one- and
 two-sample normal-approximation rate tests. See the
@@ -164,11 +170,16 @@ or `"upper"`. Omitted `side` or `None` selects two-sided limits. For example,
 `alternative` remains available as a compatibility alias; conflicting
 arguments are rejected. Hypothesis tests retain `alternative`.
 
-Paired and stratified intervals are available as `prop_paired_ci()`,
-`or_paired_ci()`, and `or_stratified_ci()`. `prop_2s_ci(method="chan-zhang")`
-provides exact unconditional difference intervals. All use the shared `side`
-convention. Wang runs the C++ core shared with R through a native binding;
-source installs need a C++ compiler, and R is not required. See
+Paired tests and intervals are available as `prop_paired_test()`,
+`rr_paired_test()`, `or_paired_test()`, `prop_paired_ci()`, and
+`or_paired_ci()`. Stratified intervals are available as `or_stratified_ci()`.
+`prop_test()` covers one-sample and two-independent-sample tests; the
+`rr_2x2_test()` and `or_2x2_test()` functions test relative risks and odds
+ratios for independent samples.
+`prop_2s_ci(method="chan-zhang")` provides exact unconditional difference
+intervals. All use the shared `side` convention. Wang runs the C++ core shared
+with R through a native binding; source installs need a C++ compiler, and R is
+not required. See
 [paired and exact intervals](docs/paired-and-exact-intervals.md).
 
 `or_stratified_test(tables, common_value=1, alternative="two.sided")` tests

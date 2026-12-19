@@ -7,14 +7,122 @@ import warnings
 import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import brentq
-from scipy.stats import beta, norm
+from scipy.stats import beta, binomtest, norm
 
-from .contingency import _flag
+from .contingency import TestResult, _flag
 from .odds_ratio import _exp, _probability, _validate_table
 from .proportions import prop_1s_ci
 from .results import CIResult, ConfidenceInterval, _ci_orientation
 from .risk_ratio import _methods
 from ._wang import _wang_lower
+
+
+def prop_paired_test(b, c, n, *, alternative="two.sided", conf_level=0.95,
+                     method="exact", correct=False):
+    """Test equality of two paired proportions.
+
+    The exact test conditions on the discordant-pair total. The reported
+    confidence interval uses Fay--Lumbard for the exact test and Tango's
+    score interval for the score test.
+    """
+    b, c, n = _paired_test_counts(b, c, n)
+    result = _paired_equality_test(b, c, alternative, method, correct)
+    interval = prop_paired_ci(
+        b, c, n, conf_level=conf_level,
+        method="melded" if method == "exact" else "score",
+        alternative=alternative,
+    )
+    result = TestResult(
+        result.statistic, result.p_value, result.method, result.df,
+        result.alternative, estimate=(b - c) / n,
+        conf_int=tuple(interval.conf_int[0]), conf_level=conf_level,
+        null_value=0.0, estimate_name="Paired risk difference",
+    )
+    return result
+
+
+def rr_paired_test(x, *, alternative="two.sided", method="exact",
+                   correct=False):
+    """Test equality of paired risks and report their marginal risk ratio."""
+    table = _paired_test_table(x)
+    b, c = int(table[0, 1]), int(table[1, 0])
+    result = _paired_equality_test(b, c, alternative, method, correct)
+    first = int(table[0].sum())
+    second = int(table[:, 0].sum())
+    estimate = (first / second if second else
+                (math.nan if first == 0 else math.inf))
+    return TestResult(
+        result.statistic, result.p_value, result.method, result.df,
+        result.alternative, estimate=estimate, null_value=1.0,
+        estimate_name="Marginal paired risk ratio",
+    )
+
+
+def or_paired_test(x, *, alternative="two.sided", conf_level=0.95,
+                   method="exact", correct=False):
+    """Test equality of paired risks and report the conditional odds ratio."""
+    table = _paired_test_table(x)
+    b, c = int(table[0, 1]), int(table[1, 0])
+    result = _paired_equality_test(b, c, alternative, method, correct)
+    interval = or_paired_ci(
+        table, conf_level=conf_level,
+        method="clopper-pearson" if method == "exact" else "wilson",
+        alternative=alternative,
+    )
+    estimate = b / c if c else (math.nan if b == 0 else math.inf)
+    return TestResult(
+        result.statistic, result.p_value, result.method, result.df,
+        result.alternative, estimate=estimate,
+        conf_int=tuple(interval.conf_int[0]), conf_level=conf_level,
+        null_value=1.0, estimate_name="Conditional matched-pair odds ratio",
+    )
+
+
+def _paired_test_counts(b, c, n):
+    values = tuple(_count(value, name) for value, name in
+                   ((b, "b"), (c, "c"), (n, "n")))
+    b, c, n = values
+    if n == 0 or b + c > n:
+        raise ValueError("n must be positive and b+c must not exceed n.")
+    return values
+
+
+def _paired_test_table(x):
+    table = _validate_table(x)
+    if table.shape != (2, 2):
+        raise ValueError("x must be a 2 by 2 matched-pair count table.")
+    return table
+
+
+def _paired_equality_test(b, c, alternative, method, correct):
+    if alternative not in ("two.sided", "less", "greater"):
+        raise ValueError("alternative must be two.sided, less, or greater.")
+    if method not in ("exact", "score"):
+        raise ValueError("method must be 'exact' or 'score'.")
+    correct = _flag(correct, "correct")
+    if correct and method != "score":
+        raise ValueError("correct applies only to the score test.")
+    discordant = b + c
+    if method == "exact":
+        p_value = (1.0 if discordant == 0 else float(binomtest(
+            b, discordant, p=0.5, alternative=alternative).pvalue))
+        statistic = float(b)
+        df = None
+    else:
+        correction = 1 if correct else 0
+        z = (0.0 if discordant == 0 else
+             math.copysign(max(abs(b - c) - correction, 0), b - c) /
+             math.sqrt(discordant))
+        p_value = (float(2 * norm.sf(abs(z))) if alternative == "two.sided"
+                   else float(norm.cdf(z)) if alternative == "less"
+                   else float(norm.sf(z)))
+        statistic = z
+        df = 1
+    return TestResult(
+        statistic, p_value,
+        f"{method} McNemar test for paired binary outcomes",
+        df=df, alternative=alternative,
+    )
 
 
 def or_paired_ci(x, *, conf_level=0.95, method="wald", side=None,

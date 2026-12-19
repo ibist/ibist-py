@@ -1,4 +1,4 @@
-# Paired and exact confidence intervals
+# Paired tests and exact confidence intervals
 
 These interfaces follow the R package. All default to 95% two-sided
 intervals. `side="lower"` or `side="upper"` requests a one-sided bound at
@@ -10,13 +10,25 @@ metadata. Method requests preserve order and repetitions.
 ## Paired data
 
 ```python
-from ibist import or_paired_ci, prop_paired_ci
+from ibist import (or_paired_ci, or_paired_test, prop_paired_ci,
+                   prop_paired_test, rr_paired_test)
 
 or_paired_ci([[51, 30], [10, 41]], method=["wald", "wilson", "blaker"])
 prop_paired_ci(8, 25, 180, method=["score", "wald"], correct=True)
 prop_paired_ci(3, 0, 4, method="wang", precision=0.0001)
 prop_paired_ci(12, 4, 38, method="melded")
+prop_paired_test(8, 25, 180)
+rr_paired_test([[51, 30], [10, 41]])
+or_paired_test([[51, 30], [10, 41]])
 ```
+
+The three paired tests assess equality of marginal risks. The exact method
+conditions on the number of discordant pairs and uses a binomial test with
+success probability one half. `prop_paired_test()` reports the paired risk
+difference and Fay--Lumbard interval; `or_paired_test()` reports the
+conditional odds ratio among discordant pairs and its exact interval.
+`rr_paired_test()` reports the marginal risk ratio and the same equality test,
+without a confidence interval for that ratio.
 
 `or_paired_ci()` estimates `b/c` from off-diagonal counts `b=x[0,1]` and
 `c=x[1,0]`. Methods are `wald` (default), `wilson`, `clopper-pearson`, `midp`,
@@ -68,6 +80,32 @@ which are retained conservatively; `tol=1e-8` controls outward endpoint
 accuracy. At most `(n1+1)*(n2+1) <= 1,000,000` tables are enumerated. Even
 moderate samples can be expensive; no approximate method is substituted.
 Continuity correction affects only applicable methods in a mixed request.
+
+## Independent unconditional tests and intervals
+
+```python
+from ibist import (or_2x2_ci, or_2x2_test, prop_test, rr_2x2_ci,
+                   rr_2x2_test)
+
+prop_test([[4, 15], [2, 13]], method="exact")
+rr_2x2_test([[4, 15], [2, 13]], method="exact")
+or_2x2_test([[4, 15], [2, 13]], method="exact")
+rr_2x2_ci([[4, 15], [2, 13]], method="unconditional",
+          tsmethod="square")
+or_2x2_ci([[4, 15], [2, 13]], method="unconditional",
+          tsmethod="central")
+```
+
+`prop_test()` handles a one-sample binomial test and a two-sample equality
+test. Its exact one-sample method is binomial; for two samples it enumerates
+the product-binomial sample space. `rr_2x2_test()` and `or_2x2_test()` test a
+specified ratio using score or exact unconditional score inference. Their
+matching interval functions expose the same central or squared-score
+ordering through `method="unconditional"`. These methods do not condition
+on the combined event total. The nuisance probability is evaluated on a
+100-point grid. Enumeration is capped at one million tables. The
+`chan-zhang` risk-difference interval retains its separate enclosure
+algorithm; it is the central exact interval method for that estimand.
 
 ## Common odds ratios
 

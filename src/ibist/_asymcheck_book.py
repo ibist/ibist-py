@@ -31,14 +31,16 @@ def _attach(result, family, attach, **settings):
 
 def _book_ci(family, x, n=None, exposure=None, conf_level=.95, method="wilson",
              correct=None, midp=False, alternative=None, side=None, tol=1e-8,
-             nuisance_tol=None):
+             nuisance_tol=None, tsmethod="central"):
     from .proportions import (_METHODS, _DIFFERENCE_METHODS, _binomial_counts,
                               _independent_counts)
     from .rates import _positive, _rate_inputs
     from .risk_ratio import _methods
 
-    choices = dict(p1=_METHODS, p2=_DIFFERENCE_METHODS, rr=("koopman", "katz"),
-                   or_=("wald", "gart", "cornfield", "baptista-pike"),
+    choices = dict(p1=_METHODS, p2=_DIFFERENCE_METHODS,
+                   rr=("koopman", "katz", "unconditional"),
+                   or_=("wald", "gart", "cornfield", "baptista-pike",
+                        "unconditional"),
                    rate2=("log", "score", "exact"))
     key = "or_" if family == "or" else family
     methods = tuple(_methods(method, choices[key]))
@@ -58,6 +60,7 @@ def _book_ci(family, x, n=None, exposure=None, conf_level=.95, method="wilson",
     if family == "p2":
         nuisance_tol = _probability(nuisance_tol, "nuisance_tol")
     exact = tuple(m in ("clopper-pearson", "blaker", "chan-zhang",
+                        "unconditional",
                         "cornfield", "baptista-pike", "exact") for m in methods)
     if family == "or" and any(exact):
         tol = _positive(tol, "tol")
