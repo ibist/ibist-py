@@ -104,8 +104,11 @@ def _paired_equality_test(b, c, alternative, method, correct):
         raise ValueError("correct applies only to the score test.")
     discordant = b + c
     if method == "exact":
+        scipy_alternative = ("two-sided" if alternative == "two.sided"
+                             else alternative)
         p_value = (1.0 if discordant == 0 else float(binomtest(
-            b, discordant, p=0.5, alternative=alternative).pvalue))
+            b, discordant, p=0.5,
+            alternative=scipy_alternative).pvalue))
         statistic = float(b)
         df = None
     else:

@@ -89,8 +89,10 @@ def prop_test(x, n=None, *, p=None, alternative="two.sided",
                 (method == "score" and not 0 < null < 1)):
             raise ValueError("p is invalid for the selected method.")
         if method == "exact":
+            scipy_alternative = ("two-sided" if alternative == "two.sided"
+                                 else alternative)
             test = binomtest(count, size, p=float(null),
-                             alternative=alternative)
+                             alternative=scipy_alternative)
             interval = prop_1s_ci(
                 count, size, conf_level=conf_level,
                 method="clopper-pearson", alternative=alternative,
