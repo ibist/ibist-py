@@ -22,10 +22,11 @@ from .risk_ratio import rr_2x2_ci
 from .power import PowerResult, power_p1s_test, power_p2s_test
 from .rate_power import power_r1s_test, power_r2s_test
 from .trend import trend_test
+from .meta import MetaAnalysisResult, meta
 from .results import CIResult, ConfidenceInterval
 
 __all__ = ["CIResult", "ConfidenceInterval", "NominalAssociationResult",
-           "AsymCheckResult", "asym_check",
+           "AsymCheckResult", "MetaAnalysisResult", "asym_check", "meta",
            "GLMGOFResults", "glm_gof",
            "PowerResult", "power_p1s_test", "power_p2s_test", "trend_test",
            "power_r1s_test", "power_r2s_test",
@@ -34,7 +35,8 @@ __all__ = ["CIResult", "ConfidenceInterval", "NominalAssociationResult",
            "OrdinalAssociationResult", "ordinal_assoc",
            "prop_test", "rr_2x2_test", "or_2x2_test",
            "TestResult", "datasets", "indep_test", "nominal_assoc",
-           "or_2x2_ci", "or_stratified_ci", "or_stratified_test", "or_paired_ci",
+           "or_2x2_ci", "or_stratified_ci", "or_stratified_test",
+           "or_paired_ci",
            "or_paired_test", "prop_paired_ci", "prop_paired_test",
            "rr_paired_test", "or_homogeneity_test", "prop_1s_ci", "prop_2s_ci",
            "rate_1s_ci", "rate_2s_ci", "rate_test", "rr_2x2_ci"]

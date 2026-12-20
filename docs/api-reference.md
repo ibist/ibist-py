@@ -59,6 +59,7 @@ each function and its guide.
 | `power_r2s_test()` | `power_r2s_test()` | [Trend and power][design] |
 | `asym_check()` | `asym_check()` | [Approximation diagnostics][asym] |
 | `glm_gof()` | `glm_gof()` | [GLM goodness of fit][glm] |
+| `meta()` | `meta()` | [Meta-analysis][meta] |
 
 ## Shared conventions
 
@@ -99,5 +100,6 @@ values, and the common R export workflow.
 [design]: trend-and-power.md
 [asym]: asym_check.md
 [glm]: glm-gof.md
+[meta]: meta-analysis.md
 [pep257]: https://peps.python.org/pep-0257/
 [numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html

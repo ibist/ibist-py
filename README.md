@@ -67,6 +67,11 @@ Hosmer-Lemeshow, Osius-Rojek, and Stukel methods for binary logistic models.
 It accepts fitted statsmodels GLM results and supports shared diagnostics.
 See [GLM goodness of fit](docs/glm-gof.md) for scope and published checks.
 
+`meta()` fits common-effect and random-effects inverse-variance models with
+seven tau-squared estimators, heterogeneity summaries, and a prediction
+interval. See [meta-analysis](docs/meta-analysis.md) for assumptions and
+result fields.
+
 ## Installation
 
 After publication, install the first alpha from PyPI with:
