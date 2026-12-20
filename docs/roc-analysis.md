@@ -1,16 +1,19 @@
 # ROC analysis
 
-The ROC API separates curve construction, area summaries, area comparison,
-and curve-shape comparison. R uses the same function and argument names.
+The ROC API separates curve construction, area summaries, confidence
+intervals, area comparison, and curve-shape comparison. R uses the same
+function and argument names.
 
 ```python
-from ibist import roc_auc, roc_auc_test, roc_curve, roc_curve_test
+from ibist import (roc_auc, roc_auc_ci, roc_auc_test, roc_curve,
+                   roc_curve_test)
 
 response = [1, 1, 0, 0]
 first = roc_curve(response, [3, 1, 2, 0], event=1)
 second = roc_curve(response, [2, 0, 3, 1], event=1)
 print(first.auc)
 print(roc_auc(first, fpr_lim=(0, 0.1), tpr_lim=(0.8, 1)))
+print(roc_auc_ci(first))
 print(roc_auc_test(first, second, paired=True))
 print(roc_curve_test(first, second, paired=True, statistic="ks", seed=10))
 ```
@@ -36,6 +39,15 @@ piecewise-linear ROC curve inside the specified rectangle. The area below the
 lower TPR limit is excluded; area above the upper TPR limit is capped. Thus
 the full-range defaults give AUC, and supplying one or both bounds gives a
 restricted area. Bounds must be increasing pairs within `[0, 1]`.
+
+## Area confidence intervals
+
+`roc_auc_ci()` returns an interval for one full or restricted ROC area.
+`method="delong"` is available for full AUC and uses the empirical
+case/control placement variance. `method="bootstrap"` resamples cases and
+controls separately and uses percentile limits; it also supports restricted
+areas. Multiple methods can be requested in an ordered sequence. Set
+`n_resamples` and `seed` for bootstrap intervals.
 
 ## Area comparison
 

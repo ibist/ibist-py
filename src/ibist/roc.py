@@ -8,6 +8,7 @@ import pandas as pd
 from scipy.stats import norm, t as student_t
 
 from .contingency import HypoTest
+from .results import ConfInterval, _Interval, _ci_orientation
 
 
 @dataclass(frozen=True)
@@ -145,6 +146,68 @@ def roc_auc(roc, *, fpr_lim=(0.0, 1.0), tpr_lim=(0.0, 1.0)):
                 yh = y0 + slope * (hi - x0)
                 area += (hi - lo) * (yl + yh) / 2 - (hi - lo) * ty[0]
     return float(area)
+
+
+def roc_auc_ci(roc, *, fpr_lim=(0.0, 1.0), tpr_lim=(0.0, 1.0),
+               method="delong", n_resamples=2000, conf_level=0.95,
+               side=None, alternative=None, seed=None):
+    """Compute DeLong or stratified-bootstrap intervals for ROC area.
+
+    DeLong intervals apply to full AUC. Restricted areas use stratified
+    percentile bootstrap intervals. Multiple methods may be requested in an
+    ordered sequence.
+    """
+    if not isinstance(roc, ROCCurve):
+        raise TypeError("roc must be an ROCCurve")
+    fx, ty = _limits(fpr_lim, "fpr_lim"), _limits(tpr_lim, "tpr_lim")
+    if isinstance(method, str):
+        methods = (method,)
+    else:
+        try:
+            methods = tuple(method)
+        except TypeError:
+            raise ValueError("method must name delong or bootstrap") from None
+    if not methods or any(name not in ("delong", "bootstrap")
+                          for name in methods):
+        raise ValueError("method must contain 'delong' or 'bootstrap'")
+    side, alternative = _ci_orientation(side, alternative)
+    if (not np.isfinite(conf_level) or not 0 < conf_level < 1):
+        raise ValueError("conf_level must be strictly between zero and one")
+    if seed is not None and (isinstance(seed, bool) or
+                             not isinstance(seed, Integral) or seed < 0):
+        raise ValueError("seed must be a non-negative integer or None")
+    restricted = not np.array_equal(fx, [0, 1]) or not np.array_equal(ty, [0, 1])
+    if restricted and "delong" in methods:
+        raise ValueError("DeLong intervals are implemented only for full AUC")
+    if "bootstrap" in methods and (
+            isinstance(n_resamples, bool) or
+            not isinstance(n_resamples, Integral) or n_resamples < 99):
+        raise ValueError("n_resamples must be an integer of at least 99")
+    if "delong" in methods and min(roc.n_case, roc.n_control) < 2:
+        raise ValueError("DeLong intervals require at least two cases and "
+                         "controls")
+
+    estimate = roc_auc(roc, fpr_lim=fx, tpr_lim=ty)
+    tail = (1 - conf_level) / (2 if side == "two.sided" else 1)
+    intervals = []
+    for name in methods:
+        if name == "delong":
+            case, control = _delong_influence(roc)
+            se = np.sqrt(np.var(case, ddof=1) / roc.n_case +
+                         np.var(control, ddof=1) / roc.n_control)
+            z = norm.ppf(1 - tail)
+            bounds = np.clip([estimate - z * se, estimate + z * se], 0, 1)
+        else:
+            boot = _auc_bootstrap_one(roc, fx, ty, n_resamples, seed)
+            bounds = np.quantile(boot, [tail, 1 - tail], method="linear")
+        if side == "lower":
+            bounds[1] = 1.0
+        elif side == "upper":
+            bounds[0] = 0.0
+        intervals.append(_Interval(name, float(bounds[0]), float(bounds[1])))
+    return ConfInterval(estimate=float(estimate), intervals=tuple(intervals),
+                        conf_level=float(conf_level), parameter="ROC area",
+                        alternative=alternative)
 
 
 def roc_auc_test(roc1, roc2, *, fpr_lim=(0.0, 1.0), tpr_lim=(0.0, 1.0),
@@ -341,6 +404,21 @@ def _auc_bootstrap(roc1, roc2, paired, fpr_lim, tpr_lim, n_resamples, rng):
                       direction=roc2.direction)
         values[i] = (roc_auc(a, fpr_lim=fpr_lim, tpr_lim=tpr_lim) -
                      roc_auc(b, fpr_lim=fpr_lim, tpr_lim=tpr_lim))
+    return values
+
+
+def _auc_bootstrap_one(roc, fpr_lim, tpr_lim, n_resamples, seed):
+    case = roc.response == roc.event
+    cases = np.flatnonzero(case)
+    controls = np.flatnonzero(~case)
+    rng = np.random.default_rng(seed)
+    values = np.empty(n_resamples)
+    for i in range(n_resamples):
+        ids = np.r_[rng.choice(cases, cases.size, replace=True),
+                    rng.choice(controls, controls.size, replace=True)]
+        boot = roc_curve(roc.response[ids], roc.predictor[ids], roc.event,
+                         direction=roc.direction)
+        values[i] = roc_auc(boot, fpr_lim=fpr_lim, tpr_lim=tpr_lim)
     return values
 
 

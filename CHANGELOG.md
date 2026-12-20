@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `roc_auc_ci()` with DeLong intervals for full AUC and stratified
+  percentile bootstrap intervals for full or restricted ROC areas. Match the
+  R API and validate intervals against pROC.
+
 - Use `HypoTest` and `ConfInterval` for common inference objects. Return
   pandas DataFrames directly from dataset loading and tuples for multiple
   association or GLM goodness-of-fit tests.

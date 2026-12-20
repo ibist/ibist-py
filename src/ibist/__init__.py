@@ -22,7 +22,8 @@ from .power import PowerCalc, power_p1s_test, power_p2s_test
 from .rate_power import power_r1s_test, power_r2s_test
 from .trend import trend_test
 from .meta import MetaAnalysis, meta
-from .roc import ROCCurve, roc_auc, roc_auc_test, roc_curve, roc_curve_test
+from .roc import (ROCCurve, roc_auc, roc_auc_ci, roc_auc_test, roc_curve,
+                  roc_curve_test)
 from .results import ConfInterval
 from .datasets import data
 
@@ -41,5 +42,5 @@ __all__ = ["ConfInterval", "NominalAssociation",
            "or_paired_test", "prop_paired_ci", "prop_paired_test",
            "rr_paired_test", "or_homogeneity_test", "prop_1s_ci", "prop_2s_ci",
            "rate_1s_ci", "rate_2s_ci", "rate_test", "rr_2x2_ci",
-           "ROCCurve", "roc_curve", "roc_auc", "roc_auc_test",
+           "ROCCurve", "roc_curve", "roc_auc", "roc_auc_ci", "roc_auc_test",
            "roc_curve_test"]

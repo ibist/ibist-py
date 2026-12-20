@@ -62,6 +62,7 @@ each function and its guide.
 | `meta()` | `meta()` | [Meta-analysis][meta] |
 | `roc_curve()` | `roc_curve()` | [ROC analysis][roc] |
 | `roc_auc()` | `roc_auc()` | [ROC analysis][roc] |
+| `roc_auc_ci()` | `roc_auc_ci()` | [ROC analysis][roc] |
 | `roc_auc_test()` | `roc_auc_test()` | [ROC analysis][roc] |
 | `roc_curve_test()` | `roc_curve_test()` | [ROC analysis][roc] |
 
