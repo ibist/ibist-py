@@ -8,7 +8,7 @@ import warnings
 import numpy as np
 import pytest
 
-from ibist import AsymCheckResult, asym_check, indep_test, rate_1s_ci
+from ibist import AsymCheck, asym_check, indep_test, rate_1s_ci
 
 
 def test_independence_pre_attached_post_and_copy_safety():
@@ -66,7 +66,7 @@ def test_rate_pre_attached_post_with_multiple_methods_and_settings():
                     side="lower", correct=False)
     fit = rate_1s_ci(12, 100, method=methods, side="lower", correct=False,
                      asym_check=True)
-    assert isinstance(pre, AsymCheckResult)
+    assert isinstance(pre, AsymCheck)
     assert pre.checks.equals(fit.diagnostics.checks)
     assert pre.checks.equals(asym_check(fit).checks)
     assert pre.details == fit.diagnostics.details

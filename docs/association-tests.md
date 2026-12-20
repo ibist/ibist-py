@@ -27,7 +27,6 @@ print(single)
 multiple = assoc_test(table, measure=["gamma", "tau-b", "somers-c|r"])
 print(multiple)
 print(multiple[0].p_value)
-print(multiple.to_frame())
 
 nominal = assoc_test(table, measure=["phi", "cramer-v"], method="pearson")
 cmh = assoc_test(table, measure=["pearson", "spearman"], method="cmh")
@@ -43,23 +42,19 @@ assoc_test(tab, measure = c("pearson", "spearman"), method = "cmh")
 
 ## Results
 
-One measure, including a length-one sequence, returns Python's `TestResult`
+One measure, including a length-one sequence, returns Python's `HypoTest`
 or R's `htest`. Fields identify `measure` and `test_method` (R:
 `test.method`) alongside the estimate, zero null, statistic, p-value,
 alternative, and procedure description.
 
-Multiple measures return `AssociationTestResults`, an ordered sequence of
-`TestResult` objects. R returns a named list of `htest` objects of class
-`ibist_assoc_tests`. Order and repetitions are preserved. Python's
-`to_frame()` and R's `summary()` or `as.data.frame()` return full-precision
-tables of estimates, standard errors, intervals, statistics, degrees of
-freedom, and p-values. Unsupported fields are missing.
+Multiple measures return an ordered tuple of `HypoTest` objects in Python
+and a named list of `htest` objects of class `ibist_assoc_tests` in R. Order
+and repetitions are preserved. R's `summary()` and `as.data.frame()` return
+full-precision tables. Unsupported fields are missing.
 
-Printing rounds display values only and identifies shared tests: nominal
-measures share one independence test; the five concordance measures share
-one multinomial test. Pearson and Spearman have distinct multinomial null
-variances. Groups appear in Python's `shared_tests` and R's `shared.tests`
-attribute. All measures use the same data; p-values are unadjusted and
+Nominal measures share one independence test; the five concordance measures
+share one multinomial test. Pearson and Spearman have distinct multinomial
+null variances. All measures use the same data; p-values are unadjusted and
 should not be interpreted as independent evidence.
 
 ## Method-specific behavior

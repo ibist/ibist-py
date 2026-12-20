@@ -14,8 +14,8 @@ import statsmodels.formula.api as smf
 from statsmodels.tools.tools import add_constant
 from scipy.special import logit
 
-from ibist import GLMGOFResults, asym_check, glm_gof
-from ibist import TestResult as InferenceResult
+from ibist import asym_check, glm_gof
+from ibist import HypoTest
 
 
 REFERENCE = Path(__file__).parent / "reference"
@@ -43,13 +43,13 @@ def test_published_sas_logistic_statistics(sas_fit):
     published = [538.4877, 606.5035, 13.2967, .8412, 2.2581]
     published_p = [.5586, .0324, .1020, .3590, .3233]
     results = glm_gof(sas_fit, method=METHODS)
-    assert isinstance(results, GLMGOFResults)
-    assert results.methods == METHODS
+    assert isinstance(results, tuple)
+    assert tuple(result.test_method for result in results) == METHODS
     for fit, stat, p in zip(results, published, published_p):
         assert fit.statistic == pytest.approx(stat, rel=0, abs=5.1e-5)
         assert fit.p_value == pytest.approx(p, rel=0, abs=5.1e-5)
     assert list(results[2].groups.n) == [55]*9 + [57]
-    assert list(results.to_frame().df) == [544, 544, 8, 1, 2]
+    assert [result.df for result in results] == [544, 544, 8, 1, 2]
 
 
 def test_pooling_applies_to_pearson_and_deviance_only(sas_fit):
@@ -175,7 +175,7 @@ def test_osius_rojek_matches_direct_variance_formula():
 def test_pre_attached_post_are_equal_without_test_calculation(monkeypatch):
     fit = age_fit()
     result = glm_gof(fit, method="stukel", asym_check=True)
-    assert isinstance(result, InferenceResult)
+    assert isinstance(result, HypoTest)
     assert result.diagnostics.checks.equals(asym_check(result).checks)
     module = import_module("ibist.glm_gof")
 
@@ -192,12 +192,12 @@ def test_pre_attached_post_are_equal_without_test_calculation(monkeypatch):
 
 def test_multiple_methods_retain_order_and_diagnostics(sas_fit):
     result = glm_gof(sas_fit, method=["stukel", "osius-rojek", "stukel"])
-    assert result.methods == ("stukel", "osius-rojek", "stukel")
+    assert tuple(item.test_method for item in result) == (
+        "stukel", "osius-rojek", "stukel")
     assert result[0].statistic == result[2].statistic
     pre = asym_check(glm_gof, sas_fit,
                     method=["stukel", "osius-rojek", "stukel"])
     assert pre.checks.equals(asym_check(result).checks)
-    assert "unadjusted" in str(result)
     assert glm_gof(sas_fit, method="stukel").diagnostics is None
 
 
@@ -258,7 +258,7 @@ def test_representative_r_glm_reference(case):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         results = glm_gof(fit, **case["args"])
-    if isinstance(results, InferenceResult):
+    if isinstance(results, HypoTest):
         results = [results]
     assert len(results) == len(case["result"])
     for result, expected in zip(results, case["result"]):

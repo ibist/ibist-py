@@ -74,9 +74,9 @@ import ibist
 
 assert version("ibist") == ibist.__version__ == "0.1.0a1"
 print(ibist.or_2x2_ci([[7, 27], [1, 33]], method="cornfield"))
-for name in ibist.datasets.available():
-    dataset = ibist.datasets.load(name)
-    assert len(dataset.to_frame()) == len(dataset)
+for name in ibist.data():
+    dataset = ibist.data(name)
+    assert len(dataset) == dataset.attrs["ibist"]["nrows"]
 ```
 
 See the official

@@ -11,14 +11,14 @@ import pytest
 from scipy.stats import fisher_exact, nchypergeom_fisher, norm
 from scipy.stats.contingency import odds_ratio
 
-from ibist import CIResult, asym_check, or_2x2_ci
+from ibist import ConfInterval, asym_check, or_2x2_ci
 from ibist.odds_ratio import _ConditionalTable
 
 
 def test_wald_and_gart_against_direct_formulas():
     table = np.array([[7, 27], [1, 33]])
     result = or_2x2_ci(table, method=["wald", "gart"])
-    assert isinstance(result, CIResult)
+    assert isinstance(result, ConfInterval)
     assert result.estimate == pytest.approx(7 * 33 / 27)
     for i, adjustment in enumerate([0, 0.5]):
         a, b, c, d = (table + adjustment).ravel()

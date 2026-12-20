@@ -5,12 +5,12 @@ import math
 import numpy as np
 from scipy.stats import norm
 
-from .contingency import TestResult, _table
+from .contingency import HypoTest, _table
 from .odds_ratio import _probability
 
 
 def agreement_test(x, *, weights="unweighted", conf_level=0.95,
-                   alternative="two.sided", test_variance="fce") -> TestResult:
+                   alternative="two.sided", test_variance="fce") -> HypoTest:
     """Test agreement beyond chance using Cohen's kappa or weighted kappa.
 
     Parameters
@@ -38,7 +38,7 @@ def agreement_test(x, *, weights="unweighted", conf_level=0.95,
 
     Returns
     -------
-    TestResult
+    HypoTest
         Scalar kappa estimate, zero null_value, signed Z statistic, p_value,
         conf_int tuple, conf_level, alternative, and method description.
         std_error is the CI standard error. null_std_error stores the
@@ -158,7 +158,7 @@ def agreement_test(x, *, weights="unweighted", conf_level=0.95,
     weighted = weight_method != "unweighted"
     method = ("Asymptotic test for weighted Cohen's kappa" if weighted else
               "Asymptotic test for Cohen's kappa")
-    return TestResult(
+    return HypoTest(
         z, float(p_value), method, alternative=alternative, estimate=estimate,
         null_value=0.0, conf_int=interval, conf_level=conf_level,
         estimate_name="weighted kappa" if weighted else "kappa",

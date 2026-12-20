@@ -24,6 +24,10 @@ objects without retained inputs need pre-checks. Pre-checks run no inference;
 post-checks never evaluate printed data names. Diagnostics never select a
 new method or change intervals, statistics, or p-values.
 
+`asym_check()` also accepts tuples of supported test and CI objects and
+returns their diagnostics in the same order. A tuple of GLM GOF results is
+combined into one diagnostic object, as in R.
+
 ## Criteria from the book
 
 | Procedure | Approximation guideline | Book source |
@@ -59,12 +63,21 @@ Exact intervals and zero-event log/uncorrected Wald exact fallbacks are
 marked not applicable. Mid-p needs no asymptotic check but does not
 promise nominal coverage.
 
-## Supported interfaces
+## Supported criteria and result coverage
 
-Pre/attached/post workflows support `indep_test`, `prop_1s_ci`, `prop_2s_ci`,
-`rr_2x2_ci`, `or_2x2_ci`, `rate_1s_ci`, `rate_2s_ci`, and `rate_test`.
-RR root tolerance now matches R: `0 < tol < 1`; former Python acceptance
-of `tol >= 1` is removed.
+Book-based pre/attached checks are implemented for `indep_test`,
+`prop_1s_ci`, `prop_2s_ci`, `rr_2x2_ci`, `or_2x2_ci`, `rate_1s_ci`,
+`rate_2s_ci`, and `rate_test`. Post-checks accept every `HypoTest` and
+`ConfInterval` returned by ibist. When a method has no implemented,
+book-supported approximation criterion, the result is marked unassessed
+(`condition_met is None`) instead of raising an unsupported-result error or
+claiming adequacy. Exact methods are marked not applicable.
+
+This means result coverage is broader than criterion coverage. Agreement,
+association, paired, trend, homogeneity, ROC, and other methods without a
+book-supported rule can be passed to `asym_check(result)`, but receive an
+explicit unassessed diagnostic until a defensible criterion is specified.
+RR root tolerance matches R: `0 < tol < 1`.
 
 Use raw stratified counts with `method="mantel-haenszel"`: a list of 2x2
 tables or a 2x2xK NumPy array. R additionally supports pre-checks of
@@ -75,13 +88,12 @@ One-proportion tests use null n*pi0*(1-pi0) >=5; two-proportion equality
 tests use four pooled expected counts >=5. Use callable pre-checks to
 distinguish rate and proportion CI methods named `wald`.
 
-GLM adequacy is unassessed pending stabilization and translation of the
-R checks. See [GLM GOF](glm-gof.md). Unknown functions/results and post-check
-input overrides raise errors.
+GLM GOF methods have dedicated diagnostics. Unknown pre-check functions and
+post-check input overrides raise errors.
 
 ## Results and interpretation
 
-`AsymCheckResult` corresponds to R's `ibist_asym_check`: `procedure`, `method`,
+`AsymCheck` corresponds to R's `ibist_asym_check`: `procedure`, `method`,
 `applicable`, `checks`, `details`, `notes`, and `condition_met` (`condition.met`
 in R). Criterion tables record method, quantity, threshold, comparison,
 and result. CI checks also identify zero-based input/sample indices

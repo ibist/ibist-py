@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 from scipy.stats import norm
 
-from ibist import PowerResult, power_r1s_test, power_r2s_test
+from ibist import PowerCalc, power_r1s_test, power_r2s_test
 
 
 def test_published_minitab_rate_power_examples():
@@ -29,7 +29,7 @@ def test_rate_designs_match_closed_form_sample_sizes():
                  norm.ppf(.8)*math.sqrt(.2)) / (.2-.1))**2 / 2
     one = power_r1s_test(r0=.1, r1=.2, power=.8, exposure=2,
                          alternative="greater")
-    assert isinstance(one, PowerResult)
+    assert isinstance(one, PowerCalc)
     assert one.n == pytest.approx(expected, rel=1e-8)
     pooled = (.1*2 + .2*6) / 8
     expected = ((norm.isf(.025)*math.sqrt(pooled*(1/2 + 1/6)) +

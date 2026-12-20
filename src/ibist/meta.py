@@ -14,7 +14,7 @@ _TAU_METHODS = ("dersimonian-laird", "hedges", "hunter-schmidt",
 
 
 @dataclass(frozen=True, repr=False)
-class MetaAnalysisResult:
+class MetaAnalysis:
     """Full-precision result of an inverse-variance meta-analysis.
 
     Attributes
@@ -139,7 +139,7 @@ def meta(yi, vi, *, model="random", tau_method="reml",
 
     Returns
     -------
-    MetaAnalysisResult
+    MetaAnalysis
         Pooled estimate and interval, normal Wald test, tau-squared estimate,
         study weights, Cochran Q, its p-value, I-squared, H-squared, and a
         random-effects prediction interval when at least three studies exist.
@@ -282,7 +282,7 @@ def meta(yi, vi, *, model="random", tau_method="reml",
         prediction_se = float(np.sqrt(std_error**2 + tau2))
         prediction_interval = (estimate - critical_t * prediction_se,
                                estimate + critical_t * prediction_se)
-    return MetaAnalysisResult(
+    return MetaAnalysis(
         estimate=float(estimate), std_error=std_error,
         conf_int=tuple(float(value) for value in conf_int),
         statistic=float(statistic), p_value=p_value, model=model,

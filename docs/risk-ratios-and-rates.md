@@ -32,7 +32,7 @@ is `[0, inf]`. `side="lower"` requests a lower bound;
 `side="upper"` requests an upper bound. Finite one-sided bounds use
 the full error probability. The other endpoint is infinity or zero.
 
-Results use `CIResult`: `estimate` is scalar, `conf_int` contains one row per
+Results use `ConfInterval`: `estimate` is scalar, `conf_int` contains one row per
 requested method, and `sample_proportions` and `samples` return copied group
 metadata. Method order and repetitions are retained. Only summaries round.
 
@@ -74,7 +74,7 @@ supports one-sided bounds at the full error probability. `alternative` is a
 compatibility alias (`greater` means lower, `less` means upper); conflicting
 arguments are errors. Hypothesis tests continue to use `alternative`.
 
-Rate intervals return a scalar `CIResult.estimate`. `samples` has columns
+Rate intervals return a scalar `ConfInterval.estimate`. `samples` has columns
 `x` and `exposure`, and `sample_rates` returns the observed group rates.
 This keeps the ratio separate from group metadata; R's two-rate result puts
 both group rates and the ratio in its estimate vector. These properties and
@@ -98,7 +98,7 @@ an inversion of that test. Correction affects the test but not that interval.
 `r` is ignored for two samples. No exact Poisson test is substituted.
 
 `correct=True`, `conf_level=0.95`, and `alternative="two.sided"` are defaults.
-The result uses the existing `TestResult` class with `statistic`, `p_value`,
+The result uses the existing `HypoTest` class with `statistic`, `p_value`,
 `df`, `estimate`, `null_value`, `conf_int`, `conf_level`, and `alternative`.
 Rate-specific summaries use `estimate_name`; `samples` and `sample_rates`
 provide copied counts, exposures, and rates. Two-sample tests warn when an

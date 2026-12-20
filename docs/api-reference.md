@@ -9,7 +9,7 @@ import ibist
 
 help(ibist.or_stratified_test)
 help(ibist.prop_1s_ci)
-help(ibist.datasets.load)
+help(ibist.data)
 ```
 
 From a shell, use `python -m pydoc ibist.or_stratified_test`. These commands
@@ -60,32 +60,36 @@ each function and its guide.
 | `asym_check()` | `asym_check()` | [Approximation diagnostics][asym] |
 | `glm_gof()` | `glm_gof()` | [GLM goodness of fit][glm] |
 | `meta()` | `meta()` | [Meta-analysis][meta] |
+| `roc_curve()` | `roc_curve()` | [ROC analysis][roc] |
+| `roc_auc()` | `roc_auc()` | [ROC analysis][roc] |
+| `roc_auc_test()` | `roc_auc_test()` | [ROC analysis][roc] |
+| `roc_curve_test()` | `roc_curve_test()` | [ROC analysis][roc] |
 
 ## Shared conventions
 
-CI functions return `CIResult`, corresponding to R's `ibist_ci`. Omitted
+CI functions return `ConfInterval`, corresponding to R's `ibist_ci`. Omitted
 `side` selects `"two.sided"`; `"lower"` and `"upper"` request one-sided
 bounds. `alternative` remains a compatibility alias: `"greater"` selects
 `"lower"`, and `"less"` selects `"upper"`. Conflicting values are errors.
 Hypothesis tests use `alternative` to specify the alternative hypothesis.
 
-Tests return `TestResult`, corresponding to R's `htest`; nominal and ordinal
-association return `NominalAssociationResult` and `OrdinalAssociationResult`.
-`assoc_test()` returns one `TestResult` or an ordered `AssociationTestResults`
-collection for multiple measures. Dotted fields become snake_case, such
+Tests return `HypoTest`, corresponding to R's `htest`; nominal and ordinal
+association return `NominalAssociation` and `OrdinalAssociation`.
+`assoc_test()` returns one `HypoTest` or an ordered tuple of `HypoTest`
+objects for multiple measures. Dotted fields become snake_case, such
 as `p.value` to `p_value` and `conf.int` to `conf_int`. Result fields retain
 full precision. Use `summary()` for display and `to_frame()` where provided
 for pandas output. Function-specific Returns sections describe the fields
 and any differences from R.
 
-Power calculations return `PowerResult`, corresponding to R's `power.htest`,
+Power calculations return `PowerCalc`, corresponding to R's `power.htest`,
 with resolved design parameters and full-precision power values.
 
 ## Datasets
 
-`ibist.datasets.available()` lists the bundled datasets.
-`ibist.datasets.load(name)` returns independent arrays and metadata;
-`Dataset.to_frame()` creates a pandas DataFrame. The
+`ibist.data()` lists the bundled datasets.
+`ibist.data(name)` returns a pandas DataFrame with definitions and
+provenance in `frame.attrs["ibist"]`. The
 [dataset guide](datasets.md) explains variable labels, categories, missing
 values, and the common R export workflow.
 
@@ -101,5 +105,6 @@ values, and the common R export workflow.
 [asym]: asym_check.md
 [glm]: glm-gof.md
 [meta]: meta-analysis.md
+[roc]: roc-analysis.md
 [pep257]: https://peps.python.org/pep-0257/
 [numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html

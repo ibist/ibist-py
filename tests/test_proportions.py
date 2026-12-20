@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from scipy.stats import beta, binom, binomtest, norm
 
-from ibist import CIResult, or_2x2_ci, prop_1s_ci
+from ibist import ConfInterval, or_2x2_ci, prop_1s_ci
 
 
 @pytest.mark.parametrize("method, expected", [
@@ -117,7 +117,7 @@ def test_one_sided_blaker_is_exact_binomial_tail_inversion(alternative):
 
 def test_vector_result_order_metadata_and_scalar_compatibility():
     result = prop_1s_ci([0, 5, 40], 40, method=["wald", "wilson"])
-    assert isinstance(result, CIResult)
+    assert isinstance(result, ConfInterval)
     np.testing.assert_array_equal(result.estimate, [0, 0.125, 1])
     assert result.methods == ("wald", "wilson") * 3
     assert result.inputs["input"].tolist() == [0, 0, 1, 1, 2, 2]

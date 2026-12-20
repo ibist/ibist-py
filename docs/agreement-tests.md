@@ -3,7 +3,7 @@
 `agreement_test()` is the Python counterpart of R's `agreement_test()`.
 It provides asymptotic two-rater inference for Cohen's kappa and weighted
 kappa, testing zero agreement beyond chance. It returns the existing
-`TestResult`; R returns an `htest`.
+`HypoTest`; R returns an `htest`.
 
 ```python
 from ibist import agreement_test

@@ -27,7 +27,7 @@ integer precision; this explicit bound is a Python input restriction.
   probability, not Pearson's statistic. It does not issue an asymptotic
   sparse-count warning.
 
-The return value is a `TestResult`. Asymptotic methods supply `statistic`,
+The return value is a `HypoTest`. Asymptotic methods supply `statistic`,
 `df`, `p_value`, `method`, `observed`, `expected`, `residuals`, and `stdres`.
 Both residual fields are Pearson diagnostics, including for the LR method.
 
@@ -76,7 +76,7 @@ tables; it can exceed one for larger tables. No bias correction, confidence
 intervals, tests, or sparse-count warnings are included.
 
 `measure` accepts one name or a sequence, preserving order and removing
-duplicates. `NominalAssociationResult.estimate` is a named pandas Series;
+duplicates. `NominalAssociation.estimate` is a named pandas Series;
 `to_frame()` returns a fresh table. Other fields are `statistic`, `n`,
 `observed`, and `expected`.
 
@@ -109,7 +109,7 @@ against one.
 The asymptotic methods require at least two strata and positive margins.
 They use chi-square upper tails with K-1 df and warn if fitted Breslow--Day
 counts or adjusted Woolf counts are below five. `correct=True` is rejected
-for methods other than Breslow--Day. All methods return `TestResult` with
+for methods other than Breslow--Day. All methods return `HypoTest` with
 `statistic`, `p_value`, `method`, and `n_strata`; only the asymptotic methods
 supply `df`.
 

@@ -31,7 +31,7 @@ def _attach(result, family, attach, **settings):
 
 def _book_ci(family, x, n=None, exposure=None, conf_level=.95, method="wilson",
              correct=None, midp=False, alternative=None, side=None, tol=1e-8,
-             nuisance_tol=None, tsmethod="central"):
+             nuisance_tol=None, tsmethod="central", inversion="root"):
     from .proportions import (_METHODS, _DIFFERENCE_METHODS, _binomial_counts,
                               _independent_counts)
     from .rates import _positive, _rate_inputs
@@ -44,6 +44,10 @@ def _book_ci(family, x, n=None, exposure=None, conf_level=.95, method="wilson",
                    rate2=("log", "score", "exact"))
     key = "or_" if family == "or" else family
     methods = tuple(_methods(method, choices[key]))
+    if inversion not in ("root", "grid"):
+        raise ValueError("inversion must be 'root' or 'grid'.")
+    if family == "or" and "agresti-min" not in methods and inversion != "root":
+        raise ValueError("inversion applies only to method='agresti-min'.")
     side, alternative = _ci_orientation(side, alternative)
     conf_level = _probability(conf_level, "conf_level")
     if family != "or":
@@ -124,7 +128,8 @@ def _book_ci(family, x, n=None, exposure=None, conf_level=.95, method="wilson",
                        method=methods, applicable=[not v for v in exact])),
                    conf_level=conf_level, side=side, alternative=alternative,
                    correct=correct, midp=midp, tol=tol,
-                   nuisance_tol=nuisance_tol, exposure=exposure,
+                   nuisance_tol=nuisance_tol, tsmethod=tsmethod,
+                   inversion=inversion, exposure=exposure,
                    original_events=original_events,
                    source="Book chapter "+chapters[key])
     return _result(titles[key]+" interval",

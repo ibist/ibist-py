@@ -7,13 +7,13 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.special import logsumexp
 
-from .contingency import TestResult
+from .contingency import HypoTest
 from .odds_ratio import _ConditionalTable, _exp, _probability, _validate_table
-from .results import CIResult, ConfidenceInterval, _ci_orientation
+from .results import ConfInterval, _Interval, _ci_orientation
 
 
 def or_stratified_ci(x, *, conf_level=0.95, algorithm="network", side=None,
-                 alternative=None) -> CIResult:
+                 alternative=None) -> ConfInterval:
     """Estimate a common odds ratio and invert exact conditional tails.
 
     Parameters
@@ -37,7 +37,7 @@ def or_stratified_ci(x, *, conf_level=0.95, algorithm="network", side=None,
 
     Returns
     -------
-    CIResult
+    ConfInterval
         Conditional common-OR MLE in estimate, one exact interval in
         conf_int, method label "exact", side, conf_level, and null_value=1.
         Stored estimates and limits retain full numerical precision.
@@ -105,13 +105,13 @@ def or_stratified_ci(x, *, conf_level=0.95, algorithm="network", side=None,
 
         return _exp(brentq(objective, -700, 700, xtol=1e-10, rtol=1e-14))
 
-    interval = ConfidenceInterval("exact", limit(True), limit(False))
-    return CIResult(estimate, (interval,), conf_level, "common odds ratio",
+    interval = _Interval("exact", limit(True), limit(False))
+    return ConfInterval(estimate, (interval,), conf_level, "common odds ratio",
                     null_value=1.0, alternative=alternative)
 
 
 def or_stratified_test(x, *, common_value=1.0,
-                         alternative="two.sided") -> TestResult:
+                         alternative="two.sided") -> HypoTest:
     """Perform an exact conditional test of a specified common odds ratio.
 
     Parameters
@@ -129,7 +129,7 @@ def or_stratified_test(x, *, common_value=1.0,
 
     Returns
     -------
-    TestResult
+    HypoTest
         statistic is the integer sum of observed upper-left counts; p_value
         is exact conditional on every stratum's margins. estimate is the
         conditional common-OR MLE, independent of common_value. null_value
@@ -197,7 +197,7 @@ def or_stratified_test(x, *, common_value=1.0,
     log_value = {"less": less, "greater": greater,
                  "two.sided": min(0.0, math.log(2) + min(less, greater))}[
                      alternative]
-    return TestResult(
+    return HypoTest(
         statistic=distribution.minimum + observed, p_value=_exp(log_value),
         method="Exact conditional test for a common odds ratio",
         alternative=alternative, estimate=distribution.mle(), null_value=theta,

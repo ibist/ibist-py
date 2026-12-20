@@ -16,7 +16,7 @@ _MEASURES = ("gamma", "tau-b", "tau-c", "somers-c|r", "somers-r|c",
 
 
 @dataclass(frozen=True, repr=False)
-class OrdinalAssociationResult:
+class OrdinalAssociation:
     """Estimates, confidence limits, and tests for ordinal association.
 
     Attributes
@@ -124,7 +124,7 @@ def ordinal_assoc(x, *, measure=_MEASURES, conf_level=0.95,
 
     Returns
     -------
-    OrdinalAssociationResult
+    OrdinalAssociation
         Named estimate, std_error, statistic, and p_value Series, and a
         conf_int DataFrame with lower/upper columns. Includes conf_level,
         alternative, method, measures, S, var_S, concordant, discordant,
@@ -266,7 +266,7 @@ def ordinal_assoc(x, *, measure=_MEASURES, conf_level=0.95,
                norm.sf(statistic) if alternative == "greater" else
                norm.cdf(statistic))
     index = pd.Index(measures, name="measure")
-    return OrdinalAssociationResult(
+    return OrdinalAssociation(
         pd.Series(estimate, index=index, name="estimate"),
         pd.Series(std_error, index=index, name="std_error"),
         pd.DataFrame(limits, index=index, columns=["lower", "upper"]),

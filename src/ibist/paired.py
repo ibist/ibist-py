@@ -9,10 +9,10 @@ from scipy.integrate import quad
 from scipy.optimize import brentq
 from scipy.stats import beta, binomtest, norm
 
-from .contingency import TestResult, _flag
+from .contingency import HypoTest, _flag
 from .odds_ratio import _exp, _probability, _validate_table
 from .proportions import prop_1s_ci
-from .results import CIResult, ConfidenceInterval, _ci_orientation
+from .results import ConfInterval, _Interval, _ci_orientation
 from .risk_ratio import _methods
 from ._wang import _wang_lower
 
@@ -32,7 +32,7 @@ def prop_paired_test(b, c, n, *, alternative="two.sided", conf_level=0.95,
         method="melded" if method == "exact" else "score",
         alternative=alternative,
     )
-    result = TestResult(
+    result = HypoTest(
         result.statistic, result.p_value, result.method, result.df,
         result.alternative, estimate=(b - c) / n,
         conf_int=tuple(interval.conf_int[0]), conf_level=conf_level,
@@ -51,7 +51,7 @@ def rr_paired_test(x, *, alternative="two.sided", method="exact",
     second = int(table[:, 0].sum())
     estimate = (first / second if second else
                 (math.nan if first == 0 else math.inf))
-    return TestResult(
+    return HypoTest(
         result.statistic, result.p_value, result.method, result.df,
         result.alternative, estimate=estimate, null_value=1.0,
         estimate_name="Marginal paired risk ratio",
@@ -70,7 +70,7 @@ def or_paired_test(x, *, alternative="two.sided", conf_level=0.95,
         alternative=alternative,
     )
     estimate = b / c if c else (math.nan if b == 0 else math.inf)
-    return TestResult(
+    return HypoTest(
         result.statistic, result.p_value, result.method, result.df,
         result.alternative, estimate=estimate,
         conf_int=tuple(interval.conf_int[0]), conf_level=conf_level,
@@ -121,7 +121,7 @@ def _paired_equality_test(b, c, alternative, method, correct):
                    else float(norm.sf(z)))
         statistic = z
         df = 1
-    return TestResult(
+    return HypoTest(
         statistic, p_value,
         f"{method} McNemar test for paired binary outcomes",
         df=df, alternative=alternative,
@@ -129,7 +129,7 @@ def _paired_equality_test(b, c, alternative, method, correct):
 
 
 def or_paired_ci(x, *, conf_level=0.95, method="wald", side=None,
-                 alternative=None) -> CIResult:
+                 alternative=None) -> ConfInterval:
     """Estimate the conditional matched-pair odds ratio b/c.
 
     Parameters
@@ -156,7 +156,7 @@ def or_paired_ci(x, *, conf_level=0.95, method="wald", side=None,
 
     Returns
     -------
-    CIResult
+    ConfInterval
         Unadjusted ratio b/c in estimate, one conf_int row per requested
         method, method labels, side, conf_level, and null_value=1.
         Summaries round display values only.
@@ -250,15 +250,15 @@ def or_paired_ci(x, *, conf_level=0.95, method="wald", side=None,
             upper = math.inf
         if side == "upper":
             lower = 0.0
-        intervals.append(ConfidenceInterval(name, lower, upper))
-    return CIResult(estimate, tuple(intervals), conf_level,
+        intervals.append(_Interval(name, lower, upper))
+    return ConfInterval(estimate, tuple(intervals), conf_level,
                     "matched-pair odds ratio", null_value=1.0,
                     alternative=alternative)
 
 
 def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
                    side=None, alternative=None, tol=1e-8, precision=1e-5, grid_one=30,
-                   grid_two=20) -> CIResult:
+                   grid_two=20) -> ConfInterval:
     """Calculate intervals for the paired proportion difference (b-c)/n.
 
     Parameters
@@ -297,7 +297,7 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
 
     Returns
     -------
-    CIResult
+    ConfInterval
         Observed scalar difference (b-c)/n in estimate, one conf_int row per
         requested method, method labels, side, conf_level, correct, and
         null_value=0. All limits are restricted to [-1, 1].
@@ -401,8 +401,8 @@ def prop_paired_ci(b, c, n, *, conf_level=0.95, method="score", correct=False,
         if side == "upper":
             lower = -1.0
         label = "wald-corrected" if name == "wald" and correct else name
-        intervals.append(ConfidenceInterval(label, lower, upper))
-    return CIResult(estimate, tuple(intervals), conf_level,
+        intervals.append(_Interval(label, lower, upper))
+    return ConfInterval(estimate, tuple(intervals), conf_level,
                     "paired proportion difference", null_value=0.0,
                     alternative=alternative, correct=correct)
 

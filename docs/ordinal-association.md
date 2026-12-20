@@ -40,7 +40,7 @@ affect Pearson only; Spearman always uses marginal midranks for tied counts.
 
 ## Results and inference
 
-`OrdinalAssociationResult` corresponds to R's `ibist_ordinal_assoc`:
+`OrdinalAssociation` corresponds to R's `ibist_ordinal_assoc`:
 
 | Python field | R field | Meaning |
 | --- | --- | --- |

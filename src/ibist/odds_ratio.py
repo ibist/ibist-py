@@ -9,14 +9,14 @@ from scipy.optimize import brentq
 from scipy.special import logsumexp
 from scipy.stats import norm
 
-from .results import CIResult, ConfidenceInterval, _ci_orientation
+from .results import ConfInterval, _Interval, _ci_orientation
 
 
 def or_2x2_ci(x, *, conf_level: float = 0.95,
               method: str | Sequence[str] = "wald", midp: bool = False,
               tol: float = 1e-8, side=None, alternative=None,
               asym_check=False, tsmethod="central",
-              inversion="root") -> CIResult:
+              inversion="root") -> ConfInterval:
     """Estimate an odds ratio and calculate one or more confidence intervals.
 
     Parameters
@@ -66,7 +66,7 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
 
     Returns
     -------
-    CIResult
+    ConfInterval
         Sample estimate and a confidence interval for each requested method.
         Gart uses the adjusted estimate to construct its limits, but the
         common reported estimate remains the unadjusted sample odds ratio.
@@ -229,8 +229,8 @@ def or_2x2_ci(x, *, conf_level: float = 0.95,
             upper = math.inf
         if side == "upper":
             lower = 0.0
-        intervals.append(ConfidenceInterval(label, float(lower), float(upper)))
-    result = CIResult(estimate, tuple(intervals), conf_level, "odds ratio", 1.0,
+        intervals.append(_Interval(label, float(lower), float(upper)))
+    result = ConfInterval(estimate, tuple(intervals), conf_level, "odds ratio", 1.0,
                     midp=bool(midp), alternative=alternative)
     from ._asymcheck_book import _attach
     return _attach(result, "or", asym_check, x=tab, method=methods,

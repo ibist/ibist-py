@@ -8,7 +8,7 @@ from scipy.special import expit
 from scipy.stats import norm
 
 from .contingency import _flag
-from .power import PowerResult, _choice, _positive
+from .power import PowerCalc, _choice, _positive
 
 
 def power_r1s_test(n=None, r0=None, r1=None, power=None, *, sig_level=0.05,
@@ -42,7 +42,7 @@ def power_r1s_test(n=None, r0=None, r1=None, power=None, *, sig_level=0.05,
 
     Returns
     -------
-    PowerResult
+    PowerCalc
         Resolved n, rates, level, power, exposure, alternative, method, note.
         Inverse calls retain the requested power, as in R's power.htest.
 
@@ -111,7 +111,7 @@ def power_r1s_test(n=None, r0=None, r1=None, power=None, *, sig_level=0.05,
     if missing == "n" and r0 == r1:
         raise ValueError("Equal rates cannot determine a sample size.")
     values = _solve(values, evaluate, other, prefer, tol)
-    return PowerResult(**values, exposure=exposure, alternative=alternative,
+    return PowerCalc(**values, exposure=exposure, alternative=alternative,
                        method="One-sample Poisson rate power calculation",
                        note=_note(correct))
 
@@ -149,7 +149,7 @@ def power_r2s_test(n=None, r1=None, r2=None, *, sig_level=0.05, power=None,
 
     Returns
     -------
-    PowerResult
+    PowerCalc
         Resolved design with both rates, exposure pair, and group_rate.
         Inverse calls retain the target power.
 
@@ -226,7 +226,7 @@ def power_r2s_test(n=None, r1=None, r2=None, *, sig_level=0.05, power=None,
     if missing == "n" and r1 == r2:
         raise ValueError("Equal rates cannot determine a sample size.")
     values = _solve(values, evaluate, other, prefer, tol)
-    return PowerResult(**values, exposure=exposure, group_rate=group_rate,
+    return PowerCalc(**values, exposure=exposure, group_rate=group_rate,
                        alternative=alternative,
                        method="Two-sample Poisson rates power calculation",
                        note="n is number in the 1st group; " + _note(correct))

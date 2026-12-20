@@ -7,7 +7,7 @@ import numpy as np
 
 from ._unconditional import (_exact_unconditional_score,
                              _unconditional_score_stat)
-from .contingency import TestResult
+from .contingency import HypoTest
 from .odds_ratio import _validate_table
 from .proportions import _normal_pvalue
 
@@ -31,7 +31,7 @@ def rr_2x2_test(x, *, null_value=1.0, alternative="two.sided",
 
     Returns
     -------
-    TestResult
+    HypoTest
         Test statistic, p-value, observed risk ratio, and null value.
 
     Notes
@@ -74,7 +74,7 @@ def or_2x2_test(x, *, null_value=1.0, alternative="two.sided",
 
     Returns
     -------
-    TestResult
+    HypoTest
         Test statistic, p-value, sample odds ratio, and null value.
 
     Notes
@@ -140,7 +140,7 @@ def _score_test_result(counts, sizes, estimate, null_value, alternative,
         p_value = _normal_pvalue(statistic, alternative)
         df = 1
         label = f"Score test for {estimate_name.lower()}"
-    return TestResult(
+    return HypoTest(
         statistic, p_value, label, df=df, alternative=alternative,
         estimate=float(estimate), null_value=null_value,
         estimate_name=estimate_name,

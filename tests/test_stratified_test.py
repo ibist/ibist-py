@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from scipy.stats import hypergeom, nchypergeom_fisher
 
-from ibist import TestResult as InferenceResult, or_stratified_ci, or_stratified_test
+from ibist import HypoTest, or_stratified_ci, or_stratified_test
 
 
 TABS = [[[7, 3], [2, 8]], [[4, 6], [1, 9]]]
@@ -60,7 +60,7 @@ def test_common_test_matches_independent_full_enumeration(theta, alternative,
                 "two.sided": min(1, 2 * min(less, greater))}[alternative]
     assert result.p_value == pytest.approx(expected, rel=1e-12, abs=1e-15)
     assert result.statistic == observed
-    assert isinstance(result, InferenceResult)
+    assert isinstance(result, HypoTest)
     assert result.df is None
     assert result.n_strata == len(tables)
     assert result.null_value == theta

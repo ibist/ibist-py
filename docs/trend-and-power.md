@@ -21,7 +21,7 @@ exact = trend_test([[2, 0], [1, 1], [0, 2]], exact=True)
 The default uses the signed Cochran--Armitage normal statistic. Exact
 inference conditions on both margins, includes the observed score in each
 tail, and doubles the smaller tail for two-sided tests. It retains the same
-reported asymptotic Z, even when the p-value is exact. `TestResult` contains
+reported asymptotic Z, even when the p-value is exact. `HypoTest` contains
 `statistic`, `chisq`, `score_statistic`, `p_value`, `alternative`, and
 `method`; no estimate or CI is fabricated. R uses dotted field names.
 
@@ -47,7 +47,7 @@ exact = power_p1s_test(n=35, p0=.1, p1=.25, exact=True, exact_method="midp")
 unequal = power_p2s_test(p1=.3, p2=.5, power=.8, group_rate=1.5)
 ```
 
-`PowerResult` corresponds to R's `power.htest`. It records `n`, relevant
+`PowerCalc` corresponds to R's `power.htest`. It records `n`, relevant
 proportions, `sig_level`, `power`, `alternative`, and `method`. Exact
 one-sample results add `achieved_sig_level`; two-sample results add the
 same descriptive `note` as R. Summaries round display values only.
@@ -108,7 +108,7 @@ two = power_r2s_test(r1=.1, r2=.2, power=.8, group_rate=2, exposure=(2, 3))
 
 The examples require approximately 49.62 subjects and 83.25 subjects in
 group 1, respectively. Round up for recruitment and recompute power.
-`PowerResult` retains the rates, per-subject exposure, and allocation.
+`PowerCalc` retains the rates, per-subject exposure, and allocation.
 The test is the normal score approximation used by `rate_test()`; the
 two-sample calculation substitutes the expected pooled rate in the null
 variance. Function help gives the full formula and its derivation from

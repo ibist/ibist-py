@@ -15,11 +15,11 @@ from scipy.stats.contingency import odds_ratio
 from .odds_ratio import _probability
 
 if TYPE_CHECKING:
-    from .asym_check import AsymCheckResult
+    from .asym_check import AsymCheck
 
 
 @dataclass(frozen=True)
-class TestResult:
+class HypoTest:
     """A test with native fields and a readable summary.
 
     Observed counts, expected counts, and residual diagnostics are DataFrames;
@@ -28,14 +28,16 @@ class TestResult:
     refer to the conditional odds ratio for Fisher tests. Rate tests use
     estimate_name to identify their rate or rate ratio and expose copied
     samples/sample_rates metadata. Stored values retain full precision.
-    Association wrappers add measure and test_method identifiers, std_error
+    Association tests add measure and test_method identifiers, std_error
     for multinomial estimation, and chisq for CMH's squared signed statistic.
     Unsupported method-specific fields remain None.
     Agreement tests add null_std_error (the selected test standard error),
     test_variance, weight_method, n, and a copied weights array.
     Trend tests add score_statistic and use chisq for the squared signed Z.
-    Optional diagnostics contains a separate AsymCheckResult.
+    Optional diagnostics contains a separate AsymCheck.
     Rate tests retain original inputs and settings for asym_check(result).
+    ROC area tests add named estimates for both curves; curve tests add the
+    paired design flag.
     """
 
     statistic: float | None
@@ -65,11 +67,13 @@ class TestResult:
     n: int | None = None
     _weight_data: tuple[tuple[float, ...], ...] = ()
     score_statistic: float | None = None
-    diagnostics: "AsymCheckResult | None" = None
+    diagnostics: "AsymCheck | None" = None
     family: str | None = None
     link: str | None = None
-    _gof_diagnostics: "AsymCheckResult | None" = None
+    _gof_diagnostics: "AsymCheck | None" = None
     _asymcheck_context: tuple = ()
+    estimates: tuple[tuple[str, float], ...] = ()
+    paired: bool | None = None
 
     @property
     def groups(self):
@@ -116,6 +120,9 @@ class TestResult:
                     and 0 < abs(self.estimate) < 0.5 * 10**-digits):
                 estimate = f"{self.estimate:.{digits}e}"
             lines.append(f"{self.estimate_name}: {estimate}")
+        if self.estimates:
+            for name, value in self.estimates:
+                lines.append(f"{name}: {value:.{digits}f}")
         if self.conf_int is not None:
             lower, upper = self.conf_int
             lines.append(f"{100 * self.conf_level:g}% confidence interval: "
@@ -130,7 +137,7 @@ class TestResult:
 
 
 @dataclass(frozen=True)
-class NominalAssociationResult:
+class NominalAssociation:
     """Descriptive nominal association estimates, without tests or intervals."""
 
     estimate: pd.Series
@@ -227,7 +234,7 @@ def indep_test(x, *, method="pearson", correct=False, asym_check=False,
 
     Returns
     -------
-    TestResult
+    HypoTest
         Statistic, df, p_value, expected/observed tables, and Pearson
         diagnostics for asymptotic tests. Fisher additionally reports the
         conditional maximum likelihood odds ratio and optional exact
@@ -318,7 +325,7 @@ def indep_test(x, *, method="pearson", correct=False, asym_check=False,
                                              * np.log(tab[positive] / expected[positive]))))
         description = "Likelihood-ratio G-squared test of independence"
     df = (tab.shape[0] - 1) * (tab.shape[1] - 1)
-    return TestResult(statistic, float(chi2.sf(statistic, df)), description, df,
+    return HypoTest(statistic, float(chi2.sf(statistic, df)), description, df,
                       observed=observed, expected=expected_frame,
                       residuals=pd.DataFrame(residuals, index=observed.index,
                                               columns=observed.columns),
@@ -348,7 +355,7 @@ def nominal_assoc(x, *, measure=("phi", "contingency", "cramer-v")):
 
     Returns
     -------
-    NominalAssociationResult
+    NominalAssociation
         estimate is a named pandas Series; measures records its order.
         Also includes uncorrected Pearson statistic, total n, and observed
         and expected DataFrames. to_frame() returns a fresh estimate table;
@@ -408,7 +415,7 @@ def nominal_assoc(x, *, measure=("phi", "contingency", "cramer-v")):
     estimates = dict(phi=math.sqrt(statistic / n),
                      contingency=math.sqrt(statistic / (statistic + n)),
                      **{"cramer-v": math.sqrt(statistic / (n * (min(tab.shape) - 1)))})
-    return NominalAssociationResult(
+    return NominalAssociation(
         pd.Series([estimates[m] for m in names], index=names, dtype=float),
         statistic, n, observed,
         pd.DataFrame(expected, index=observed.index, columns=observed.columns)
@@ -455,7 +462,7 @@ def _fisher(tab, observed, expected, options):
             bounds = fitted.confidence_interval(confidence_level=level,
                                                  alternative=alternative.replace(".", "-"))
             limits = (float(bounds.low), float(bounds.high))
-        return TestResult(None, min(1.0, p_value), "Fisher's exact test of independence",
+        return HypoTest(None, min(1.0, p_value), "Fisher's exact test of independence",
                           alternative=alternative, observed=observed, expected=expected,
                           estimate=float(fitted.statistic), conf_int=limits,
                           conf_level=level if ci else None, null_value=1.0)
@@ -473,10 +480,10 @@ def _fisher(tab, observed, expected, options):
             extreme += int(np.sum(weights <= threshold))
         description = ("Fisher's test of independence with simulated p-value "
                        f"(based on {b} replicates)")
-        return TestResult(None, (extreme + 1) / (b + 1), description,
+        return HypoTest(None, (extreme + 1) / (b + 1), description,
                           observed=observed, expected=expected, n_resamples=b)
     p_value = _fisher_enumerate(rows, cols, threshold, max_tables)
-    return TestResult(None, p_value, "Fisher's exact test of independence",
+    return HypoTest(None, p_value, "Fisher's exact test of independence",
                       observed=observed, expected=expected)
 
 

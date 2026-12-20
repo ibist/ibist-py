@@ -76,7 +76,7 @@ import ibist
 
 print(version("ibist"))
 print(ibist.or_2x2_ci([[7, 27], [1, 33]], method="cornfield"))
-print(ibist.datasets.load("fluorosis").to_frame().head())
+print(ibist.data("fluorosis").head())
 ```
 
 See the official guides for

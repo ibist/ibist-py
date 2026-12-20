@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from scipy.stats import norm
 
-from ibist import PowerResult, power_p1s_test, power_p2s_test, trend_test
+from ibist import PowerCalc, power_p1s_test, power_p2s_test, trend_test
 
 
 def test_trend_normal_statistic_and_empty_row_scores():
@@ -54,7 +54,7 @@ def test_normal_power_designs_match_closed_form_sample_sizes():
     expected = ((norm.isf(alpha) * math.sqrt(p0 * (1 - p0)) +
                  norm.ppf(target) * math.sqrt(p1 * (1 - p1))) / (p1 - p0))**2
     result = power_p1s_test(p0=p0, p1=p1, power=target, alternative="greater")
-    assert isinstance(result, PowerResult)
+    assert isinstance(result, PowerCalc)
     assert result.n == pytest.approx(expected, rel=1e-9)
     a, b = 0.3, 0.5
     pooled = (a + b) / 2

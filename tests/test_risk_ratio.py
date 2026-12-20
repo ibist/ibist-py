@@ -6,14 +6,14 @@ import pytest
 from scipy.optimize import minimize_scalar
 from scipy.stats import binom, norm
 
-from ibist import CIResult, rr_2x2_ci
+from ibist import ConfInterval, rr_2x2_ci
 
 
 def test_katz_matches_published_sas_example_and_direct_formula():
     # SAS/STAT 14.2 FREQ Output 41.5.3, p. 2861; shared specification.
     table = np.array([[11, 4], [2, 6]])
     result = rr_2x2_ci(table, method="katz")
-    assert isinstance(result, CIResult)
+    assert isinstance(result, ConfInterval)
     assert result.estimate == pytest.approx(2.933333333333333)
     np.testing.assert_array_equal(np.round(result.conf_int[0], 4),
                                   [0.8502, 10.1204])

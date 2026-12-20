@@ -14,7 +14,7 @@ _CHECK_COLUMNS = ("method", "criterion", "value", "threshold", "comparison",
 
 
 @dataclass(frozen=True, repr=False)
-class AsymCheckResult:
+class AsymCheck:
     """Method-specific approximation diagnostics, matching ibist_asym_check.
 
     procedure, method identify the inference; applicable is false for exact
@@ -71,9 +71,11 @@ def asym_check(object, *args, method=None, **kwargs):
     Parameters
     ----------
     object : callable, supported result, or count data
-        indep_test, proportion/risk-ratio/odds-ratio CI functions, rate_1s_ci,
-        rate_2s_ci, rate_test, or glm_gof for pre-checks; their results for
-        post-checks, including GLMGOFResults collections.
+        Selected inference functions for pre-checks; any HypoTest or
+        ConfInterval for post-checks. Tuples of results are checked
+        elementwise; GLM goodness-of-fit tuples are combined into one
+        diagnostic object. Methods without an implemented criterion return
+        an explicitly unassessed diagnostic.
         Raw data require an explicit method. No inference is run by a
         pre-check, and result data names are never evaluated.
     *args, **kwargs
@@ -88,14 +90,14 @@ def asym_check(object, *args, method=None, **kwargs):
 
     Returns
     -------
-    AsymCheckResult
+    AsymCheck
         Procedure, method, applicability, criterion table, details, notes,
         and condition_met. Unassessed criteria have condition_met=None.
 
     Raises
     ------
     ValueError
-        For unsupported functions/results, missing retained inputs,
+        For unsupported pre-check functions, missing retained inputs,
         invalid counts/settings, or post-check input overrides.
 
     See Also
@@ -156,10 +158,10 @@ def asym_check(object, *args, method=None, **kwargs):
     >>> asym_check(fit).applicable
     True
     """
-    from .contingency import TestResult, indep_test
+    from .contingency import HypoTest, indep_test
     from .rates import rate_1s_ci
-    from .results import CIResult
-    from .glm_gof import GLMGOFResults, glm_gof, _combine, _precheck
+    from .results import ConfInterval
+    from .glm_gof import glm_gof, _combine, _precheck
     from .proportions import prop_1s_ci, prop_2s_ci
     from .risk_ratio import rr_2x2_ci
     from .odds_ratio import or_2x2_ci
@@ -199,14 +201,19 @@ def asym_check(object, *args, method=None, **kwargs):
                 raise ValueError("Extra Fisher options are unsupported here.")
             return _indep(**values)
         return _rate(**values)
-    if isinstance(object, GLMGOFResults):
+    if (isinstance(object, tuple) and object and
+            all(isinstance(result, (HypoTest, ConfInterval))
+                for result in object)):
         if args or kwargs or method is not None:
             raise ValueError("Post-checks do not accept input overrides.")
-        return _combine([result._gof_diagnostics for result in object])
-    if isinstance(object, (TestResult, CIResult)):
+        if all(isinstance(result, HypoTest) and
+               result._gof_diagnostics is not None for result in object):
+            return _combine([result._gof_diagnostics for result in object])
+        return tuple(asym_check(result) for result in object)
+    if isinstance(object, (HypoTest, ConfInterval)):
         if args or kwargs or method is not None:
             raise ValueError("Post-checks do not accept input overrides.")
-        if (isinstance(object, TestResult) and
+        if (isinstance(object, HypoTest) and
                 object._gof_diagnostics is not None):
             return object._gof_diagnostics
         if object._asymcheck_context:
@@ -215,21 +222,20 @@ def asym_check(object, *args, method=None, **kwargs):
             if family == "rate-test":
                 return _rate_test(**context)
             return _book_ci(family, **context)
-        if isinstance(object, TestResult) and object.observed is not None:
+        if isinstance(object, HypoTest) and object.observed is not None:
             label = object.method.lower()
             selected = ("fisher" if "fisher" in label else
                         "likelihood-ratio" if "g-squared" in label else
                         "pearson" if "pearson" in label else None)
             if selected is not None:
                 return _indep(object.observed, selected, "yates" in label)
-        if (isinstance(object, CIResult) and
+        if (isinstance(object, ConfInterval) and
                 object.parameter == "Poisson rate" and
                 len(object._rate_data) == 1):
             x, exposure = object._rate_data[0]
             return _rate(x, exposure, object.conf_level, object.methods,
                          object.correct, object.alternative, object.side)
-        raise ValueError("Unsupported result or missing retained inputs; "
-                         "use a pre-check.")
+        return _unassessed_result(object)
     if method is None:
         raise ValueError("Raw inputs require an explicit method.")
     if isinstance(method, str) and method == "mantel-haenszel":
@@ -241,10 +247,37 @@ def asym_check(object, *args, method=None, **kwargs):
     return asym_check(function, object, *args, method=method, **kwargs)
 
 
+def _unassessed_result(result):
+    """Represent a supported result whose method has no implemented rule."""
+    from .contingency import HypoTest
+    from .results import ConfInterval
+
+    if isinstance(result, ConfInterval):
+        methods = result.methods
+        procedure = f"{result.parameter} interval"
+    elif isinstance(result, HypoTest):
+        methods = (result.method,)
+        procedure = "hypothesis test"
+    else:  # pragma: no cover - guarded by asym_check
+        raise TypeError("result must be a HypoTest or ConfInterval")
+
+    exact_names = {"exact", "clopper-pearson", "blaker", "chan-zhang",
+                   "unconditional", "agresti-min", "cornfield",
+                   "baptista-pike"}
+    exact = all(any(name in label.lower() for name in exact_names)
+                for label in methods)
+    note = ("Exact inference does not require an asymptotic approximation "
+            "check." if exact else
+            "No book-supported approximation criterion is implemented for "
+            "this procedure; adequacy is unassessed.")
+    return _result(procedure, methods[0] if len(methods) == 1 else methods,
+                   not exact, [], {"source": None}, [note])
+
+
 def _result(procedure, method, applicable, rows, details, notes,
             columns=_CHECK_COLUMNS):
     notes = tuple(notes) + ("Criteria do not verify all sampling assumptions.",)
-    return AsymCheckResult(procedure, method, bool(applicable), notes,
+    return AsymCheck(procedure, method, bool(applicable), notes,
                            tuple(rows), deepcopy(details), tuple(columns))
 
 

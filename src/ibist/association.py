@@ -1,85 +1,18 @@
 """Common tests of nominal and ordinal association for count tables."""
 
-from collections.abc import Sequence
 from copy import deepcopy
-from dataclasses import dataclass, replace
+from dataclasses import replace
 import math
 
 import numpy as np
-import pandas as pd
 from scipy.stats import norm
 
-from .contingency import TestResult, _digits, _flag, indep_test, nominal_assoc
+from .contingency import HypoTest, _flag, indep_test, nominal_assoc
 from .odds_ratio import _probability
 from .ordinal import _MEASURES, ordinal_assoc
 
 
 _NOMINAL = ("phi", "contingency", "cramer-v")
-
-
-@dataclass(frozen=True, repr=False)
-class AssociationTestResults(Sequence):
-    """Ordered collection of TestResult objects from a multi-measure call.
-
-    Attributes
-    ----------
-    results : tuple of TestResult
-        Individual full-precision tests in requested order, with repetitions.
-        Indexing and iteration also expose these results.
-    shared_tests : tuple of tuples of str
-        Requested measure groups sharing one statistical test.
-
-    Notes
-    -----
-    Corresponds to R's ibist_assoc_tests. measures exposes coefficient names;
-    to_frame() returns a fresh combined table, and summary() rounds only for
-    display. Tests use the same data and p-values are unadjusted.
-    """
-
-    results: tuple[TestResult, ...]
-    shared_tests: tuple[tuple[str, ...], ...] = ()
-
-    def __len__(self):
-        return len(self.results)
-
-    def __getitem__(self, item):
-        return self.results[item]
-
-    @property
-    def measures(self):
-        """Selected measure names in requested order, including repetitions."""
-        return tuple(result.measure for result in self.results)
-
-    def to_frame(self):
-        """Return a fresh full-precision table of estimates and tests."""
-        rows = []
-        for result in self.results:
-            lower, upper = result.conf_int or (math.nan, math.nan)
-            rows.append((result.estimate, result.std_error, lower, upper,
-                         result.statistic, result.df, result.p_value))
-        return pd.DataFrame(rows, index=pd.Index(self.measures, name="measure"),
-                            columns=["estimate", "std_error", "lower", "upper",
-                                     "statistic", "df", "p_value"],
-                            dtype=float)
-
-    def summary(self, digits=3):
-        """Format results, shared-test groups, and unadjusted p-values."""
-        _digits(digits)
-        table = self.to_frame().to_string(
-            float_format=lambda value: f"{value:.{digits}f}",
-            formatters={"p_value": lambda value:
-                        f"{value:.{max(1, digits)}g}"})
-        notes = ["Shared test: " + ", ".join(group)
-                 for group in self.shared_tests]
-        notes.append("Tests use the same data; p-values are unadjusted.")
-        return (f"Association tests ({self.results[0].test_method})\n\n"
-                + table + "\n\n" + "\n".join(notes))
-
-    def __str__(self):
-        return self.summary()
-
-    def __repr__(self):
-        return self.summary()
 
 
 def assoc_test(x, *, measure="pearson", method="multinomial",
@@ -116,14 +49,13 @@ def assoc_test(x, *, measure="pearson", method="multinomial",
 
     Returns
     -------
-    TestResult or AssociationTestResults
-        A single measure returns TestResult with its estimate, zero null,
+    HypoTest or tuple of HypoTest
+        A single measure returns HypoTest with its estimate, zero null,
         statistic, p_value, alternative, method description, measure, and
         test_method. Multinomial adds std_error, conf_int, and conf_level;
         nominal Pearson retains df and independence diagnostics; CMH adds
         chisq (the square of its signed Z). Unsupported intervals are None.
-        Multiple measures return an ordered sequence of TestResult objects
-        with measures, shared_tests, to_frame(), and a combined summary().
+        Multiple measures return an ordered tuple of HypoTest objects.
 
     Raises
     ------
@@ -158,8 +90,8 @@ def assoc_test(x, *, measure="pearson", method="multinomial",
     Two-sided Wald intervals are untruncated; one-sided finite bounds are
     clipped to [-1, 1]. See ordinal_assoc() for score and rank definitions.
 
-    Multiple measures use the same observations. Shared tests are identified
-    explicitly; p-values are not adjusted for multiple comparisons. Full
+    Multiple measures use the same observations, and some share an underlying
+    test. P-values are not adjusted for multiple comparisons. Full
     numerical precision is retained and rounding affects summaries only.
 
     References
@@ -177,10 +109,8 @@ def assoc_test(x, *, measure="pearson", method="multinomial",
     >>> assoc_test(table).measure
     'pearson'
     >>> results = assoc_test(table, measure=["gamma", "tau-b"])
-    >>> results.measures
+    >>> tuple(result.measure for result in results)
     ('gamma', 'tau-b')
-    >>> results.shared_tests
-    (('gamma', 'tau-b'),)
     >>> assoc_test(table, measure="cramer-v", method="pearson").df
     4
     """
@@ -231,7 +161,7 @@ def assoc_test(x, *, measure="pearson", method="multinomial",
         for i, name in enumerate(measures):
             estimate = float(fit.estimate.iloc[i])
             if method == "multinomial":
-                result = TestResult(
+                result = HypoTest(
                     float(fit.statistic.iloc[i]), float(fit.p_value.iloc[i]),
                     f"Multinomial test of zero {name} association",
                     alternative=alternative, estimate=estimate, null_value=0.0,
@@ -242,7 +172,7 @@ def assoc_test(x, *, measure="pearson", method="multinomial",
                 p_value = (2 * norm.sf(abs(z)) if alternative == "two.sided"
                            else norm.sf(z) if alternative == "greater"
                            else norm.cdf(z))
-                result = TestResult(
+                result = HypoTest(
                     z, float(p_value), f"CMH linear-by-linear test: {name}",
                     alternative=alternative,
                     estimate=estimate, null_value=0.0, chisq=z**2)
@@ -250,8 +180,4 @@ def assoc_test(x, *, measure="pearson", method="multinomial",
                                    estimate_name=name))
     if len(results) == 1:
         return results[0]
-    group = (measures if method == "pearson" else
-             [name for name in measures if name in _MEASURES[:5]]
-             if method == "multinomial" else [])
-    shared = (tuple(group),) if len(set(group)) > 1 else ()
-    return AssociationTestResults(tuple(results), shared)
+    return tuple(results)

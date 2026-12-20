@@ -13,14 +13,15 @@ result.diagnostics
 post = asym_check(result)
 
 results = glm_gof(fit, method=["pearson", "deviance"])
-results.to_frame()
+[result.statistic for result in results]
 ```
 
 R uses `glm_gof`, `TRUE`, and `result$diagnostics`. Single methods return
-`TestResult` / `htest`; multiple methods return `GLMGOFResults` /
-`ibist_glm_gof_tests`, preserving order and repetitions. Tests share the
-same model, and their p-values are unadjusted. Python `groups` returns a
-copy containing observed events, expected events, and trial/frequency n.
+`HypoTest` / `htest`; multiple methods return an ordered tuple of `HypoTest`
+objects in Python and an `ibist_glm_gof_tests` list in R. Order and
+repetitions are preserved. Tests share the same model, and their p-values are
+unadjusted. Python `groups` returns a copy containing observed events,
+expected events, and trial/frequency n.
 
 ## Methods and assumptions
 

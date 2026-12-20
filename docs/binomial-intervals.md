@@ -87,7 +87,7 @@ observations need not trigger repeated numerical inversions.
 
 ## Results and presentation
 
-The result is the existing `CIResult` with:
+The result is the existing `ConfInterval` with:
 
 - `estimate`: a float for one input, otherwise a NumPy vector in input order.
 - `conf_int`: a fresh two-column array of full-precision lower/upper limits,
@@ -166,7 +166,7 @@ the observed difference as their common point estimate.
 `side="lower"` gives a lower confidence bound with upper endpoint
 one; `side="upper"` gives an upper bound with lower endpoint minus
 one. All limits are restricted to [-1,1]. Method sequences preserve order
-and repetitions. The return value is `CIResult`, with a scalar `estimate`,
+and repetitions. The return value is `ConfInterval`, with a scalar `estimate`,
 one interval per requested method, `side`, `correct`, and a
 `null_value` of zero for reference. It supplies no test statistic or p-value.
 

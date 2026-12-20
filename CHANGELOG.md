@@ -2,9 +2,13 @@
 
 ## Unreleased
 
+- Use `HypoTest` and `ConfInterval` for common inference objects. Return
+  pandas DataFrames directly from dataset loading and tuples for multiple
+  association or GLM goodness-of-fit tests.
+
 - Add `glm_gof()` matching R's `glm_gof()` for binomial/Poisson Pearson
   and deviance tests and logistic Hosmer-Lemeshow, Osius-Rojek, and Stukel
-  methods. Add ordered GLMGOFResults and pre/attached/post diagnostics.
+  methods. Add ordered multi-method output and pre/attached/post diagnostics.
   Require statsmodels for fitted GLM objects; validate published SAS
   examples, independent formulas, and eight representative R cases.
 
@@ -19,24 +23,24 @@
   both packages; record matching settings and validation scope.
 
 - Add `trend_test()` and one-/two-sample proportion power functions matching
-  R's new trend entry point and existing power interfaces. Add `PowerResult`
+  R's new trend entry point and existing power interfaces. Add `PowerCalc`
   following R's `power.htest`, and fix exact sample-size minimality in R
   before translating it. Use focused formula checks and 30 R references.
 
 - Add `agreement_test()` matching R's `agreement_test()` for unweighted and
   weighted Cohen's kappa, FCE/delta test variances, and Wald intervals.
-  Extend `TestResult` with copied agreement weights and kappa metadata.
+  Extend `HypoTest` with copied agreement weights and kappa metadata.
   Validate independent variances, the SAS example, and 60 R cases.
 
 - Add `assoc_test()` matching R's `assoc_test()`, with nominal Pearson,
-  ordinal multinomial, and CMH methods. Multiple measures return an ordered
-  `AssociationTestResults` collection identifying shared, unadjusted tests.
-  Extend `TestResult` with optional association metadata and validate
+  ordinal multinomial, and CMH methods. Multiple measures return ordered
+  tuples of `HypoTest` objects with shared, unadjusted tests. Extend
+  `HypoTest` with optional association metadata and validate
   independent formulas plus 274 R comparison calls.
 
 - Add `ordinal_assoc()` with all seven R measures, multinomial standard
   errors, Wald confidence intervals, tests, score handling, and a native
-  `OrdinalAssociationResult`. Check independent formulas, the published SAS
+  `OrdinalAssociation`. Check independent formulas, the published SAS
   example, and 222 R comparison cases.
 
 - Standardize public statistical docstrings with parameters, return fields,
@@ -59,7 +63,7 @@
 
 - Align CI entry points with R: `side` selects `two.sided` (default),
   `lower`, or `upper`; preserve `alternative` as a compatibility alias and
-  reject conflicting values. Expose `CIResult.side` and export it as metadata.
+  reject conflicting values. Expose `ConfInterval.side` and export it as metadata.
 - Add one-sided conditional odds-ratio bounds and preserve repeated methods.
 - Compare shared CI arguments, metadata, and limits with R reference cases.
 
@@ -82,7 +86,7 @@
 
 - Add `prop_1s_ci()` with Wilson, Wald, Agresti--Coull, Clopper--Pearson,
   mid-p, and Blaker intervals, including correction and one-sided options.
-- Extend `CIResult` for vector binomial inputs with explicit input metadata
+- Extend `ConfInterval` for vector binomial inputs with explicit input metadata
   and DataFrame indexing, preserving scalar summaries and stored precision.
 - Validate binomial intervals against published SAS limits, SciPy, enumerated
   Blaker acceptance sets and coverage, and 358 R comparison cases.

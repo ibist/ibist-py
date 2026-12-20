@@ -7,7 +7,7 @@ import numpy as np
 from scipy.special import logsumexp
 from scipy.stats import chi2
 
-from .contingency import TestResult, _flag, _positive_integer, _table
+from .contingency import HypoTest, _flag, _positive_integer, _table
 from .odds_ratio import _ConditionalTable
 
 
@@ -32,7 +32,7 @@ def or_homogeneity_test(x, *, method="zelen", correct=False,
 
     Returns
     -------
-    TestResult
+    HypoTest
         p_value, statistic, method, and n_strata. Asymptotic methods also
         return df=K-1. Zelen's statistic is the sum of upper-left counts;
         it is not compared with a chi-square distribution.
@@ -110,7 +110,7 @@ def or_homogeneity_test(x, *, method="zelen", correct=False,
     k = len(tabs)
     if method == "zelen":
         observed = sum(int(t[0, 0]) for t in tabs)
-        return TestResult(float(observed), _zelen(tabs, observed, max_tables),
+        return HypoTest(float(observed), _zelen(tabs, observed, max_tables),
                           "Zelen's exact test of homogeneity of odds ratios",
                           n_strata=k)
     if k < 2:
@@ -168,7 +168,7 @@ def or_homogeneity_test(x, *, method="zelen", correct=False,
         warnings.warn("Chi-squared approximation may be incorrect: "
                       "some cell counts are below 5.", RuntimeWarning, stacklevel=2)
     statistic = max(0.0, statistic)
-    return TestResult(statistic, float(chi2.sf(statistic, k - 1)), description,
+    return HypoTest(statistic, float(chi2.sf(statistic, k - 1)), description,
                       df=k - 1, n_strata=k)
 
 

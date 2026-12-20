@@ -7,16 +7,16 @@ import warnings
 import numpy as np
 from scipy.stats import chi2, norm
 
-from .contingency import TestResult, _flag
+from .contingency import HypoTest, _flag
 from .odds_ratio import _exp, _probability
 from .proportions import prop_1s_ci
-from .results import CIResult, ConfidenceInterval, _ci_orientation
+from .results import ConfInterval, _Interval, _ci_orientation
 from .risk_ratio import _alternative, _methods
 
 
 def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
                correct=True, alternative=None, side=None,
-               asym_check=False) -> CIResult:
+               asym_check=False) -> ConfInterval:
     """Estimate a Poisson rate and return one or more confidence intervals.
 
     Parameters
@@ -47,7 +47,7 @@ def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
 
     Returns
     -------
-    CIResult
+    ConfInterval
         Scalar rate estimate, intervals, and counts/exposure metadata in
         samples. sample_rates returns a fresh array of the observed rates.
 
@@ -102,19 +102,19 @@ def rate_1s_ci(x, exposure=1.0, *, conf_level=0.95, method="exact",
     for name in methods:
         limits = _one_rate_limits(count, time, name, tail, z, correct)
         lower, upper = _bounds(limits, alternative)
-        intervals.append(ConfidenceInterval(name, lower, upper))
+        intervals.append(_Interval(name, lower, upper))
     diagnostics = None
     if asym_check:
         from .asym_check import _rate
         diagnostics = _rate(count, time, conf_level, methods, correct,
                              alternative, side)
-    return CIResult(count / time, tuple(intervals), conf_level,
+    return ConfInterval(count / time, tuple(intervals), conf_level,
                     "Poisson rate", alternative=alternative, correct=correct,
                     _rate_data=((count, time),), diagnostics=diagnostics)
 
 
 def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
-               alternative=None, side=None, asym_check=False) -> CIResult:
+               alternative=None, side=None, asym_check=False) -> ConfInterval:
     """Estimate a ratio of two independent Poisson rates.
 
     Parameters
@@ -145,7 +145,7 @@ def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
 
     Returns
     -------
-    CIResult
+    ConfInterval
         Scalar ratio (x1/T1)/(x2/T2) in estimate, one conf_int row per
         method, method labels, side, conf_level, and null_value=None.
         samples contains copied counts and exposures; sample_rates contains
@@ -228,8 +228,8 @@ def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
             upper = _scaled_odds(second[0], log_scale, reciprocal=True)
             limits = lower, upper
         lower, upper = _bounds(limits, alternative)
-        intervals.append(ConfidenceInterval(name, lower, upper))
-    result = CIResult(estimate, tuple(intervals), conf_level,
+        intervals.append(_Interval(name, lower, upper))
+    result = ConfInterval(estimate, tuple(intervals), conf_level,
                     "Poisson rate ratio",
                     alternative=alternative,
                     _rate_data=_metadata(counts, exposures))
@@ -239,7 +239,7 @@ def rate_2s_ci(x, exposure=(1.0, 1.0), *, conf_level=0.95, method="log",
 
 
 def rate_test(x, exposure=1.0, *, r=1.0, alternative="two.sided",
-              conf_level=0.95, correct=True, asym_check=False) -> TestResult:
+              conf_level=0.95, correct=True, asym_check=False) -> HypoTest:
     """Normal-approximation test for one or two Poisson rates.
 
     Parameters
@@ -270,7 +270,7 @@ def rate_test(x, exposure=1.0, *, r=1.0, alternative="two.sided",
 
     Returns
     -------
-    TestResult
+    HypoTest
         statistic is signed Z for one sample and chi-square for two;
         df=1 follows R in both cases. Also includes p_value, method,
         alternative, scalar estimate, null_value, conf_int, and conf_level.
@@ -375,7 +375,7 @@ def rate_test(x, exposure=1.0, *, r=1.0, alternative="two.sided",
     p_value = (2 * norm.sf(abs(signed)) if alternative == "two.sided"
                else norm.cdf(signed) if alternative == "less"
                else norm.sf(signed))
-    result = TestResult(float(statistic), float(p_value), description, df=1,
+    result = HypoTest(float(statistic), float(p_value), description, df=1,
                       alternative=alternative, estimate=float(estimate),
                       conf_int=_bounds(limits, alternative),
                       conf_level=conf_level, null_value=null,

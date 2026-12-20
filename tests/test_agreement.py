@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 from scipy.stats import norm
 
-from ibist import TestResult as InferenceResult, agreement_test
+from ibist import HypoTest, agreement_test
 
 
 SKIN = np.array([[10, 4, 1, 0], [5, 10, 12, 2],
@@ -158,7 +158,7 @@ def test_replication_and_tiny_normal_tails_preserve_precision():
 def test_native_result_metadata_and_fresh_weights_do_not_mutate_inputs():
     weights = np.array([[1., 0.2], [0.2, 1.]])
     result = agreement_test([[9, 1], [2, 8]], weights=weights)
-    assert isinstance(result, InferenceResult)
+    assert isinstance(result, HypoTest)
     assert result.weight_method == "custom"
     assert result.test_variance == "fce"
     assert result.df is None

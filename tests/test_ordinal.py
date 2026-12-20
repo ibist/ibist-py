@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 from scipy.stats import kendalltau, norm, pearsonr, somersd, spearmanr
 
-from ibist import OrdinalAssociationResult, ordinal_assoc
+from ibist import OrdinalAssociation, ordinal_assoc
 
 
 TABLE = np.array([[12, 3, 1], [4, 9, 2], [1, 5, 13]])
@@ -206,7 +206,7 @@ def test_scores_labels_and_empty_margins_follow_r():
 
 def test_duplicate_requests_and_result_views_preserve_precision():
     result = ordinal_assoc(TABLE, measure=["spearman", "gamma", "spearman"])
-    assert isinstance(result, OrdinalAssociationResult)
+    assert isinstance(result, OrdinalAssociation)
     assert result.measures == ("spearman", "gamma", "spearman")
     assert list(result.conf_int.columns) == ["lower", "upper"]
     before = result.to_frame()

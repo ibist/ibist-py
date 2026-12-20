@@ -7,11 +7,11 @@ import numpy as np
 import pandas as pd
 
 if TYPE_CHECKING:
-    from .asym_check import AsymCheckResult
+    from .asym_check import AsymCheck
 
 
 @dataclass(frozen=True)
-class ConfidenceInterval:
+class _Interval:
     """Confidence limits for one named method, at full numerical precision."""
 
     method: str
@@ -20,7 +20,7 @@ class ConfidenceInterval:
 
 
 @dataclass(frozen=True)
-class CIResult:
+class ConfInterval:
     """An estimate and one or more confidence intervals for a parameter.
 
     ``conf_int`` has columns lower, upper. Scalar estimates have one row
@@ -31,13 +31,13 @@ class CIResult:
     values. Two-sample differences have a scalar estimate and expose group
     counts through ``samples`` and ``sample_proportions``. Returned interval
     arrays, DataFrames, input tables, and sample proportions are copies.
-    Optional diagnostics stores a separate AsymCheckResult.
+    Optional diagnostics stores a separate AsymCheck.
     Supported CI functions retain original inputs and settings for
     asym_check(result), even without attached diagnostics.
     """
 
     estimate: float | np.ndarray
-    intervals: tuple[ConfidenceInterval, ...]
+    intervals: tuple[_Interval, ...]
     conf_level: float
     parameter: str
     null_value: float | None = None
@@ -47,7 +47,7 @@ class CIResult:
     _input_data: tuple[tuple[int, int, int], ...] = ()
     _sample_counts: tuple[tuple[int, int], ...] = ()
     _rate_data: tuple[tuple[int, float], ...] = ()
-    diagnostics: "AsymCheckResult | None" = None
+    diagnostics: "AsymCheck | None" = None
     _asymcheck_context: tuple = ()
 
     @property

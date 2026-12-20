@@ -8,7 +8,7 @@ from scipy.optimize import minimize_scalar
 from scipy.special import xlogy
 from scipy.stats import binomtest, norm
 
-from ibist import CIResult, prop_2s_ci
+from ibist import ConfInterval, prop_2s_ci
 
 
 METHODS = ("newcombe", "wald", "miettinen-nurminen", "mee",
@@ -20,7 +20,7 @@ def test_counts_and_table_inputs_have_identical_orientation():
     result = prop_2s_ci(x, n, method=METHODS)
     table = pd.DataFrame([[38, 62], [267, 717]], index=["first", "second"])
     equivalent = prop_2s_ci(table, method=METHODS)
-    assert isinstance(result, CIResult)
+    assert isinstance(result, ConfInterval)
     assert result.estimate == 38 / 100 - 267 / 984
     assert result.null_value == 0
     np.testing.assert_array_equal(result.sample_proportions, [38 / 100, 267 / 984])

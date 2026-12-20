@@ -10,12 +10,12 @@ from scipy.stats import norm
 
 from .odds_ratio import _exp, _probability, _validate_table
 from .proportions import _independent_counts
-from .results import CIResult, ConfidenceInterval, _ci_orientation
+from .results import ConfInterval, _Interval, _ci_orientation
 
 
 def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
               alternative=None, side=None, tol=1e-8,
-              asym_check=False, tsmethod="central") -> CIResult:
+              asym_check=False, tsmethod="central") -> ConfInterval:
     """Calculate confidence intervals for the first risk divided by the second.
 
     Parameters
@@ -49,7 +49,7 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
 
     Returns
     -------
-    CIResult
+    ConfInterval
         Scalar observed risk ratio, method-specific intervals, side,
         and copied group metadata in samples and sample_proportions.
 
@@ -147,9 +147,9 @@ def rr_2x2_ci(x, *, conf_level=0.95, method="koopman",
             upper = math.inf
         label = (f"unconditional-{tsmethod}" if name == "unconditional"
                  else name)
-        intervals.append(ConfidenceInterval(label, lower, upper))
+        intervals.append(_Interval(label, lower, upper))
     samples = tuple((int(a), int(b)) for a, b in zip(counts, sizes))
-    result = CIResult(estimate, tuple(intervals), conf_level, "risk ratio",
+    result = ConfInterval(estimate, tuple(intervals), conf_level, "risk ratio",
                     null_value=1.0, alternative=alternative,
                     _sample_counts=samples)
     from ._asymcheck_book import _attach

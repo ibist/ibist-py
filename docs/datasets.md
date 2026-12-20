@@ -1,11 +1,9 @@
 # Teaching datasets and common preparation
 
-`ibist.datasets.available()` lists the bundled datasets. Load one with
-`ibist.datasets.load("fluorosis")`. The returned `Dataset` provides column
-arrays in `.data` and definitions and provenance in `.metadata`. Every load
-returns independent objects. Use `.to_frame()` for a pandas DataFrame;
-pandas is included in a standard installation. The frame also retains
-metadata in `frame.attrs["ibist"]`.
+`ibist.data()` lists the bundled datasets. Load one with
+`ibist.data("fluorosis")`. It returns a new pandas DataFrame with
+definitions and provenance in `frame.attrs["ibist"]`. pandas is included in a
+standard installation.
 
 | Dataset | Rows | Columns |
 | --- | ---: | ---: |

@@ -10,8 +10,7 @@ import pandas as pd
 import pytest
 from scipy.stats import chi2, norm, pearsonr, spearmanr
 
-from ibist import (AssociationTestResults, TestResult as InferenceResult,
-                   assoc_test, ordinal_assoc)
+from ibist import HypoTest, assoc_test, ordinal_assoc
 
 
 TABLE = np.array([[12, 3, 1], [4, 9, 2], [1, 5, 13]])
@@ -22,30 +21,18 @@ NOMINAL = ("phi", "contingency", "cramer-v")
 
 def test_default_and_sequence_return_native_results_with_named_measures():
     single = assoc_test(TABLE)
-    assert isinstance(single, InferenceResult)
+    assert isinstance(single, HypoTest)
     assert single.measure == "pearson"
     assert single.test_method == "multinomial"
     assert single.null_value == 0
     names = ("tau-b", "gamma", "tau-b", "spearman")
     result = assoc_test(TABLE, measure=names)
-    assert isinstance(result, AssociationTestResults)
-    assert result.measures == names
+    assert isinstance(result, tuple)
+    assert tuple(item.measure for item in result) == names
     assert len(result) == 4
-    assert all(isinstance(item, InferenceResult) for item in result)
+    assert all(isinstance(item, HypoTest) for item in result)
     assert result[0] == result[2]
-    assert result[:2] == result.results[:2]
-    assert result.shared_tests == (names[:3],)
-    assert list(result.to_frame().index) == list(names)
-    assert "Shared test:" in result.summary()
-    assert "p-values are unadjusted" in result.summary()
-    assert repr(result) == str(result)
-    before = result.to_frame()
-    view = result.to_frame()
-    view.iloc[0, 0] = -999
-    result.summary(digits=1)
-    pd.testing.assert_frame_equal(before, result.to_frame())
-    with pytest.raises(ValueError, match="digits"):
-        result.summary(digits=-1)
+    assert result[:2] == (result[0], result[1])
     # A one-element sequence follows the same single-result rule.
     assert assoc_test(TABLE, measure=["gamma"]).measure == "gamma"
 
@@ -55,7 +42,6 @@ def test_multinomial_preserves_all_ordinal_inference(alternative):
     result = assoc_test(TABLE, measure=ORDINAL, alternative=alternative,
                          conf_level=0.9)
     old = ordinal_assoc(TABLE, alternative=alternative, conf_level=0.9)
-    assert result.shared_tests == (ORDINAL[:5],)
     for i, item in enumerate(result):
         assert item.estimate == old.estimate.iloc[i]
         assert item.statistic == old.statistic.iloc[i]
@@ -79,7 +65,6 @@ def test_nominal_coefficients_stay_uncorrected_with_corrected_tests(correct):
     statistic = np.sum(distance**2 / expected)
     result = assoc_test(table, measure=NOMINAL, method="pearson",
                          correct=correct)
-    assert result.shared_tests == (NOMINAL,)
     for fit in result:
         assert fit.statistic == pytest.approx(statistic)
         assert fit.p_value == pytest.approx(chi2.sf(statistic, 1),
@@ -129,7 +114,7 @@ def test_cmh_mixed_scores_apply_only_to_pearson_and_empty_margins_drop():
                          **scores)
     assert result[0] == assoc_test(TABLE, method="cmh", **scores)
     assert result[1] == assoc_test(TABLE, measure="spearman", method="cmh")
-    assert not result.shared_tests
+    assert isinstance(result, tuple)
     expanded = np.pad(TABLE, ((1, 1), (1, 1)))
     fit = assoc_test(expanded, method="cmh")
     assert fit.estimate == pytest.approx(
@@ -156,7 +141,7 @@ def test_published_sas_concordance_test_and_tiny_p_values():
     assert round(fit.estimate, 4) == 0.2569
     multiple = assoc_test(TABLE * 10, measure=["gamma", "tau-b"])
     assert 0 < multiple[0].p_value < 1e-100
-    assert "e-" in multiple.summary()
+    assert "e-" in multiple[0].summary()
 
 
 def test_nominal_warning_occurs_once_and_dataframe_labels_survive():
@@ -212,7 +197,7 @@ def test_r_reference_collection_and_each_native_test(case):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         result = assoc_test(x, **options)
-    assert result.measures == tuple(case["measure"])
+    assert isinstance(result, tuple)
     assert len(result) == len(case["results"])
     for actual, expected in zip(result, case["results"]):
         for name in ["method", "measure", "test_method", "alternative"]:

@@ -1,7 +1,5 @@
 """Family-specific goodness-of-fit tests for fitted statsmodels GLMs."""
 
-from collections.abc import Sequence
-from dataclasses import dataclass
 from numbers import Real
 import warnings
 
@@ -11,47 +9,7 @@ from scipy.special import logit, xlogy
 from scipy.stats import chi2
 
 from .asym_check import _result
-from .contingency import TestResult, _digits, _flag
-
-
-@dataclass(frozen=True, repr=False)
-class GLMGOFResults(Sequence):
-    """Ordered TestResult collection, corresponding to ibist_glm_gof_tests.
-
-    results retains requested order and repetitions. methods identifies the
-    procedures. to_frame() returns a fresh table; p-values are unadjusted.
-    """
-
-    results: tuple[TestResult, ...]
-
-    def __len__(self):
-        return len(self.results)
-
-    def __getitem__(self, item):
-        return self.results[item]
-
-    @property
-    def methods(self):
-        return tuple(result.test_method for result in self.results)
-
-    def to_frame(self):
-        """Fresh full-precision table with one row per requested method."""
-        return pd.DataFrame([(r.statistic, r.df, r.p_value) for r in self],
-                            index=pd.Index(self.methods, name="method"),
-                            columns=("statistic", "df", "p_value"))
-
-    def summary(self, digits=4):
-        """Format a combined table without changing stored precision."""
-        _digits(digits)
-        return (self.to_frame().to_string(float_format=lambda x:
-                                         f"{x:.{digits}g}") +
-                "\nTests use the same fit; p-values are unadjusted.")
-
-    def __str__(self):
-        return self.summary()
-
-    def __repr__(self):
-        return self.summary()
+from .contingency import HypoTest, _flag
 
 
 def glm_gof(fit, *, method="pearson", n_groups=10, grouping="target",
@@ -92,9 +50,9 @@ def glm_gof(fit, *, method="pearson", n_groups=10, grouping="target",
 
     Returns
     -------
-    TestResult or GLMGOFResults
+    HypoTest or tuple of HypoTest
         One method returns statistic, df, p_value, family, link, test_method,
-        and copied groups. Multiple methods return an ordered collection.
+        and copied groups. Multiple methods return an ordered tuple.
         Diagnostics needed for post-checks are retained regardless of flag.
         Results do not retain the fitted model. P-values are unadjusted.
 
@@ -194,13 +152,13 @@ def glm_gof(fit, *, method="pearson", n_groups=10, grouping="target",
         groups = parts["groups"]
         observed = groups[["observed"]].copy()
         expected = groups[["expected"]].copy()
-        results.append(TestResult(
+        results.append(HypoTest(
             statistic, float(chi2.sf(statistic, parts["df"])),
             f"GLM {name} goodness-of-fit test", df=parts["df"],
             observed=observed, expected=expected, test_method=name,
             family=data["family"], link=data["link"],
             diagnostics=check if asym_check else None, _gof_diagnostics=check))
-    return results[0] if len(results) == 1 else GLMGOFResults(tuple(results))
+    return results[0] if len(results) == 1 else tuple(results)
 
 
 def _basis(x):

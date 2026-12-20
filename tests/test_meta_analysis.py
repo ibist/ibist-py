@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from ibist import MetaAnalysisResult, meta
+from ibist import MetaAnalysis, meta
 
 
 def test_book_mesh_example_matches_common_effect_references():
@@ -65,7 +65,7 @@ def test_common_effect_weights_intervals_and_result_views():
     result = meta(yi, vi, model="common")
     weights = 1 / np.asarray(vi)
     estimate = np.average(yi, weights=weights)
-    assert isinstance(result, MetaAnalysisResult)
+    assert isinstance(result, MetaAnalysis)
     assert result.estimate == pytest.approx(estimate)
     assert result.k == 3
     assert result.std_error == pytest.approx(np.sqrt(1 / weights.sum()))

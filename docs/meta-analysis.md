@@ -31,7 +31,7 @@ number of studies, tau-squared, study weights, Cochran Q and its p-value,
 I-squared, and
 H-squared. Random-effects fits with at least three studies also include a
 prediction interval using a t critical value with `k - 2` degrees of freedom.
-`MetaAnalysisResult` stores full-precision values; `to_frame()` returns study
+`MetaAnalysis` stores full-precision values; `to_frame()` returns study
 estimates, variances, and weights in a new DataFrame.
 
 The input assumes independent normally distributed study estimates with

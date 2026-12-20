@@ -15,7 +15,7 @@ from .odds_ratio import _probability
 
 
 @dataclass(frozen=True, repr=False)
-class PowerResult:
+class PowerCalc:
     """Resolved design parameters corresponding to R's power.htest.
 
     Attributes
@@ -130,7 +130,7 @@ def power_p1s_test(n=None, p0=None, p1=None, power=None, *, sig_level=0.05,
 
     Returns
     -------
-    PowerResult
+    PowerCalc
         Resolved parameters and procedure description, mirroring R's
         power.htest; exact results also include achieved_sig_level.
 
@@ -263,7 +263,7 @@ def power_p1s_test(n=None, p0=None, p1=None, power=None, *, sig_level=0.05,
               "midp-rand": "randomized mid-p boundaries"}
     label = suffix[exact_method] if exact else "normal approximation"
     method = f"One-sample proportion power calculation ({label})"
-    return PowerResult(**values, alternative=alternative, method=method,
+    return PowerCalc(**values, alternative=alternative, method=method,
                        achieved_sig_level=size)
 
 
@@ -298,7 +298,7 @@ def power_p2s_test(n=None, p1=None, p2=None, *, sig_level=0.05, power=None,
 
     Returns
     -------
-    PowerResult
+    PowerCalc
         Resolved parameters, method, and note identifying n as first-group
         size. Power records the requested target for inverse calculations.
 
@@ -366,7 +366,7 @@ def power_p2s_test(n=None, p1=None, p2=None, *, sig_level=0.05, power=None,
     note = ("n is number in the 1st group; " +
             ("continuity correction applied" if correct else
              "no continuity correction"))
-    return PowerResult(**values, alternative=alternative, note=note,
+    return PowerCalc(**values, alternative=alternative, note=note,
                        method="Two-sample proportions power calculation")
 
 

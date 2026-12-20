@@ -9,11 +9,11 @@ from scipy.optimize import brentq
 from scipy.special import expit
 from scipy.stats import beta, binom, binomtest, chi2, norm
 
-from .contingency import TestResult, _flag
+from .contingency import HypoTest, _flag
 from ._unconditional import (_exact_unconditional_score,
                             _unconditional_score_ci)
 from .odds_ratio import _probability, _validate_table
-from .results import CIResult, ConfidenceInterval, _ci_orientation
+from .results import ConfInterval, _Interval, _ci_orientation
 
 
 _METHODS = ("wilson", "wald", "agresti-coull", "clopper-pearson", "blaker")
@@ -47,7 +47,7 @@ def prop_test(x, n=None, *, p=None, alternative="two.sided",
 
     Returns
     -------
-    TestResult
+    HypoTest
         Test statistic, p-value, estimate, confidence interval, and null.
 
     Notes
@@ -97,7 +97,7 @@ def prop_test(x, n=None, *, p=None, alternative="two.sided",
                 count, size, conf_level=conf_level,
                 method="clopper-pearson", alternative=alternative,
             )
-            return TestResult(
+            return HypoTest(
                 float(count), float(test.pvalue),
                 "Exact binomial test", alternative=alternative,
                 estimate=count / size, conf_int=tuple(interval.conf_int[0]),
@@ -129,7 +129,7 @@ def _prop_one_score_test(x, n, p, alternative, conf_level, correct):
     p_value = _normal_pvalue(z, alternative)
     interval = _prop_test_one_interval(x, n, alternative, conf_level,
                                        correction)
-    return TestResult(
+    return HypoTest(
         statistic, p_value, "Score test for one proportion", df=1,
         alternative=alternative, estimate=x / n,
         conf_int=interval, conf_level=conf_level, null_value=p,
@@ -187,7 +187,7 @@ def _prop_two_score_test(counts, sizes, alternative, conf_level, correct):
         upper = 1.0
     elif alternative == "less":
         lower = -1.0
-    return TestResult(
+    return HypoTest(
         statistic, p_value, "Score test for equality of two proportions",
         df=1, alternative=alternative, estimate=difference,
         conf_int=(lower, upper), conf_level=conf_level, null_value=0.0,
@@ -211,7 +211,7 @@ def _prop_two_exact_test(counts, sizes, alternative, conf_level, tsmethod):
     statistic = float(_unconditional_score_stat(
         np.array([x[0]]), np.array([x[1]]), n, "difference", 0.0
     )[0])
-    return TestResult(
+    return HypoTest(
         statistic, p_value,
         "Exact unconditional score test for two proportions",
         alternative=alternative, estimate=difference,
@@ -230,7 +230,7 @@ def _normal_pvalue(z, alternative):
 
 def prop_1s_ci(x, n, *, conf_level=0.95, method="wilson", correct=False,
                midp=False, alternative=None, side=None, tol=1e-8,
-               asym_check=False) -> CIResult:
+               asym_check=False) -> ConfInterval:
     """Estimate binomial probabilities with one or more interval constructions.
 
     Parameters
@@ -270,7 +270,7 @@ def prop_1s_ci(x, n, *, conf_level=0.95, method="wilson", correct=False,
 
     Returns
     -------
-    CIResult
+    ConfInterval
         The observed estimate x/n (a float or one-dimensional NumPy array),
         full-precision conf_int, method labels, side, correct, midp,
         and per-interval inputs. Rows follow input order and then method order.
@@ -380,11 +380,11 @@ def prop_1s_ci(x, n, *, conf_level=0.95, method="wilson", correct=False,
                 label += "-corrected"
             if midp and name == "clopper-pearson":
                 label += "-midp"
-            intervals.append(ConfidenceInterval(label, lower, upper))
+            intervals.append(_Interval(label, lower, upper))
             inputs.append((i, count, size))
     estimates = successes / trials
     estimate = float(estimates[0]) if len(estimates) == 1 else estimates.copy()
-    result = CIResult(estimate, tuple(intervals), conf_level,
+    result = ConfInterval(estimate, tuple(intervals), conf_level,
                       "binomial proportion",
                     alternative=alternative, correct=correct, midp=midp,
                     _input_data=tuple(inputs))
@@ -533,7 +533,7 @@ _DIFFERENCE_METHODS = ("newcombe", "wald", "miettinen-nurminen", "mee",
 def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
                alternative=None, side=None, tol=1e-8,
                nuisance_tol=1e-10, asym_check=False,
-               tsmethod="central") -> CIResult:
+               tsmethod="central") -> ConfInterval:
     """Estimate the first independent population proportion minus the second.
 
     Parameters
@@ -587,7 +587,7 @@ def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
 
     Returns
     -------
-    CIResult
+    ConfInterval
         The observed proportion difference, full-precision conf_int,
         method labels, side, correct, null_value=0, and fresh
         sample_proportions and samples tables. Each interval row represents
@@ -729,9 +729,9 @@ def prop_2s_ci(x, n=None, *, conf_level=0.95, method="newcombe", correct=False,
         label = (f"unconditional-{tsmethod}" if name == "unconditional"
                  else name + ("-corrected" if correct and
                               name in ("newcombe", "wald") else ""))
-        intervals.append(ConfidenceInterval(label, float(lower), float(upper)))
+        intervals.append(_Interval(label, float(lower), float(upper)))
     samples = tuple((int(a), int(b)) for a, b in zip(counts, sizes))
-    result = CIResult(estimate, tuple(intervals), conf_level,
+    result = ConfInterval(estimate, tuple(intervals), conf_level,
                     "difference of independent proportions", null_value=0.0,
                     alternative=alternative, correct=correct, _sample_counts=samples)
     from ._asymcheck_book import _attach

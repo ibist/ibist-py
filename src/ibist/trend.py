@@ -6,7 +6,7 @@ import numpy as np
 from scipy.special import betaln, logsumexp
 from scipy.stats import norm
 
-from .contingency import TestResult, _flag, _table
+from .contingency import HypoTest, _flag, _table
 
 
 def trend_test(x, *, method="cochran-armitage", scores=None,
@@ -33,7 +33,7 @@ def trend_test(x, *, method="cochran-armitage", scores=None,
 
     Returns
     -------
-    TestResult
+    HypoTest
         Signed Cochran--Armitage statistic, chisq (its square), score_statistic
         (sum of scores times events), p_value, alternative, and method.
         No coefficient estimate, CI, or degrees of freedom are fabricated.
@@ -124,7 +124,7 @@ def trend_test(x, *, method="cochran-armitage", scores=None,
                    norm.sf(z) if alternative == "greater" else norm.cdf(z))
     method = ("Exact conditional Cochran-Armitage trend test" if exact else
               "Asymptotic Cochran-Armitage trend test")
-    return TestResult(z, float(p_value), method, alternative=alternative,
+    return HypoTest(z, float(p_value), method, alternative=alternative,
                       chisq=z**2, score_statistic=statistic)
 
 

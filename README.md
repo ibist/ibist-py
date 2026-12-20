@@ -43,9 +43,9 @@ multinomial standard errors, confidence intervals, and tests. See
 Pearson scores, Spearman midranks, and result fields.
 
 `assoc_test()` combines nominal Pearson, ordinal multinomial, and CMH
-association inference. Single measures return `TestResult`; multiple measures
-return an ordered collection with a combined summary identifying shared
-tests. See [association tests](docs/association-tests.md).
+association inference. Single measures return `HypoTest`; multiple measures
+return an ordered tuple of `HypoTest` objects. See
+[association tests](docs/association-tests.md).
 
 `agreement_test()` provides two-rater Cohen's kappa inference with named or
 custom weights, confidence intervals, and FCE/delta test-variance choices.
@@ -108,9 +108,9 @@ print(result.to_frame())
 midp = ibist.or_2x2_ci([[7, 27], [1, 33]], method=["cornfield", "baptista-pike"], midp=True)
 print(midp)
 
-fluorosis = ibist.datasets.load("fluorosis")
+fluorosis = ibist.data("fluorosis")
 print(fluorosis)
-frame = fluorosis.to_frame()
+frame = fluorosis
 ```
 
 The development checkout also supports:

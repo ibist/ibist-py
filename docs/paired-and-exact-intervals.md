@@ -4,7 +4,7 @@ These interfaces follow the R package. All default to 95% two-sided
 intervals. `side="lower"` or `side="upper"` requests a one-sided bound at
 the full error probability. Omitted `side` or `None` selects two-sided limits.
 `alternative` remains a compatibility alias; conflicting values are errors.
-Results use `CIResult` with scalar estimates, interval rows, and `side`
+Results use `ConfInterval` with scalar estimates, interval rows, and `side`
 metadata. Method requests preserve order and repetitions.
 
 ## Paired data
@@ -157,7 +157,7 @@ For non-unit `common_value`, ibist uses noncentral hypergeometric
 distributions, following the R implementation. Log-space tail sums retain
 probabilities near `1e-300` without subtracting a CDF from one.
 
-The result is `TestResult`, with `statistic`, `p_value`, `alternative`,
+The result is `HypoTest`, with `statistic`, `p_value`, `alternative`,
 `null_value`, conditional common-OR `estimate`, and `n_strata`. R's
 `parameter` repeats the null OR; Python stores it in `null_value`, leaving
 `df=None`. Confidence limits are obtained from `or_stratified_ci()`. The test
